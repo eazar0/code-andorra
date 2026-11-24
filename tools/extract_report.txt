@@ -1,0 +1,14 @@
+Questions: 2842
+Par bloc: A+B=935, C=475, D=469, E=483, F=480
+Images uniques: 2060
+Ordre fixe (réponses qui se citent): 37
+Détection orange: score min bonne réponse=356, score max mauvaise réponse=0 (seuil 20)
+Sans image: 0
+Anomalies: 6 (bloquantes: 0)
+
+Q1913 (bloc A+B, p.89): seulement 2 réponses (A/B), vérifié dans le PDF
+Q2219 (bloc A+B, p.122): seulement 2 réponses (A/B), vérifié dans le PDF
+Q3284 (bloc C, p.46): seulement 2 réponses (A/B), vérifié dans le PDF
+Q3632 (bloc D, p.21): seulement 2 réponses (A/B), vérifié dans le PDF
+Q4297 (bloc E, p.48): seulement 2 réponses (A/B), vérifié dans le PDF
+Q4963 (bloc F, p.75): seulement 2 réponses (A/B), vérifié dans le PDF

@@ -1,0 +1,5 @@
+# PDF sources (151 Mo) : gardés en local, inutiles au site.
+pdf/
+.claude/
+.DS_Store
+__pycache__/
