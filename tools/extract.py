@@ -21,6 +21,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -38,11 +39,15 @@ BLOC_RE = re.compile(r"Bloc ([A-Z+]+)\.pdf$")
 ANCHOR_LEFT_MIN, ANCHOR_LEFT_MAX = 285, 305   # x of A/B/C letters and 4-digit question numbers
 HEADER_LEFT_MAX = 335                        # short ids ("7 ...") are indented up to here
 WRAPPED_ANSWER_MAX_GAP = 45                  # px below a letter where its answer may still wrap
-BODY_LEFT_MIN = 305                          # answer / wrapped question text
 PAGE_TITLE = "Preguntes"                     # heading on the first page
 FOOTER_TOP = 1200                            # date + "Pàgina x/331"
 LINE_TOLERANCE = 5                           # px: letters sit ~2 px below their text
 IMAGE_MATCH_TOLERANCE = 40                   # px between image top and question top
+# Questions without an image are laid out full width: same structure, shifted
+# left by this amount (letters at x~62 instead of ~296). Text left of
+# FULL_WIDTH_MAX_LEFT is shifted back so both layouts share the rules below.
+FULL_WIDTH_SHIFT = 234
+FULL_WIDTH_MAX_LEFT = 200
 QUESTION_RE = re.compile(r"^(\d{1,5})(?:\s+(.*))?$")
 
 # Orange of the answer marker (255,153,51) with antialiasing slack.
@@ -142,11 +147,17 @@ def extract_pdf(pdf, bloc, work, problems):
         ppm_path.unlink()
 
         texts = []
+        pixel_left = {}  # (top, shifted left) -> real left, to sample the orange marker
         for el in page.findall("text"):
             t = text_of(el)
             if not t:
                 continue
-            texts.append((int(el.get("top")), int(el.get("left")), t))
+            top, left = int(el.get("top")), int(el.get("left"))
+            real_left = left
+            if left < FULL_WIDTH_MAX_LEFT:
+                left += FULL_WIDTH_SHIFT
+            pixel_left[(top, left)] = real_left
+            texts.append((top, left, t))
         texts.sort(key=lambda t: (t[0], t[1]))
 
         # Anchors: question headers and answer letters, in vertical order.
@@ -186,12 +197,17 @@ def extract_pdf(pdf, bloc, work, problems):
                 if a["letter"] in current["opts"]:
                     problems.append(f"Q{current['id']}: lettre {a['letter']} en double")
                 current["opts"][a["letter"]] = []
-                current["marks"][a["letter"]] = orange_score(ppm, scale, a["left"], a["top"])
+                current["marks"][a["letter"]] = orange_score(ppm, scale, pixel_left[(a["top"], a["left"])], a["top"])
             a["question"] = current
 
         # Body text: attach to the last anchor starting at or above it.
         for top, left, t in texts:
-            if top >= FOOTER_TOP or left < BODY_LEFT_MIN or t == PAGE_TITLE:
+            if top >= FOOTER_TOP or t == PAGE_TITLE:
+                continue
+            if left < ANCHOR_LEFT_MIN:
+                # Never drop question text silently: this is how full-width
+                # questions were once lost.
+                problems.append(f"Bloc {bloc} p.{pno}: texte ignoré hors colonnes (left={left}): {t!r}")
                 continue
             if (top, left) in anchor_keys or ANCHOR_LEFT_MIN <= left <= ANCHOR_LEFT_MAX:
                 continue
@@ -270,6 +286,34 @@ def finalize(raw, problems):
     return rec
 
 
+def dedup_key(text):
+    """Comparison form: case, accents, apostrophe style and punctuation ignored."""
+    text = unicodedata.normalize("NFD", text.lower())
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", text).strip()
+
+
+def merge_duplicates(records):
+    """Merge questions repeated under different numbers.
+
+    Same statement, same set of options (any order) and same correct answer.
+    Questions whose correct answer differs (e.g. "Què indica aquest senyal?"
+    with another sign) are never merged. Kept: the version not written in
+    capitals, then the smallest number. Returns (kept records, {removed: kept}).
+    """
+    groups = {}
+    for rec in records:
+        key = (dedup_key(rec["q"]), tuple(sorted(dedup_key(o) for o in rec["o"])), dedup_key(rec["o"][rec["a"]]))
+        groups.setdefault(key, []).append(rec)
+    kept, aliases = [], {}
+    for group in groups.values():
+        group.sort(key=lambda r: (r["q"] == r["q"].upper(), int(r["id"])))
+        kept.append(group[0])
+        for dup in group[1:]:
+            aliases[dup["id"]] = group[0]["id"]
+    return kept, aliases
+
+
 def compress_images(records, work):
     """Deduplicate by content hash and compress with sips into app/img/."""
     if IMG_DIR.exists():
@@ -321,7 +365,11 @@ def main():
             bloc = m.group(1)
             bloc_work = work / bloc.replace("+", "")
             bloc_work.mkdir()
-            for raw in extract_pdf(pdf, bloc, bloc_work, problems):
+            before_layout = len(problems)
+            raws = extract_pdf(pdf, bloc, bloc_work, problems)
+            # Layout problems mean text could not be placed: never write data then.
+            blocking.extend(problems[before_layout:])
+            for raw in raws:
                 before = len(problems)
                 rec = finalize(raw, problems)
                 if rec is None:
@@ -337,14 +385,19 @@ def main():
                     continue  # identical duplicate across blocs: keep the first
                 seen[rec["id"]] = rec
                 records.append(rec)
+        records, aliases = merge_duplicates(records)
+        log.info("Merged %d duplicate questions", len(aliases))
         n_images = compress_images(records, work)
 
     records.sort(key=lambda r: int(r["id"]))
     APP_DIR.mkdir(exist_ok=True)
     payload = json.dumps(records, ensure_ascii=False, separators=(",", ":"))
+    alias_payload = json.dumps(dict(sorted(aliases.items(), key=lambda kv: int(kv[0]))), separators=(",", ":"))
     DATA_FILE.write_text(
         "// Généré automatiquement par tools/extract.py — ne pas modifier à la main.\n"
-        f"window.QUESTIONS = {payload};\n", encoding="utf-8")
+        f"window.QUESTIONS = {payload};\n"
+        "// Doublons fusionnés : numéro retiré -> numéro conservé (pour reprendre la progression).\n"
+        f"window.QUESTION_ALIASES = {alias_payload};\n", encoding="utf-8")
 
     by_bloc = {}
     for r in records:
@@ -357,12 +410,16 @@ def main():
         f"Détection orange: score min bonne réponse={MARK_STATS['min_marked']}, "
         f"score max mauvaise réponse={MARK_STATS['max_unmarked']} (seuil {ORANGE_MIN_PIXELS})",
         f"Sans image: {sum(1 for r in records if not r['img'])}",
+        f"Doublons fusionnés: {len(aliases)}",
         f"Anomalies: {len(problems)} (bloquantes: {len(blocking)})",
         "",
         *problems,
+        "",
+        "Doublons fusionnés (retiré -> conservé):",
+        *(f"Q{old} -> Q{new}" for old, new in sorted(aliases.items(), key=lambda kv: int(kv[0]))),
     ]
     REPORT_FILE.write_text("\n".join(summary) + "\n", encoding="utf-8")
-    for line in summary[:7]:
+    for line in summary[:8]:
         log.info(line)
     if blocking:
         log.error("%d blocking anomalies, see %s", len(blocking), REPORT_FILE)

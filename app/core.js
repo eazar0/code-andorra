@@ -40,6 +40,24 @@
     return p;
   }
 
+  // Reporte la progression des questions fusionnées (doublons) sur la question conservée.
+  // aliases : { numéro retiré: numéro conservé }. Si les deux ont été révisées, l'état
+  // le plus récent l'emporte (à égalité : le plus pratiqué). Renvoie le nombre de reports.
+  function applyAliases(progress, aliases) {
+    var moved = 0;
+    Object.keys(progress.q).forEach(function (oldId) {
+      var newId = aliases && aliases[oldId];
+      if (!newId) return;
+      var from = progress.q[oldId], to = progress.q[newId];
+      if (!to || from.lastDay > to.lastDay || (from.lastDay === to.lastDay && from.seen > to.seen)) {
+        progress.q[newId] = from;
+      }
+      delete progress.q[oldId];
+      moved += 1;
+    });
+    return moved;
+  }
+
   // Enregistre une réponse et applique la répétition espacée (boîtes de Leitner).
   // opts.exam : réponse donnée en examen blanc, ne consomme pas le quota de nouvelles questions du jour.
   function recordAnswer(progress, qid, correct, today, cfg, opts) {
@@ -232,6 +250,7 @@
     dayNumber: dayNumber,
     emptyProgress: emptyProgress,
     validateProgress: validateProgress,
+    applyAliases: applyAliases,
     recordAnswer: recordAnswer,
     newSeenToday: newSeenToday,
     newPerDay: newPerDay,

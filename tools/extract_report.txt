@@ -1,14 +1,124 @@
-Questions: 2842
-Par bloc: A+B=935, C=475, D=469, E=483, F=480
-Images uniques: 2060
-Ordre fixe (réponses qui se citent): 37
+Questions: 2781
+Par bloc: A+B=876, C=475, D=468, E=483, F=479
+Images uniques: 2023
+Ordre fixe (réponses qui se citent): 36
 Détection orange: score min bonne réponse=356, score max mauvaise réponse=0 (seuil 20)
-Sans image: 0
-Anomalies: 6 (bloquantes: 0)
+Sans image: 22
+Doublons fusionnés: 84
+Anomalies: 29 (bloquantes: 0)
 
+Q1267 (bloc A+B, p.21): pas d'image (question gardée sans image)
+Q1302 (bloc A+B, p.26): pas d'image (question gardée sans image)
+Q1385 (bloc A+B, p.37): pas d'image (question gardée sans image)
+Q1394 (bloc A+B, p.37): pas d'image (question gardée sans image)
+Q1629 (bloc A+B, p.59): pas d'image (question gardée sans image)
+Q1726 (bloc A+B, p.69): pas d'image (question gardée sans image)
+Q1735 (bloc A+B, p.71): pas d'image (question gardée sans image)
 Q1913 (bloc A+B, p.89): seulement 2 réponses (A/B), vérifié dans le PDF
+Q1982 (bloc A+B, p.97): pas d'image (question gardée sans image)
+Q2007 (bloc A+B, p.99): pas d'image (question gardée sans image)
+Q2104 (bloc A+B, p.110): pas d'image (question gardée sans image)
+Q2105 (bloc A+B, p.110): pas d'image (question gardée sans image)
+Q2173 (bloc A+B, p.117): pas d'image (question gardée sans image)
 Q2219 (bloc A+B, p.122): seulement 2 réponses (A/B), vérifié dans le PDF
+Q2243 (bloc A+B, p.124): pas d'image (question gardée sans image)
+Q2527 (bloc A+B, p.133): pas d'image (question gardée sans image)
+Q2594 (bloc A+B, p.136): pas d'image (question gardée sans image)
+Q2595 (bloc A+B, p.137): pas d'image (question gardée sans image)
+Q2597 (bloc A+B, p.137): pas d'image (question gardée sans image)
+Q2600 (bloc A+B, p.137): pas d'image (question gardée sans image)
+Q2601 (bloc A+B, p.137): pas d'image (question gardée sans image)
+Q2602 (bloc A+B, p.137): pas d'image (question gardée sans image)
+Q2669 (bloc A+B, p.144): pas d'image (question gardée sans image)
+Q2686 (bloc A+B, p.146): pas d'image (question gardée sans image)
 Q3284 (bloc C, p.46): seulement 2 réponses (A/B), vérifié dans le PDF
 Q3632 (bloc D, p.21): seulement 2 réponses (A/B), vérifié dans le PDF
+Q3915 (bloc D, p.66): pas d'image (question gardée sans image)
 Q4297 (bloc E, p.48): seulement 2 réponses (A/B), vérifié dans le PDF
 Q4963 (bloc F, p.75): seulement 2 réponses (A/B), vérifié dans le PDF
+
+Doublons fusionnés (retiré -> conservé):
+Q991 -> Q1606
+Q994 -> Q2136
+Q995 -> Q1609
+Q996 -> Q1625
+Q997 -> Q2138
+Q1011 -> Q1630
+Q1012 -> Q1631
+Q1013 -> Q1633
+Q1018 -> Q1635
+Q1019 -> Q1636
+Q1021 -> Q1688
+Q1022 -> Q1689
+Q1024 -> Q1691
+Q1025 -> Q1699
+Q1037 -> Q1266
+Q1038 -> Q1265
+Q1043 -> Q1232
+Q1044 -> Q1230
+Q1125 -> Q1540
+Q1126 -> Q1965
+Q1127 -> Q1541
+Q1128 -> Q2271
+Q1130 -> Q1544
+Q1131 -> Q1545
+Q1135 -> Q1586
+Q1138 -> Q1587
+Q1143 -> Q1547
+Q1144 -> Q1574
+Q1147 -> Q2128
+Q1153 -> Q1700
+Q1159 -> Q1342
+Q1160 -> Q1343
+Q1161 -> Q1344
+Q1163 -> Q1323
+Q1165 -> Q1325
+Q1170 -> Q1328
+Q1175 -> Q2060
+Q1187 -> Q1363
+Q1191 -> Q1365
+Q1194 -> Q2104
+Q1197 -> Q2103
+Q1267 -> Q1035
+Q1382 -> Q1196
+Q1579 -> Q1146
+Q1750 -> Q1454
+Q1777 -> Q1473
+Q1778 -> Q1474
+Q1779 -> Q1475
+Q1806 -> Q1385
+Q1807 -> Q1388
+Q1840 -> Q1460
+Q1841 -> Q1463
+Q1844 -> Q1479
+Q1862 -> Q1495
+Q1863 -> Q1505
+Q1864 -> Q1506
+Q1865 -> Q1507
+Q1867 -> Q1508
+Q1973 -> Q1257
+Q1976 -> Q1677
+Q1977 -> Q1678
+Q1991 -> Q1784
+Q1998 -> Q1645
+Q1999 -> Q1646
+Q2000 -> Q1647
+Q2061 -> Q2027
+Q2063 -> Q1486
+Q2064 -> Q1487
+Q2066 -> Q1488
+Q2067 -> Q1496
+Q2068 -> Q1497
+Q2151 -> Q1480
+Q2152 -> Q1483
+Q2157 -> Q1540
+Q2159 -> Q1407
+Q2161 -> Q1684
+Q2162 -> Q1330
+Q2182 -> Q1479
+Q2241 -> Q1576
+Q2607 -> Q1326
+Q2699 -> Q2024
+Q3733 -> Q3630
+Q3789 -> Q3784
+Q4734 -> Q4541

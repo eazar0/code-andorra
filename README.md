@@ -1,6 +1,6 @@
 # Code Andorra — révision du code de la route
 
-Application pour réviser les 2 842 questions officielles de l'examen théorique andorran (blocs A+B, C, D, E, F).
+Application pour réviser les 2 781 questions officielles de l'examen théorique andorran (blocs A+B, C, D, E, F). Les questions posées plusieurs fois sous des numéros différents ne sont comptées qu'une fois.
 
 ## Utilisation
 
@@ -31,7 +31,7 @@ Elle est enregistrée automatiquement **sur chaque appareil, séparément**. Pou
 | `app/` | L'application publiée : HTML/CSS/JS sans dépendance. |
 | `app/config.js` | Réglages : format de l'examen, rythme, intervalles de révision. |
 | `app/data.js`, `app/img/` | Questions et images, générées par l'extraction. Ne pas modifier à la main. |
-| `tools/extract.py` | Extraction des PDF (`pdf/`, non publiés) : `python3 -I tools/extract.py`. Nécessite poppler. Produit `tools/extract_report.txt`. |
+| `tools/extract.py` | Extraction des PDF (`pdf/`, non publiés) : `python3 -I tools/extract.py`. Nécessite poppler. Fusionne les doublons et produit `tools/extract_report.txt`. |
 | `tools/test_core.js` | Tests : `node --test tools/test_core.js`. Lancés aussi avant chaque publication. |
 | `.github/workflows/pages.yml` | Publie `app/` sur GitHub Pages à chaque envoi sur `main`. |
 

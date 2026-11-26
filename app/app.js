@@ -38,6 +38,7 @@
 
   const CFG = window.CONFIG;
   const QUESTIONS = window.QUESTIONS;
+  const ALIASES = window.QUESTION_ALIASES || {};
   const Core = window.Core;
   const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
   const BLOCS = Core.blocStats(QUESTIONS, Core.emptyProgress(), CFG).map((b) => b.bloc);
@@ -96,7 +97,13 @@
     }
     if (!raw) return Core.emptyProgress();
     try {
-      return Core.validateProgress(JSON.parse(raw));
+      const p = Core.validateProgress(JSON.parse(raw));
+      const moved = Core.applyAliases(p, ALIASES);
+      if (moved) {
+        console.info('Progression reportée depuis ' + moved + ' doublon(s) fusionné(s)');
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(p)); } catch (e) { console.error('Report des doublons non enregistré', e); }
+      }
+      return p;
     } catch (e) {
       console.error('Progression enregistrée illisible', e);
       // On garde une copie intacte pour ne rien perdre.
@@ -661,6 +668,7 @@
       let data;
       try {
         data = Core.validateProgress(JSON.parse(reader.result));
+        Core.applyAliases(data, ALIASES);
       } catch (e) {
         console.error('Sauvegarde refusée', e);
         window.alert('Ce fichier n’est pas une sauvegarde valide.\n\n' + e.message);

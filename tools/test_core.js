@@ -11,6 +11,11 @@ require(path.join(__dirname, '..', 'app', 'config.js'));
 require(path.join(__dirname, '..', 'app', 'data.js'));
 const CFG = window.CONFIG;
 const QUESTIONS = window.QUESTIONS;
+const ALIASES = window.QUESTION_ALIASES;
+
+// Questions sans image dans les PDF (mise en page pleine largeur). Audit du 2026-11-26.
+const NO_IMAGE_IDS = new Set(['1302', '1385', '1394', '1629', '1726', '1735', '1982', '2007', '2104', '2105', '2173',
+  '2243', '2527', '2594', '2595', '2597', '2600', '2601', '2602', '2669', '2686', '3915']);
 
 function seeded(seed) { // mulberry32
   return function () {
@@ -33,13 +38,33 @@ test('data.js : toutes les questions sont bien formées', () => {
     assert.ok(q.o.length === 2 || q.o.length === 3, 'options ' + q.id);
     assert.ok(q.o.every((o) => o.length > 0), 'option vide ' + q.id);
     assert.ok(Number.isInteger(q.a) && q.a >= 0 && q.a < q.o.length, 'réponse ' + q.id);
-    assert.match(q.img, /^[0-9a-f]{12}\.jpg$/, 'image ' + q.id);
+    if (NO_IMAGE_IDS.has(q.id)) assert.equal(q.img, null, 'image inattendue ' + q.id);
+    else assert.match(q.img, /^[0-9a-f]{12}\.jpg$/, 'image ' + q.id);
+  }
+});
+
+test('data.js : aucun doublon (même énoncé, mêmes options, même bonne réponse)', () => {
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const seen = new Map();
+  for (const q of QUESTIONS) {
+    const key = [norm(q.q), q.o.map(norm).sort().join('|'), norm(q.o[q.a])].join('#');
+    assert.ok(!seen.has(key), 'doublon ' + seen.get(key) + ' / ' + q.id);
+    seen.set(key, q.id);
+  }
+});
+
+test('data.js : chaque doublon fusionné renvoie vers une question existante', () => {
+  const ids = new Set(QUESTIONS.map((q) => q.id));
+  assert.ok(Object.keys(ALIASES).length > 0);
+  for (const [oldId, newId] of Object.entries(ALIASES)) {
+    assert.ok(!ids.has(oldId), 'question retirée encore présente ' + oldId);
+    assert.ok(ids.has(newId), 'cible absente ' + newId);
   }
 });
 
 test('data.js : chaque image référencée existe', () => {
   const fs = require('node:fs');
-  for (const q of QUESTIONS) {
+  for (const q of QUESTIONS.filter((x) => x.img)) {
     assert.ok(fs.existsSync(path.join(__dirname, '..', 'app', 'img', q.img)), 'image manquante ' + q.img);
   }
 });
@@ -208,4 +233,25 @@ test('validation des sauvegardes', () => {
   assert.throws(() => Core.validateProgress(null), /illisible/);
   assert.throws(() => Core.validateProgress({ version: 99 }), /version/);
   assert.throws(() => Core.validateProgress(Object.assign(Core.emptyProgress(), { q: { 1: { b: 'x' } } })), /mal formée/);
+});
+
+test('doublons fusionnés : la progression est reportée sur la question conservée', () => {
+  const p = Core.emptyProgress();
+  Core.recordAnswer(p, 'old1', true, 5, CFG);           // seule révisée -> déplacée
+  Core.recordAnswer(p, 'old2', false, 9, CFG);          // plus récente que keep2 -> l'emporte
+  Core.recordAnswer(p, 'keep2', true, 3, CFG);
+  Core.recordAnswer(p, 'old3', true, 1, CFG);           // plus ancienne que keep3 -> écartée
+  Core.recordAnswer(p, 'keep3', false, 4, CFG);
+  Core.recordAnswer(p, 'other', true, 2, CFG);          // sans alias -> intacte
+  const other = p.q.other;
+  const moved = Core.applyAliases(p, { old1: 'keep1', old2: 'keep2', old3: 'keep3', unknown: 'x' });
+  assert.equal(moved, 3);
+  assert.deepEqual(Object.keys(p.q).sort(), ['keep1', 'keep2', 'keep3', 'other']);
+  assert.equal(p.q.keep1.lastDay, 5);
+  assert.equal(p.q.keep2.lastDay, 9);
+  assert.equal(p.q.keep2.last, false);
+  assert.equal(p.q.keep3.lastDay, 4);
+  assert.equal(p.q.other, other);
+  assert.equal(Core.applyAliases(p, { old1: 'keep1' }), 0);
+  assert.equal(Core.applyAliases(p, undefined), 0);
 });
