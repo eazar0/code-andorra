@@ -1,0 +1,674 @@
+[
+ {
+  "id": "4741",
+  "verdict": "ok",
+  "correct": "La responsabilité d'un accident revient à la personne qui l'a causé par son comportement. Être propriétaire du véhicule ou avoir souscrit l'assurance ne suffit pas à rendre responsable.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le titulaire n'est pas « toujours » responsable : s'il n'a pas causé l'accident, ou si quelqu'un d'autre conduisait, ce n'est pas lui l'auteur."
+   },
+   {
+    "option": 1,
+    "why": "L'assurance paie les dommages, mais celui qui l'a souscrite n'est pas pour autant l'auteur de l'accident."
+   }
+  ],
+  "rule": "Responsable = celui qui a causé l'accident, pas le propriétaire ni l'assuré.",
+  "theme": "accidents",
+  "terms": [
+   {
+    "ca": "titular del vehicle",
+    "fr": "titulaire (propriétaire) du véhicule"
+   },
+   {
+    "ca": "autor del fet",
+    "fr": "auteur des faits"
+   }
+  ]
+ },
+ {
+  "id": "4742",
+  "verdict": "ok",
+  "correct": "Le frein à main empêche le véhicule de bouger, et couper le contact limite le risque d'incendie (fuite de carburant, court-circuit). Ce sont les deux gestes simples et rapides à faire.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Des cales peuvent aider en plus, mais la réponse attendue est le frein à main avec le contact coupé, qui coupe aussi le risque d'incendie."
+   },
+   {
+    "option": 2,
+    "why": "Débrancher la batterie est long et pas nécessaire : couper le contact suffit, et ça n'immobilise pas le véhicule."
+   }
+  ],
+  "rule": "Véhicule accidenté : frein à main + contact coupé.",
+  "theme": "accidents",
+  "terms": [
+   {
+    "ca": "falques",
+    "fr": "cales"
+   },
+   {
+    "ca": "fre de mà",
+    "fr": "frein à main"
+   },
+   {
+    "ca": "tallar el contacte",
+    "fr": "couper le contact"
+   }
+  ]
+ },
+ {
+  "id": "4743",
+  "verdict": "ok",
+  "correct": "L'assurance obligatoire couvre les dommages causés aux tiers et aux occupants, pas les blessures du conducteur lui-même. Pour être couvert, il faut une garantie complémentaire.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Faux : le conducteur assuré n'est ni un tiers ni un passager, donc l'assurance obligatoire ne couvre pas ses propres blessures."
+   },
+   {
+    "option": 1,
+    "why": "Que le conducteur ait souscrit l'assurance ou non ne change rien : ses propres blessures ne sont jamais couvertes par l'assurance obligatoire."
+   }
+  ],
+  "rule": "Assurance obligatoire = les autres (tiers et occupants), pas le conducteur.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "prenedor de l'assegurança",
+    "fr": "souscripteur de l'assurance"
+   },
+   {
+    "ca": "assegurança obligatòria",
+    "fr": "assurance obligatoire"
+   }
+  ]
+ },
+ {
+  "id": "4744",
+  "verdict": "ok",
+  "correct": "Certaines motos ont aujourd'hui des aides électroniques à la stabilité, et même un airbag. Elles aident à éviter la chute ou à limiter les blessures.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Faux : ces systèmes existent aussi sur certaines motos, pas seulement sur les voitures."
+   },
+   {
+    "option": 2,
+    "why": "Rien n'interdit ces équipements de sécurité, au contraire : ils améliorent la protection."
+   }
+  ],
+  "rule": "",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "coixí de seguretat",
+    "fr": "airbag (coussin de sécurité)"
+   }
+  ]
+ },
+ {
+  "id": "4745",
+  "verdict": "ok",
+  "correct": "Un véhicule s'use même sans accident : freins, pneus, éclairage, etc. doivent être vérifiés souvent, en plus de l'entretien prévu par le constructeur.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'usure est normale et continue : il ne faut pas attendre un accident pour vérifier le véhicule."
+   },
+   {
+    "option": 1,
+    "why": "Sans vérifications régulières, une panne de freins ou de pneus peut survenir sans prévenir."
+   }
+  ],
+  "rule": "Contrôles réguliers + carnet d'entretien du constructeur.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "pla de manteniment",
+    "fr": "plan d'entretien"
+   }
+  ]
+ },
+ {
+  "id": "4746",
+  "verdict": "ok",
+  "correct": "Un même médicament n'agit pas pareil sur tout le monde : l'habitude de le prendre, l'état physique, l'âge ou le mélange avec d'autres produits changent ses effets.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La durée du traitement n'est qu'un facteur parmi d'autres : les effets peuvent varier dès la première prise."
+   },
+   {
+    "option": 2,
+    "why": "Faux : chaque personne réagit différemment, il faut donc observer ses propres réactions avant de conduire."
+   }
+  ],
+  "rule": "Médicament : les effets varient selon la personne, sois prudent.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "hàbit de consum",
+    "fr": "habitude de consommation"
+   }
+  ]
+ },
+ {
+  "id": "4747",
+  "verdict": "ok",
+  "correct": "Les drogues n'ont pas toutes les mêmes effets (certaines excitent, d'autres endorment ou déforment la perception), mais toutes diminuent la capacité à conduire.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Faux : leurs effets sont différents selon la substance."
+   },
+   {
+    "option": 2,
+    "why": "Aucune drogue n'est sans danger au volant : toutes altèrent la conduite d'une façon ou d'une autre."
+   }
+  ],
+  "rule": "Effets différents, danger commun : aucune drogue au volant.",
+  "theme": "conducteur",
+  "terms": []
+ },
+ {
+  "id": "4748",
+  "verdict": "ok",
+  "correct": "Le triangle rouge avec une manche à air annonce un endroit où souffle souvent un fort vent de côté. Tiens fermement le volant et ralentis.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une zone balisée n'est pas signalée par une manche à air."
+   },
+   {
+    "option": 1,
+    "why": "Le panneau des avions montre un avion, pas une manche à air."
+   }
+  ],
+  "rule": "Manche à air = vent latéral fort.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "vent transversal",
+    "fr": "vent latéral (de travers)"
+   },
+   {
+    "ca": "zona abalisada",
+    "fr": "zone balisée"
+   },
+   {
+    "ca": "aeronaus",
+    "fr": "aéronefs"
+   }
+  ]
+ },
+ {
+  "id": "4749",
+  "verdict": "ok",
+  "correct": "Un vent qui vient de gauche pousse la voiture vers la droite. Tu compenses en tenant le volant vers la gauche, fermement mais sans te crisper, pour pouvoir corriger quand une rafale s'arrête.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "L'accotement n'est pas fait pour circuler en voiture : on ralentit, mais on reste sur la chaussée."
+   },
+   {
+    "option": 2,
+    "why": "Tourner vers la droite ajouterait ta correction à la poussée du vent et te ferait sortir de la route."
+   }
+  ],
+  "rule": "On braque du côté d'où vient le vent.",
+  "theme": "montagne-meteo",
+  "terms": [
+   {
+    "ca": "bufa",
+    "fr": "souffle"
+   },
+   {
+    "ca": "voral",
+    "fr": "accotement"
+   },
+   {
+    "ca": "subjectar",
+    "fr": "tenir"
+   }
+  ]
+ },
+ {
+  "id": "4751",
+  "verdict": "ok",
+  "correct": "Le panneau jaune et carré avec deux enfants signale un transport scolaire : des enfants peuvent traverser de façon imprévisible autour du bus arrêté. Tu ralentis et tu t'arrêtes si la situation l'exige.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Les appels de phares ne protègent pas les enfants et ne sont pas faits pour ça : il faut ralentir."
+   },
+   {
+    "option": 2,
+    "why": "Tu croises le bus, tu n'es pas derrière lui, et l'arrêt n'est pas systématique : seulement si c'est nécessaire."
+   }
+  ],
+  "rule": "Bus scolaire à l'arrêt : ralentis, prêt à t'arrêter.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "en creuar-se amb",
+    "fr": "en croisant"
+   },
+   {
+    "ca": "ràfegues de llum",
+    "fr": "appels de phares"
+   },
+   {
+    "ca": "reprendre la marxa",
+    "fr": "repartir"
+   }
+  ]
+ },
+ {
+  "id": "4752",
+  "verdict": "ok",
+  "correct": "Après sa première ITV, une moto doit repasser le contrôle technique tous les 2 ans.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "4 ans est trop long : une fois passée la première ITV, le rythme est de 2 ans."
+   },
+   {
+    "option": 2,
+    "why": "6 mois est beaucoup trop court pour une moto en usage normal."
+   }
+  ],
+  "rule": "Moto : après la première ITV, contrôle tous les 2 ans.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "ITV (inspecció tècnica de vehicles)",
+    "fr": "contrôle technique"
+   }
+  ]
+ },
+ {
+  "id": "4753",
+  "verdict": "ok",
+  "correct": "Une moto est petite et difficile à voir : les feux de croisement allumés le jour la rendent visible pour les autres conducteurs. C'est obligatoire partout, en ville comme hors ville.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'obligation ne se limite pas à la ville : elle vaut sur toutes les routes."
+   },
+   {
+    "option": 1,
+    "why": "Ce n'est pas un simple conseil : rouler à moto de jour sans feux de croisement est une infraction grave."
+   }
+  ],
+  "rule": "Moto = feux de croisement allumés, même en plein jour.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "enllumenat de curt abast",
+    "fr": "feux de croisement"
+   },
+   {
+    "ca": "llum d'encreuament",
+    "fr": "feu de croisement"
+   }
+  ]
+ },
+ {
+  "id": "4754",
+  "verdict": "ok",
+  "correct": "Triangle rouge avec un trait épais vertical et une petite branche qui le rejoint par la droite : ta route est prioritaire, c'est la voie de droite qui s'insère et doit te céder le passage. Reste quand même attentif.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La priorité à droite est indiquée par un autre panneau (une croix) ; ici le trait épais montre que c'est toi qui es prioritaire."
+   },
+   {
+    "option": 2,
+    "why": "Pour céder le passage, le panneau serait un triangle pointe en bas ; ici tu as la priorité."
+   }
+  ],
+  "rule": "Trait épais = ta route, prioritaire.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "incorporació",
+    "fr": "insertion (voie qui rejoint)"
+   },
+   {
+    "ca": "encreuament",
+    "fr": "croisement"
+   },
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   }
+  ]
+ },
+ {
+  "id": "4755",
+  "verdict": "fixed",
+  "correct": "Pour ralentir, tu as les freins mais aussi le frein moteur (lever le pied, rétrograder). Les deux ensemble ménagent les freins, surtout en descente.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Cette réponse oublie le frein moteur : en lâchant l'accélérateur ou en rétrogradant, le moteur ralentit aussi la voiture."
+   },
+   {
+    "option": 2,
+    "why": "Le moteur seul ne suffit pas pour un vrai freinage : les freins restent indispensables."
+   }
+  ],
+  "rule": "Ralentir = freins + frein moteur.",
+  "theme": "vehicule",
+  "terms": []
+ },
+ {
+  "id": "4759",
+  "verdict": "ok",
+  "correct": "Dans une rotonde, ceux qui y circulent déjà sont prioritaires sur ceux qui veulent y entrer, sauf panneau contraire. C'est à celui qui entre d'attendre.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "C'est justement sans panneau particulier que ceux qui sont déjà dans la rotonde sont prioritaires."
+   },
+   {
+    "option": 2,
+    "why": "C'est l'inverse : celui qui entre cède le passage à ceux qui tournent déjà."
+   }
+  ],
+  "rule": "Rotonde : celui qui est dedans passe en premier.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "preferència de pas",
+    "fr": "priorité de passage"
+   },
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   }
+  ]
+ },
+ {
+  "id": "4760",
+  "verdict": "ok",
+  "correct": "Sans panneau, c'est la priorité à droite. Elle s'applique aussi aux vélos : le cycliste arrive par ta droite, tu lui cèdes le passage.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les deux-roues n'ont pas toujours la priorité : ici, c'est parce qu'il vient de droite qu'il passe."
+   },
+   {
+    "option": 2,
+    "why": "Un véhicule à moteur n'a aucune priorité sur un vélo : les règles générales de priorité s'appliquent à tous."
+   }
+  ],
+  "rule": "Vélo ou voiture : sans signal, priorité à droite.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "velocípede",
+    "fr": "cycle (vélo)"
+   },
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   }
+  ]
+ },
+ {
+  "id": "4761",
+  "verdict": "ok",
+  "correct": "La police peut demander un dépistage aux conducteurs lors d'un contrôle préventif, même sans infraction ni accident. Pour un simple usager (piéton par exemple), il faut qu'il soit impliqué dans un accident.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un usager qui n'est pas conducteur ne peut être contrôlé que s'il est impliqué dans un accident."
+   },
+   {
+    "option": 1,
+    "why": "Trop restrictif : les cyclistes et les utilisateurs de VMP peuvent aussi être contrôlés."
+   }
+  ],
+  "rule": "Contrôle préventif = tout conducteur peut être testé.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "proves d'alcoholèmia",
+    "fr": "tests d'alcoolémie"
+   },
+   {
+    "ca": "sotmetre's",
+    "fr": "se soumettre"
+   },
+   {
+    "ca": "requerits",
+    "fr": "sollicités (requis)"
+   }
+  ]
+ },
+ {
+  "id": "4762",
+  "verdict": "ok",
+  "correct": "Le panneau carré bleu avec un T blanc barré de rouge en haut signale une impasse : la rue n'a pas d'autre sortie que par où tu es entré.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un parking réservé se signale avec un P et l'indication des véhicules concernés, pas avec un T."
+   },
+   {
+    "option": 1,
+    "why": "Une place de taxi porte l'inscription « TAXI »."
+   }
+  ],
+  "rule": "T blanc et barre rouge = impasse.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   },
+   {
+    "ca": "sense sortida",
+    "fr": "sans issue (impasse)"
+   }
+  ]
+ },
+ {
+  "id": "4763",
+  "verdict": "ok",
+  "correct": "Dans un tunnel, couper le moteur évite d'accumuler des gaz d'échappement. Les feux de détresse et les feux de position te rendent visible sans éblouir.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Il faut laisser les feux de position, et surtout couper le moteur, ce que cette réponse oublie."
+   },
+   {
+    "option": 2,
+    "why": "Le klaxon ne sert à rien ici, et le moteur continue de tourner et de polluer le tunnel."
+   }
+  ],
+  "rule": "Bloqué en tunnel : moteur coupé, détresse, feux de position.",
+  "theme": "autoroute-tunnel",
+  "terms": [
+   {
+    "ca": "llums de posició",
+    "fr": "feux de position"
+   },
+   {
+    "ca": "llums d'encreuament",
+    "fr": "feux de croisement"
+   },
+   {
+    "ca": "senyal d'emergència",
+    "fr": "feux de détresse"
+   }
+  ]
+ },
+ {
+  "id": "4764",
+  "verdict": "ok",
+  "correct": "Bloqué par la neige, tu peux attendre des heures : un plein permet de garder le chauffage, et vêtements chauds, eau, lampe et nourriture te permettent de tenir.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le téléphone permet d'appeler, mais il ne te protège ni du froid ni de la faim pendant l'attente."
+   },
+   {
+    "option": 2,
+    "why": "Un GPS ne sert à rien si la route est bloquée : il ne remplace pas l'équipement de survie."
+   }
+  ],
+  "rule": "Neige forte : plein, vêtements chauds, eau, lampe, nourriture.",
+  "theme": "montagne-meteo",
+  "terms": [
+   {
+    "ca": "roba d'abric",
+    "fr": "vêtements chauds"
+   },
+   {
+    "ca": "llanterna",
+    "fr": "lampe de poche"
+   },
+   {
+    "ca": "dipòsit",
+    "fr": "réservoir"
+   }
+  ]
+ },
+ {
+  "id": "4765",
+  "verdict": "ok",
+  "correct": "La ligne continue en travers de la voie, avant le passage piéton, est une ligne d'arrêt : c'est là que tu t'arrêtes quand tu dois laisser passer ou quand le feu est rouge.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Cette ligne existe aussi sans feu : elle ne dit pas s'il y a un feu, elle indique où s'arrêter."
+   },
+   {
+    "option": 2,
+    "why": "Le passage piéton commence aux bandes blanches, pas à la ligne d'arrêt placée avant."
+   }
+  ],
+  "rule": "Ligne continue transversale = ligne d'arrêt.",
+  "theme": "marquage",
+  "terms": [
+   {
+    "ca": "línia transversal contínua",
+    "fr": "ligne transversale continue"
+   },
+   {
+    "ca": "detenir-se",
+    "fr": "s'arrêter"
+   },
+   {
+    "ca": "pas de vianants",
+    "fr": "passage piéton"
+   }
+  ]
+ },
+ {
+  "id": "4766",
+  "verdict": "ok",
+  "correct": "Ton feu est vert, mais un piéton avec une canne blanche (non-voyant) traverse encore devant toi. Le feu vert ne donne pas le droit de le mettre en danger : tu ralentis et tu t'arrêtes s'il le faut.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un feu vert n'autorise jamais à foncer sur un piéton qui est encore sur la chaussée."
+   },
+   {
+    "option": 2,
+    "why": "Ce ne sont pas les marques au sol qui t'obligent à t'arrêter (ton feu est vert), c'est la présence du piéton."
+   }
+  ],
+  "rule": "Feu vert ≠ passage forcé : le piéton sur la chaussée d'abord.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "vianants",
+    "fr": "piétons"
+   },
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   }
+  ]
+ },
+ {
+  "id": "4767",
+  "verdict": "ok",
+  "correct": "Pour un camion de 5 m ou moins, une charge longue et indivisible peut dépasser au maximum d'un tiers de la longueur du véhicule, à l'avant comme à l'arrière.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "2 m à l'avant et 3 m à l'arrière, c'est la règle des camions de plus de 5 m."
+   },
+   {
+    "option": 2,
+    "why": "Ces chiffres sont inversés et valent de toute façon pour les camions de plus de 5 m."
+   }
+  ],
+  "rule": "Camion ≤ 5 m : charge qui dépasse d'un tiers maximum de chaque côté.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "sobresortir",
+    "fr": "dépasser (déborder)"
+   },
+   {
+    "ca": "per davant / per darrere",
+    "fr": "à l'avant / à l'arrière"
+   }
+  ]
+ },
+ {
+  "id": "4768",
+  "verdict": "ok",
+  "correct": "Le mauvais temps n'explique pas tout : un conducteur qui ne réduit pas sa vitesse sous la pluie, la neige ou le brouillard augmente beaucoup le risque d'accident.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'état de la route compte, mais pas « uniquement » : le comportement du conducteur joue aussi."
+   },
+   {
+    "option": 2,
+    "why": "Faux : le conducteur et sa vitesse sont souvent le facteur décisif par mauvais temps."
+   }
+  ],
+  "rule": "Mauvais temps : adapte ta vitesse.",
+  "theme": "montagne-meteo",
+  "terms": []
+ },
+ {
+  "id": "4769",
+  "verdict": "ok",
+  "correct": "Les antibrouillards avant servent quand la visibilité baisse fortement : brouillard, pluie ou neige intenses. Ailleurs, ils éblouissent sans rien apporter.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Dans un tunnel, on allume les feux de croisement, pas les antibrouillards."
+   },
+   {
+    "option": 2,
+    "why": "Une voie réversible ne justifie pas les antibrouillards : seule une forte baisse de visibilité les justifie."
+   }
+  ],
+  "rule": "Antibrouillard = visibilité très réduite (brouillard, pluie, neige).",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "llums antiboira",
+    "fr": "feux antibrouillard"
+   },
+   {
+    "ca": "boira",
+    "fr": "brouillard"
+   },
+   {
+    "ca": "carril reversible",
+    "fr": "voie réversible"
+   }
+  ]
+ }
+]

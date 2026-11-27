@@ -1,0 +1,619 @@
+[
+  {
+    "id": "4097",
+    "verdict": "ok",
+    "correct": "Le panneau rond blanc, avec deux voitures grises barrées de bandes noires en diagonale, annule une interdiction de dépasser posée plus tôt. À partir de lui, tu peux de nouveau dépasser, en respectant les autres règles.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "La fin de toutes les interdictions est un panneau blanc barré sans symbole : ici, les deux voitures montrent qu'il ne vise que le dépassement."
+      },
+      {
+        "option": 2,
+        "why": "La fin de route prioritaire est un panneau en losange jaune barré, pas un disque blanc avec deux voitures."
+      }
+    ],
+    "rule": "Disque blanc barré + deux voitures = tu peux de nouveau dépasser.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "avançament",
+        "fr": "dépassement"
+      }
+    ]
+  },
+  {
+    "id": "4098",
+    "verdict": "ok",
+    "correct": "Le panneau met fin à l'interdiction de dépasser, et la ligne centrale devient discontinue juste après. Tu peux donc dépasser la voiture blanche, à condition que la voie soit libre.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Le panneau n'interdit rien : ses bandes noires en diagonale signifient la fin d'une interdiction de dépasser."
+      },
+      {
+        "option": 2,
+        "why": "Après le panneau, la ligne centrale est discontinue : elle permet de la franchir pour dépasser."
+      }
+    ],
+    "rule": "",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "línia contínua",
+        "fr": "ligne continue"
+      }
+    ]
+  },
+  {
+    "id": "4099",
+    "verdict": "ok",
+    "correct": "Le panneau télépéage indique que, sur cette voie, tu peux payer avec un badge de télépéage, si ton véhicule en est équipé. C'est une possibilité offerte, pas une obligation.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Le panneau ne parle pas de carte bancaire : il annonce le paiement par télépéage."
+      },
+      {
+        "option": 1,
+        "why": "Le panneau est carré et bleu : c'est une indication, pas une obligation de payer par télépéage."
+      }
+    ],
+    "rule": "Panneau carré bleu = information, pas obligation.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "peatge",
+        "fr": "péage"
+      },
+      {
+        "ca": "abonar",
+        "fr": "payer"
+      }
+    ]
+  },
+  {
+    "id": "4100",
+    "verdict": "fixed",
+    "correct": "Le carré bleu avec un grand T blanc stylisé est le panneau d'indication du télépéage (péage dynamique). Il signale une voie de péage où l'on peut payer avec un badge.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Un danger d'intersection se signale avec un triangle rouge, pas avec un carré bleu d'indication."
+      },
+      {
+        "option": 2,
+        "why": "« Passage interdit sans s'arrêter » est un panneau rond à bord rouge, placé avant une douane, un contrôle de police ou un péage, pas un carré bleu d'indication."
+      }
+    ],
+    "rule": "T blanc sur carré bleu = télépéage.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "telepeatge",
+        "fr": "télépéage"
+      },
+      {
+        "ca": "detenir-se",
+        "fr": "s'arrêter"
+      }
+    ]
+  },
+  {
+    "id": "4101",
+    "verdict": "ok",
+    "correct": "Si tu pousses ton cyclomoteur à pied, tu es considéré comme un piéton. Mais sur route interurbaine, la loi t'oblige à rester à l'extrême droite de la chaussée, dans le sens de la circulation, avec ton engin.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "La loi prévoit justement ce cas : tu peux circuler en poussant ton cyclomoteur, au bord droit de la chaussée."
+      },
+      {
+        "option": 1,
+        "why": "Le bord gauche vaut pour les piétons ordinaires ; avec un cyclomoteur poussé, sur route interurbaine, c'est l'extrême droite."
+      }
+    ],
+    "rule": "Cyclomoteur poussé à pied, hors agglomération : extrême droite de la chaussée.",
+    "theme": "usagers-vulnerables",
+    "terms": [
+      {
+        "ca": "empènyer",
+        "fr": "pousser"
+      },
+      {
+        "ca": "voral",
+        "fr": "accotement"
+      },
+      {
+        "ca": "calçada",
+        "fr": "chaussée"
+      }
+    ]
+  },
+  {
+    "id": "4102",
+    "verdict": "ok",
+    "correct": "La chaleur fatigue le corps plus vite et réduit la concentration. Par temps chaud, il faut donc faire des pauses plus souvent.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Moins de pauses augmente la fatigue : arriver plus vite ne justifie pas de prendre ce risque."
+      },
+      {
+        "option": 2,
+        "why": "La chaleur ne laisse pas la fatigue inchangée : elle la fait arriver plus tôt, il faut donc s'arrêter plus souvent."
+      }
+    ],
+    "rule": "Chaleur = fatigue plus rapide = pauses plus fréquentes.",
+    "theme": "conducteur",
+    "terms": [
+      {
+        "ca": "descansos",
+        "fr": "pauses"
+      }
+    ]
+  },
+  {
+    "id": "4104",
+    "verdict": "ok",
+    "correct": "Le certificat d'immatriculation porte le nom du propriétaire. Il faut donc le refaire chaque fois que le véhicule change de propriétaire au registre.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Le certificat se renouvelle bien, à chaque changement de propriétaire."
+      },
+      {
+        "option": 2,
+        "why": "Aucun renouvellement périodique n'est prévu : seul un changement de propriétaire l'impose."
+      }
+    ],
+    "rule": "Nouveau propriétaire = nouveau certificat d'immatriculation.",
+    "theme": "documents",
+    "terms": [
+      {
+        "ca": "certificat de matriculació",
+        "fr": "certificat d'immatriculation (carte grise)"
+      },
+      {
+        "ca": "propietat registral",
+        "fr": "propriété inscrite au registre"
+      }
+    ]
+  },
+  {
+    "id": "4105",
+    "verdict": "ok",
+    "correct": "La loi exige un certificat d'immatriculation pour tous les véhicules à moteur, ainsi que pour les remorques et semi-remorques. Sans lui, le véhicule n'a pas le droit de circuler.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Cette réponse oublie les véhicules à moteur, comme les voitures, et ajoute une limite de poids pour les remorques que la loi ne prévoit pas."
+      },
+      {
+        "option": 2,
+        "why": "La loi n'impose pas de limite de masse : tous les véhicules à moteur, remorques et semi-remorques sont concernés, quel que soit leur poids."
+      }
+    ],
+    "rule": "Véhicule à moteur, remorque ou semi-remorque : certificat d'immatriculation obligatoire.",
+    "theme": "documents",
+    "terms": [
+      {
+        "ca": "remolc",
+        "fr": "remorque"
+      },
+      {
+        "ca": "massa màxima autoritzada",
+        "fr": "poids total autorisé en charge (PTAC)"
+      }
+    ]
+  },
+  {
+    "id": "4106",
+    "verdict": "ok",
+    "correct": "Le propriétaire doit signaler au Registre des véhicules tout changement dans les données inscrites, y compris une vente. Il a 15 jours ouvrables pour le faire.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "La loi met cette obligation à la charge du propriétaire, donc du vendeur, et pas seulement de l'acheteur."
+      },
+      {
+        "option": 2,
+        "why": "L'obligation vaut pour tous les véhicules, pas seulement les voitures et les motos, et le délai n'est pas de 10 jours."
+      }
+    ],
+    "rule": "Vente : le vendeur la déclare au Registre dans les 15 jours ouvrables.",
+    "theme": "documents",
+    "terms": [
+      {
+        "ca": "titular",
+        "fr": "titulaire"
+      },
+      {
+        "ca": "dies hàbils",
+        "fr": "jours ouvrables"
+      }
+    ]
+  },
+  {
+    "id": "4107",
+    "verdict": "ok",
+    "correct": "Les clignotants préviennent les autres usagers que tu vas tourner, changer de voie ou te déporter. Les autres en ont besoin à toute heure, de jour comme de nuit.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Il faut signaler une manœuvre aussi en plein jour : sinon, les autres ne peuvent pas l'anticiper."
+      },
+      {
+        "option": 1,
+        "why": "Être vu la nuit, c'est le rôle des feux de position et de croisement, pas des clignotants."
+      }
+    ],
+    "rule": "Clignotant : à chaque manœuvre, jour et nuit.",
+    "theme": "eclairage",
+    "terms": [
+      {
+        "ca": "indicadors de direcció",
+        "fr": "clignotants"
+      }
+    ]
+  },
+  {
+    "id": "4108",
+    "verdict": "ok",
+    "correct": "L'airbag se déploie violemment et très vite. Un support placé sur son trajet empêcherait son ouverture ou serait projeté vers toi : il faut l'installer ailleurs.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Ce n'est pas interdit dans tous les cas : le problème se pose seulement si le support gêne l'ouverture de l'airbag."
+      },
+      {
+        "option": 1,
+        "why": "Un support placé n'importe où près de l'airbag peut bloquer son ouverture ou devenir un projectile."
+      }
+    ],
+    "rule": "Rien sur la trajectoire d'ouverture de l'airbag.",
+    "theme": "securite",
+    "terms": [
+      {
+        "ca": "coixí de seguretat",
+        "fr": "airbag"
+      }
+    ]
+  },
+  {
+    "id": "4111",
+    "verdict": "ok",
+    "correct": "En règle générale, on ne dépasse pas dans une intersection, mais la loi fait une exception pour les ronds-points. Tu peux donc y dépasser, avec prudence.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Être une intersection serait plutôt une raison d'interdire : c'est l'exception prévue par la loi qui permet de dépasser."
+      },
+      {
+        "option": 2,
+        "why": "La loi autorise expressément le dépassement dans les ronds-points."
+      }
+    ],
+    "rule": "Intersection : dépassement interdit, sauf dans un rond-point.",
+    "theme": "depassement",
+    "terms": [
+      {
+        "ca": "rotonda",
+        "fr": "rond-point"
+      }
+    ]
+  },
+  {
+    "id": "4112",
+    "verdict": "ok",
+    "correct": "Le dépassement est interdit dans les intersections, sauf dans les ronds-points : la loi les excepte expressément. Dépasser y reste permis, avec prudence.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Un rond-point est bien une intersection, mais la loi l'exclut justement de l'interdiction de dépasser."
+      },
+      {
+        "option": 1,
+        "why": "L'exception pour les ronds-points ne dépend pas du type de route : urbaine ou interurbaine, c'est pareil."
+      }
+    ],
+    "rule": "",
+    "theme": "depassement",
+    "terms": [
+      {
+        "ca": "interseccions",
+        "fr": "intersections"
+      }
+    ]
+  },
+  {
+    "id": "4113",
+    "verdict": "ok",
+    "correct": "Sauf signalisation contraire, les véhicules qui circulent déjà dans le rond-point ont la priorité. Ceux qui veulent y entrer doivent céder le passage.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Seuls ceux qui sont déjà dans l'anneau sont prioritaires ; un véhicule qui arrive vers le rond-point, de n'importe quel côté, n'a pas de priorité."
+      },
+      {
+        "option": 1,
+        "why": "La priorité à droite ne s'applique pas à l'entrée d'un rond-point : celui qui y circule déjà passe d'abord."
+      }
+    ],
+    "rule": "Rond-point : priorité à celui qui est déjà dedans.",
+    "theme": "priorite",
+    "terms": [
+      {
+        "ca": "s’aproximen",
+        "fr": "s'approchent"
+      }
+    ]
+  },
+  {
+    "id": "4114",
+    "verdict": "ok",
+    "correct": "Le disque bleu avec une flèche oblique blanche est un panneau d'obligation : « passage obligatoire ». La flèche indique de quel côté du refuge ou de l'obstacle tu dois passer.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Le sens unique s'indique avec un panneau carré, pas avec ce disque à flèche oblique."
+      },
+      {
+        "option": 2,
+        "why": "Un disque bleu est un panneau d'obligation, pas un simple conseil."
+      }
+    ],
+    "rule": "Disque bleu = obligation ; flèche oblique = côté imposé.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "refugi",
+        "fr": "refuge (îlot pour piétons)"
+      }
+    ]
+  },
+  {
+    "id": "4115",
+    "verdict": "ok",
+    "correct": "Une voiture doit rouler sur la chaussée. L'accotement ne sert qu'en cas d'urgence, et un bouchon n'en est pas une.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Être pressé n'est pas une urgence au sens de la loi : rouler sur l'accotement reste interdit."
+      },
+      {
+        "option": 1,
+        "why": "Un bouchon ne donne pas le droit d'utiliser l'accotement, qui doit rester libre pour les urgences et les secours."
+      }
+    ],
+    "rule": "Accotement : seulement en cas d'urgence.",
+    "theme": "manoeuvres",
+    "terms": [
+      {
+        "ca": "voral",
+        "fr": "accotement"
+      },
+      {
+        "ca": "retenció",
+        "fr": "bouchon, embouteillage"
+      }
+    ]
+  },
+  {
+    "id": "4116",
+    "verdict": "ok",
+    "correct": "Un trafic dense demande une attention constante et crée du stress, avec beaucoup d'arrêts et de redémarrages. La fatigue arrive donc plus vite.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Le trafic dense n'aide pas à rester frais : il épuise plus vite, à cause de la tension et de l'attention qu'il demande."
+      },
+      {
+        "option": 2,
+        "why": "Le trafic est un facteur reconnu de fatigue : il compte bel et bien."
+      }
+    ],
+    "rule": "Trafic dense = stress = fatigue plus rapide.",
+    "theme": "conducteur",
+    "terms": []
+  },
+  {
+    "id": "4117",
+    "verdict": "ok",
+    "correct": "Après le démarrage d'un diesel, attendre quelques secondes permet à l'huile d'arriver partout et de lubrifier le moteur. Ensuite, pars en douceur : le moteur chauffe mieux en roulant calmement qu'à l'arrêt.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Accélérer à vide use le moteur encore mal lubrifié et gaspille du carburant."
+      },
+      {
+        "option": 1,
+        "why": "Partir tout de suite ne laisse pas à l'huile le temps de bien circuler dans le moteur."
+      }
+    ],
+    "rule": "Diesel : quelques secondes d'attente, puis départ en douceur.",
+    "theme": "vehicule",
+    "terms": [
+      {
+        "ca": "accelerar en buit",
+        "fr": "accélérer à vide (moteur au point mort)"
+      }
+    ]
+  },
+  {
+    "id": "4118",
+    "verdict": "ok",
+    "correct": "Sur les véhicules modernes, l'injection électronique dose seule le carburant au démarrage. Appuyer sur l'accélérateur ne sert à rien et fait gaspiller du carburant.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Accélérer pour démarrer est une vieille habitude des moteurs à carburateur ; ce n'est plus nécessaire."
+      },
+      {
+        "option": 2,
+        "why": "Les moteurs actuels démarrent parfaitement sans toucher à l'accélérateur."
+      }
+    ],
+    "rule": "Démarre sans toucher à l'accélérateur.",
+    "theme": "vehicule",
+    "terms": [
+      {
+        "ca": "trepitjar",
+        "fr": "appuyer sur (une pédale)"
+      },
+      {
+        "ca": "arrencar",
+        "fr": "démarrer"
+      }
+    ]
+  },
+  {
+    "id": "4120",
+    "verdict": "ok",
+    "correct": "Quand tu dépasses un grand véhicule, il te protège du vent venant de la droite. Au moment où tu passes devant lui, la rafale te frappe d'un coup et peut te déporter.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Derrière un grand véhicule, tu es plutôt abrité du vent ; le danger vient quand cet abri disparaît brusquement."
+      },
+      {
+        "option": 1,
+        "why": "Quand un grand véhicule te dépasse, il passe à ta gauche : il ne te sert pas d'abri contre le vent venant de la droite, donc pas d'effet de surprise."
+      }
+    ],
+    "rule": "Vent latéral : attention quand l'abri d'un grand véhicule disparaît.",
+    "theme": "montagne-meteo",
+    "terms": [
+      {
+        "ca": "ràfegues",
+        "fr": "rafales"
+      },
+      {
+        "ca": "bufa",
+        "fr": "souffle"
+      }
+    ]
+  },
+  {
+    "id": "4121",
+    "verdict": "ok",
+    "correct": "Le disque bleu montrant un pneu entouré de chaînes est un panneau d'obligation. Tu ne peux pas continuer sans chaînes ou un autre équipement antineige autorisé.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Un disque bleu impose quelque chose : il ne se contente pas de conseiller les chaînes."
+      },
+      {
+        "option": 1,
+        "why": "Les dangers s'annoncent par des triangles rouges : ce disque bleu fixe une obligation."
+      }
+    ],
+    "rule": "Disque bleu avec chaînes = chaînes obligatoires.",
+    "theme": "montagne-meteo",
+    "terms": [
+      {
+        "ca": "cadenes",
+        "fr": "chaînes"
+      },
+      {
+        "ca": "nevada",
+        "fr": "chute de neige"
+      }
+    ]
+  },
+  {
+    "id": "4122",
+    "verdict": "ok",
+    "correct": "Ce panneau interdit de continuer sans chaînes. Il admet aussi d'autres équipements antineige autorisés, à condition qu'ils agissent au moins sur une roue de chaque côté de l'essieu moteur.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "C'est un disque bleu d'obligation, pas une simple recommandation."
+      },
+      {
+        "option": 1,
+        "why": "La règle n'est pas absolue : d'autres équipements autorisés, aussi efficaces, remplacent les chaînes."
+      }
+    ],
+    "rule": "Chaînes obligatoires, ou un équipement autorisé équivalent.",
+    "theme": "montagne-meteo",
+    "terms": [
+      {
+        "ca": "prosseguir la marxa",
+        "fr": "poursuivre sa route"
+      },
+      {
+        "ca": "dispositius",
+        "fr": "équipements"
+      }
+    ]
+  },
+  {
+    "id": "4123",
+    "verdict": "ok",
+    "correct": "Ce disque bleu impose les chaînes à partir de l'endroit où il est placé. Sans chaînes ou un équipement autorisé équivalent, tu ne peux pas aller plus loin.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Un panneau rond bleu impose : il ne recommande pas."
+      },
+      {
+        "option": 1,
+        "why": "Le panneau n'annonce pas une route fermée : la circulation reste possible, mais avec des chaînes."
+      }
+    ],
+    "rule": "",
+    "theme": "montagne-meteo",
+    "terms": [
+      {
+        "ca": "tallada",
+        "fr": "coupée, fermée"
+      }
+    ]
+  },
+  {
+    "id": "4124",
+    "verdict": "ok",
+    "correct": "L'alcool ralentit les réflexes, trouble la vue et pousse à prendre des risques. C'est l'une des causes principales des accidents.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "L'expérience ne protège pas des effets de l'alcool : un conducteur aguerri a lui aussi les réflexes ralentis."
+      },
+      {
+        "option": 2,
+        "why": "Le lien entre alcool et accidents est bien établi : il ne peut pas être nié."
+      }
+    ],
+    "rule": "Alcool au volant = risque d'accident fortement accru.",
+    "theme": "conducteur",
+    "terms": []
+  },
+  {
+    "id": "4125",
+    "verdict": "ok",
+    "correct": "En cas de choc, surtout par l'arrière, la tête part violemment en arrière. L'appuie-tête bloque ce mouvement et protège le cou (le « coup du lapin »).",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Le confort n'est qu'un plus : l'appuie-tête est d'abord un équipement de sécurité."
+      },
+      {
+        "option": 2,
+        "why": "Il n'est pas fait pour se reposer : il doit arrêter la tête lors d'un choc."
+      }
+    ],
+    "rule": "Appuie-tête bien réglé = cou protégé en cas de choc.",
+    "theme": "securite",
+    "terms": [
+      {
+        "ca": "reposacaps",
+        "fr": "appuie-tête"
+      },
+      {
+        "ca": "coll",
+        "fr": "cou"
+      }
+    ]
+  }
+]

@@ -1,0 +1,649 @@
+[
+  {
+    "id": "2177",
+    "verdict": "ok",
+    "correct": "Ce triangle rouge montre une route principale (trait épais) sur laquelle une petite route vient se raccorder par la gauche. Tu es sur la route prioritaire : ceux qui arrivent de la gauche doivent te céder le passage, mais reste attentif.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Le trait épais représente la route principale, et c'est toi qui es dessus : tu n'es pas sur la route secondaire."
+      },
+      {
+        "option": 2,
+        "why": "Un croisement aurait une route qui traverse des deux côtés ; ici, une seule route arrive, par la gauche."
+      }
+    ],
+    "rule": "Trait épais = ta route prioritaire ; trait fin = la route qui s'insère et qui cède.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "entroncament",
+        "fr": "embranchement"
+      },
+      {
+        "ca": "incorporació",
+        "fr": "insertion"
+      }
+    ]
+  },
+  {
+    "id": "2179",
+    "verdict": "ok",
+    "correct": "Le carré bleu avec un grand P blanc indique un endroit où le stationnement est autorisé. Sans inscription ni symbole en plus, il n'est réservé à personne.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Pour un stationnement réservé, le panneau porterait en plus une inscription ou le symbole d'une catégorie de véhicules."
+      },
+      {
+        "option": 2,
+        "why": "L'interdiction de stationner est un panneau rond, bleu bordé de rouge avec une barre rouge, pas un carré bleu avec un P."
+      }
+    ],
+    "rule": "Carré bleu = information ; P blanc = parking autorisé.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "estacionament",
+        "fr": "stationnement"
+      }
+    ]
+  },
+  {
+    "id": "2180",
+    "verdict": "ok",
+    "correct": "Le losange jaune bordé de blanc signale une route prioritaire ; barré d'une bande noire, il annonce que ta route va perdre cette priorité. Aux prochaines intersections, la priorité ne t'est plus acquise.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Le danger général est un triangle rouge avec un point d'exclamation, pas un losange."
+      },
+      {
+        "option": 2,
+        "why": "Ce panneau ne parle pas d'un danger mais de la fin de ta priorité sur les autres routes."
+      }
+    ],
+    "rule": "Losange jaune = route prioritaire ; losange barré = fin de priorité.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "prioritat",
+        "fr": "priorité"
+      }
+    ]
+  },
+  {
+    "id": "2184",
+    "verdict": "ok",
+    "correct": "De nuit, un deux-roues doit montrer sa position avec une vraie lumière : blanche ou jaune vers l'avant, rouge vers l'arrière, comme toujours sur la route.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Un simple catadioptre à l'arrière ne suffit pas : il ne renvoie que la lumière des autres, il faut un feu rouge allumé."
+      },
+      {
+        "option": 2,
+        "why": "La lumière arrière doit être rouge, pas orange ; l'orange est réservé aux clignotants."
+      }
+    ],
+    "rule": "Devant blanc ou jaune, derrière rouge.",
+    "theme": "eclairage",
+    "terms": [
+      {
+        "ca": "llum",
+        "fr": "feu, lumière"
+      },
+      {
+        "ca": "al darrere",
+        "fr": "à l'arrière"
+      }
+    ]
+  },
+  {
+    "id": "2185",
+    "verdict": "ok",
+    "correct": "Le panneau bleu avec un autobus dans un cadre blanc indique l'emplacement d'un arrêt de bus. L'endroit est réservé aux bus, donc pas question de s'y garer.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Une station de taxis montre un taxi ou le mot « TAXI », pas un autobus."
+      },
+      {
+        "option": 1,
+        "why": "Une voie réservée se signale par des flèches et des voies dessinées ; ici, il n'y a qu'un bus, sans voie."
+      }
+    ],
+    "rule": "",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "parada",
+        "fr": "arrêt"
+      }
+    ]
+  },
+  {
+    "id": "2186",
+    "verdict": "ok",
+    "correct": "Quand un obstacle ne laisse passer qu'un véhicule, celui qui a l'obstacle de son côté de la route doit attendre. Le rouge a les travaux sur sa voie, donc il cède au bleu.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Le bleu a la voie libre de son côté : c'est lui qui a la priorité, pas l'inverse."
+      },
+      {
+        "option": 2,
+        "why": "Le rouge doit s'arrêter et attendre, pas forcément reculer : il suffit qu'il laisse passer le bleu."
+      }
+    ],
+    "rule": "Obstacle de ton côté : tu cèdes. Obstacle à ta gauche : tu passes.",
+    "theme": "priorite",
+    "terms": [
+      {
+        "ca": "pas estret",
+        "fr": "passage étroit"
+      },
+      {
+        "ca": "obres",
+        "fr": "travaux"
+      }
+    ]
+  },
+  {
+    "id": "2187",
+    "verdict": "ok",
+    "correct": "Le rond bleu bordé de rouge avec une croix rouge interdit l'arrêt (et donc aussi le stationnement) du côté où il est placé. Une seule barre interdirait seulement le stationnement ; la croix va plus loin.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Le stationnement interdit se reconnaît à une seule barre rouge ; la croix interdit aussi l'arrêt."
+      },
+      {
+        "option": 1,
+        "why": "Une fin d'interdiction serait un panneau blanc ou gris barré, pas ce rond bleu à croix rouge."
+      }
+    ],
+    "rule": "Une barre = pas de stationnement ; une croix = ni arrêt ni stationnement.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "parada",
+        "fr": "arrêt"
+      },
+      {
+        "ca": "estacionament",
+        "fr": "stationnement"
+      }
+    ]
+  },
+  {
+    "id": "2188",
+    "verdict": "ok",
+    "correct": "Ce poteau blanc à bandes rouges obliques est une balise qui compte la distance avant un passage à niveau. Elle est placée du côté droit de la route, et moins il y a de bandes, plus tu es près.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Cette balise est celle du côté droit ; celle du côté gauche a des bandes inclinées dans l'autre sens."
+      },
+      {
+        "option": 2,
+        "why": "Ce panneau existe bien : c'est une balise d'approche d'un passage à niveau, pont mobile ou quai."
+      }
+    ],
+    "rule": "Balises à bandes rouges : approche d'un passage à niveau, les bandes diminuent en s'approchant.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "pas a nivell",
+        "fr": "passage à niveau"
+      },
+      {
+        "ca": "atansament",
+        "fr": "approche"
+      }
+    ]
+  },
+  {
+    "id": "2189",
+    "verdict": "fixed",
+    "correct": "Triangle pointe en bas, bordé de rouge : c'est le « cédez le passage ». À la prochaine intersection, tu dois laisser passer les véhicules de la route que tu rejoins.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "C'est l'inverse : ce panneau te retire la priorité, il ne te la donne pas."
+      },
+      {
+        "option": 1,
+        "why": "Tu cèdes à tous les véhicules de la route que tu rejoins, vélos compris, pas seulement aux véhicules à moteur."
+      }
+    ],
+    "rule": "Triangle pointe en bas = tu cèdes.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "cedir el pas",
+        "fr": "céder le passage"
+      }
+    ]
+  },
+  {
+    "id": "2191",
+    "verdict": "doubtful",
+    "correct": "Les deux bosses dans le triangle annoncent un profil irrégulier : la route va présenter des bosses ou des creux (dos-d'âne, cassis). Ralentis pour garder le contrôle.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Le règlement andorran rattache aussi la chaussée en mauvais état à ce panneau, mais son sens premier est le changement de profil (bosse ou creux) : c'est la réponse attendue."
+      },
+      {
+        "option": 2,
+        "why": "Le pont mobile a son propre pictogramme, un pont qui s'ouvre, pas des bosses."
+      }
+    ],
+    "rule": "Deux bosses = bosses ou creux sur la route.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "gual",
+        "fr": "cassis, creux"
+      },
+      {
+        "ca": "canvi de rasant",
+        "fr": "changement de profil (bosse)"
+      }
+    ]
+  },
+  {
+    "id": "2193",
+    "verdict": "ok",
+    "correct": "Accélérer puis freiner sans arrêt gaspille l'énergie que tu viens de payer en carburant. Une conduite souple et régulière consomme nettement moins.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "La suspension souffre surtout des chocs et de la mauvaise route, pas des variations de vitesse."
+      },
+      {
+        "option": 1,
+        "why": "Le liquide de frein vieillit avec le temps et l'humidité, pas parce que tu accélères brusquement."
+      }
+    ],
+    "rule": "Conduite souple = moins de carburant.",
+    "theme": "conducteur",
+    "terms": [
+      {
+        "ca": "consum",
+        "fr": "consommation"
+      }
+    ]
+  },
+  {
+    "id": "2194",
+    "verdict": "ok",
+    "correct": "Le triangle montre un creux dans la route : c'est le panneau du cassis (gual), une sorte de cuvette. Il fait partie de la famille des « changements de profil » de la chaussée.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Les pentes ont leur propre panneau avec un pourcentage, pas ce dessin de creux."
+      },
+      {
+        "option": 2,
+        "why": "Ce panneau signale un creux ponctuel sur la route, pas l'inclinaison d'un col ou d'une vallée."
+      }
+    ],
+    "rule": "Creux dessiné = cassis ; bosse dessinée = dos-d'âne.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "gual",
+        "fr": "cassis, creux"
+      },
+      {
+        "ca": "rasant",
+        "fr": "profil de la route"
+      }
+    ]
+  },
+  {
+    "id": "2195",
+    "verdict": "ok",
+    "correct": "L'alcool ralentit tes réflexes et altère ta vision et ton jugement dès les premiers verres. Même une petite quantité suffit à rendre ta conduite moins sûre.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Pas besoin de boire beaucoup : les effets commencent dès une petite quantité."
+      },
+      {
+        "option": 1,
+        "why": "Boire à jeun accélère l'effet, mais l'alcool est dangereux aussi quand on a mangé."
+      }
+    ],
+    "rule": "Alcool au volant : aucune dose sans effet.",
+    "theme": "conducteur",
+    "terms": [
+      {
+        "ca": "en dejú",
+        "fr": "à jeun"
+      },
+      {
+        "ca": "ingerir",
+        "fr": "absorber, boire"
+      }
+    ]
+  },
+  {
+    "id": "2196",
+    "verdict": "ok",
+    "correct": "Le trait épais est ta route, prioritaire ; le trait fin qui arrive par la droite est une route secondaire dont les usagers doivent te céder le passage.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "C'est toi qui as la priorité ; la route qui arrive est celle qui doit céder."
+      },
+      {
+        "option": 2,
+        "why": "Ce triangle avertit d'un danger, il n'interdit rien ; une interdiction de tourner serait un rond à bord rouge."
+      }
+    ],
+    "rule": "Trait épais = ta route prioritaire ; trait fin = la route qui cède.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "entroncament",
+        "fr": "embranchement"
+      },
+      {
+        "ca": "preferent",
+        "fr": "prioritaire"
+      }
+    ]
+  },
+  {
+    "id": "2197",
+    "verdict": "ok",
+    "correct": "Ce panneau bleu avec une croix rouge et « S.O.S », surmonté du mot « ambulància », indique une base d'ambulance en service permanent pour les blessés de la route.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Le panneau hôpital montre un H, pas une croix rouge avec « ambulància »."
+      },
+      {
+        "option": 1,
+        "why": "Le poste de secours a une croix rouge, mais ici l'inscription « ambulància » précise qu'il s'agit d'une base d'ambulance."
+      }
+    ],
+    "rule": "Croix rouge + « ambulància » = base d'ambulance.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "lloc de socors",
+        "fr": "poste de secours"
+      }
+    ]
+  },
+  {
+    "id": "2198",
+    "verdict": "fixed",
+    "correct": "C'est une borne kilométrique : elle te dit où tu te trouves, au kilomètre 12 de la route nommée en haut (CG-1). Pratique pour te situer, par exemple pour appeler les secours.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Ce panneau n'annonce pas d'accès : il indique ta position sur la route où tu roules déjà."
+      },
+      {
+        "option": 1,
+        "why": "Le chiffre n'est pas la longueur de la route mais le point kilométrique où tu te trouves."
+      }
+    ],
+    "rule": "Borne kilométrique = « tu es ici ».",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "carretera general",
+        "fr": "route nationale (andorrane)"
+      },
+      {
+        "ca": "fita quilomètrica",
+        "fr": "borne kilométrique"
+      }
+    ]
+  },
+  {
+    "id": "2200",
+    "verdict": "ok",
+    "correct": "Celui qui s'insère dans une voie doit céder le passage à ceux qui y roulent déjà. La règle de la priorité à droite ne s'applique pas à une insertion sur autoroute.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Venir de ta droite ne lui donne pas la priorité : il s'insère, donc c'est lui qui cède."
+      },
+      {
+        "option": 1,
+        "why": "Le type des routes ne change rien : celui qui s'insère cède toujours à ceux qui circulent."
+      }
+    ],
+    "rule": "Celui qui s'insère cède.",
+    "theme": "autoroute-tunnel",
+    "terms": [
+      {
+        "ca": "incorporar-se",
+        "fr": "s'insérer"
+      },
+      {
+        "ca": "autopista",
+        "fr": "autoroute"
+      }
+    ]
+  },
+  {
+    "id": "2201",
+    "verdict": "ok",
+    "correct": "Le 70 dans un rond sur les deux voies de gauche est une vitesse minimale : seuls ceux qui roulent au moins à cette vitesse peuvent les utiliser. À 60 km/h, tu n'y as pas droit, il te reste la voie de droite.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Tu ne peux pas passer sur les voies centrale ou de gauche : tu roules en dessous de leur vitesse minimale."
+      },
+      {
+        "option": 2,
+        "why": "C'est l'inverse : la voie de droite est la seule sans minimum, faite pour les véhicules lents comme toi."
+      }
+    ],
+    "rule": "Chiffre dans un rond bleu = vitesse minimale.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "carril",
+        "fr": "voie"
+      }
+    ]
+  },
+  {
+    "id": "2202",
+    "verdict": "ok",
+    "correct": "Les ordres de la personne qui règle la circulation passent avant tous les panneaux. Elle voit la situation en direct, alors que les panneaux sont fixes.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Un panneau de danger passe après les ordres de la personne qui règle la circulation."
+      },
+      {
+        "option": 1,
+        "why": "Un panneau d'obligation passe lui aussi après les ordres de la personne qui règle la circulation."
+      }
+    ],
+    "rule": "Agent > balisage > feux > panneaux > marquage.",
+    "theme": "feux-agents",
+    "terms": [
+      {
+        "ca": "encarregat",
+        "fr": "responsable, préposé"
+      },
+      {
+        "ca": "via en reparació",
+        "fr": "route en travaux"
+      }
+    ]
+  },
+  {
+    "id": "2203",
+    "verdict": "ok",
+    "correct": "Sur une forte pente trop étroite pour se croiser, celui qui monte a la priorité. C'est donc celui qui descend qui s'arrête, car il est plus facile de redémarrer en descente qu'en montée.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Celui qui monte a la priorité : le faire arrêter l'obligerait à redémarrer en côte."
+      },
+      {
+        "option": 2,
+        "why": "La loi tranche clairement : ce n'est pas à négocier, celui qui descend s'arrête."
+      }
+    ],
+    "rule": "En forte pente étroite, celui qui monte passe.",
+    "theme": "priorite",
+    "terms": [
+      {
+        "ca": "pujar",
+        "fr": "monter"
+      },
+      {
+        "ca": "baixar",
+        "fr": "descendre"
+      },
+      {
+        "ca": "pas estret",
+        "fr": "passage étroit"
+      }
+    ]
+  },
+  {
+    "id": "2204",
+    "verdict": "fixed",
+    "correct": "Par brouillard, neige ou forte pluie, l'éclairage est obligatoire. Les feux de croisement sont la bonne base : ils éclairent bas, sans éblouir les autres ni te renvoyer la lumière dans les yeux.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Les feux de route sont permis, mais dans le brouillard ou la neige leur lumière se réfléchit et t'éblouit : ce n'est pas l'éclairage de base attendu."
+      },
+      {
+        "option": 2,
+        "why": "L'antibrouillard avant est permis, mais pas obligatoire : le Codi laisse aussi le choix des feux de croisement ou de route."
+      }
+    ],
+    "rule": "Mauvaise visibilité : feux de croisement allumés.",
+    "theme": "eclairage",
+    "terms": [
+      {
+        "ca": "enllumenat d'encreuament",
+        "fr": "feux de croisement"
+      },
+      {
+        "ca": "boira",
+        "fr": "brouillard"
+      },
+      {
+        "ca": "enllumenat de carretera",
+        "fr": "feux de route"
+      }
+    ]
+  },
+  {
+    "id": "2205",
+    "verdict": "ok",
+    "correct": "Là où il y a beaucoup de monde et de circulation, les imprévus se multiplient (piétons, portières, freinages). Réduire ta vitesse te laisse le temps de réagir.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Accélérer dans un trafic dense augmente le risque d'accident sans rendre la circulation plus fluide."
+      },
+      {
+        "option": 2,
+        "why": "Les lignes discontinues peuvent être franchies ; ce n'est pas la règle de conduite attendue ici."
+      }
+    ],
+    "rule": "Beaucoup de monde = moins de vitesse.",
+    "theme": "vitesse",
+    "terms": [
+      {
+        "ca": "aglomeració",
+        "fr": "agglomération"
+      }
+    ]
+  },
+  {
+    "id": "2208",
+    "verdict": "ok",
+    "correct": "Dans une place ou un carrefour, on tourne autour du centre en le laissant à sa gauche, et on reste du côté droit. C'est la règle de base de la circulation à droite.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Laisser l'obstacle central à droite reviendrait à tourner à contresens."
+      },
+      {
+        "option": 2,
+        "why": "Ce n'est pas au choix : sans signalisation contraire, le centre se laisse toujours à gauche."
+      }
+    ],
+    "rule": "Place ou giratoire : centre à ta gauche.",
+    "theme": "priorite",
+    "terms": [
+      {
+        "ca": "plaça",
+        "fr": "place"
+      }
+    ]
+  },
+  {
+    "id": "2209",
+    "verdict": "ok",
+    "correct": "Quand le pneu a roulé, l'air chauffe et la pression monte. Il est donc normal de lire un peu plus que la valeur conseillée à froid ; ne dégonfle pas à chaud.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "À froid, la pression doit correspondre à la valeur conseillée, sans surplus."
+      },
+      {
+        "option": 2,
+        "why": "Un petit surplus est normal quand le pneu est chaud, ce n'est donc pas « jamais »."
+      }
+    ],
+    "rule": "Pression des pneus : on la règle à froid.",
+    "theme": "vehicule",
+    "terms": [
+      {
+        "ca": "pneumàtic",
+        "fr": "pneu"
+      },
+      {
+        "ca": "en calent",
+        "fr": "à chaud"
+      }
+    ]
+  },
+  {
+    "id": "2210",
+    "verdict": "ok",
+    "correct": "Les feux de stop sont rouges et fixes, et plus forts que les feux de position, pour qu'on voie de jour comme de nuit que tu freines.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Les feux de stop restent allumés fixes : le clignotement est réservé à d'autres signaux."
+      },
+      {
+        "option": 2,
+        "why": "L'orange clignotant correspond aux clignotants, pas aux feux de stop, qui sont rouges."
+      }
+    ],
+    "rule": "Feu stop : rouge, fixe, plus fort.",
+    "theme": "eclairage",
+    "terms": [
+      {
+        "ca": "frenada",
+        "fr": "freinage"
+      },
+      {
+        "ca": "groc auto",
+        "fr": "orange"
+      }
+    ]
+  }
+]

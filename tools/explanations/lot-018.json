@@ -1,0 +1,610 @@
+[
+ {
+  "id": "1782",
+  "verdict": "ok",
+  "correct": "Le cercle rouge signale une interdiction, et les deux voitures côte à côte (la rouge à gauche) représentent un dépassement. Il est donc interdit de dépasser les véhicules à moteur à partir de ce panneau.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une autorisation ne s'affiche jamais dans un cercle rouge : c'est un panneau d'interdiction."
+   },
+   {
+    "option": 1,
+    "why": "L'interdiction d'accès aux automobiles ne montre qu'une seule voiture, pas deux côte à côte."
+   }
+  ],
+  "rule": "Deux voitures dans un cercle rouge, la rouge à gauche : dépassement interdit.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "avançament",
+    "fr": "dépassement"
+   }
+  ]
+ },
+ {
+  "id": "1783",
+  "verdict": "fixed",
+  "correct": "Sur ce panneau bleu, la branche terminée par un rectangle rouge est une route sans issue. On ne peut en ressortir que par où on est entré.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une zone de stationnement s'indique avec un « P », pas avec une route barrée par un rectangle rouge."
+   },
+   {
+    "option": 1,
+    "why": "Rien sur ce panneau n'indique une rue privée : le rectangle rouge signifie que la route n'a pas d'issue."
+   }
+  ],
+  "rule": "Rectangle rouge au bout d'une branche = route sans issue.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "tallada",
+    "fr": "coupée, barrée"
+   }
+  ]
+ },
+ {
+  "id": "1784",
+  "verdict": "doubtful",
+  "correct": "C'est un panneau d'interdiction de stationner (fond bleu, bordure et barre rouges). L'horaire écrit dedans précise pendant quelles heures l'interdiction s'applique.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le panneau est un panneau d'interdiction : selon la réponse officielle, l'horaire indique quand le stationnement est interdit, pas quand il est autorisé."
+   },
+   {
+    "option": 1,
+    "why": "Le panneau indique une plage horaire (17 à 23 h), pas des jours du mois."
+   }
+  ],
+  "rule": "Interdiction de stationner + horaire : l'interdiction ne vaut que pendant ces heures.",
+  "theme": "arret-stationnement",
+  "terms": []
+ },
+ {
+  "id": "1785",
+  "verdict": "ok",
+  "correct": "Un cercle rouge avec un piéton interdit l'accès aux piétons. C'est un panneau d'interdiction, pas d'obligation.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une voie obligatoire pour les piétons serait un panneau rond bleu, pas un cercle rouge."
+   },
+   {
+    "option": 1,
+    "why": "Une voie réservée aux piétons serait aussi un panneau rond bleu : le cercle rouge interdit au lieu de réserver."
+   }
+  ],
+  "rule": "Rond rouge = interdit ; rond bleu = obligatoire.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "vianants",
+    "fr": "piétons"
+   }
+  ]
+ },
+ {
+  "id": "1786",
+  "verdict": "ok",
+  "correct": "Le feu rouge plein arrête tous les mouvements, sauf celui qu'indique la flèche verte allumée à côté. Ici, seul le virage à droite est permis.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La flèche verte autorise le virage à droite : l'arrêt n'est donc pas total."
+   },
+   {
+    "option": 1,
+    "why": "Aller tout droit est interdit, puisque le feu principal est rouge."
+   }
+  ],
+  "rule": "Rouge + flèche verte : seul le sens de la flèche est permis.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "endavant",
+    "fr": "tout droit"
+   }
+  ]
+ },
+ {
+  "id": "1787",
+  "verdict": "ok",
+  "correct": "Ce triangle avec une voiture qui dérape et des traces sinueuses prévient que la chaussée peut devenir très glissante.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La chaussée en mauvais état a son propre panneau, qui montre un profil bosselé, pas une voiture qui dérape."
+   },
+   {
+    "option": 2,
+    "why": "La chaussée glissante à cause du verglas ou de la neige a un panneau à part, avec un flocon."
+   }
+  ],
+  "rule": "Voiture qui dérape = chaussée glissante.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "lliscant",
+    "fr": "glissant"
+   },
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   }
+  ]
+ },
+ {
+  "id": "1788",
+  "verdict": "ok",
+  "correct": "Ce panneau carré bleu avec une flèche coudée montre où contourner un obstacle, une déviation ou un rétrécissement. Il indique une position, ce n'est pas un panneau d'obligation.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le « passage obligatoire » est un panneau rond bleu dont la flèche montre de quel côté du refuge passer."
+   },
+   {
+    "option": 1,
+    "why": "La « direction obligatoire » est aussi un panneau rond bleu, pas un carré."
+   }
+  ],
+  "rule": "Panneau carré avec flèche coudée = position d'une déviation ou d'un rétrécissement.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "estrenyiment",
+    "fr": "rétrécissement"
+   },
+   {
+    "ca": "desviació",
+    "fr": "déviation"
+   }
+  ]
+ },
+ {
+  "id": "1790",
+  "verdict": "ok",
+  "correct": "Le feu principal est rouge, mais le feu annexe allume des flèches vertes tout droit et à droite. Le rouge ne vaut donc plus que pour le virage à gauche.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Aller tout droit est autorisé par la flèche verte, et « derrière » n'est pas une direction réglée par ce feu."
+   },
+   {
+    "option": 1,
+    "why": "Tout droit n'est pas interdit, puisqu'une flèche verte l'autorise ; c'est la gauche qui est fermée."
+   }
+  ],
+  "rule": "Flèches vertes allumées = directions permises ; le reste est au rouge.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "al front",
+    "fr": "tout droit"
+   }
+  ]
+ },
+ {
+  "id": "1791",
+  "verdict": "fixed",
+  "correct": "Ce triangle montre un tramway avec son pantographe. Il annonce un croisement avec une ligne de tramway, et le tramway y a la priorité.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le danger indéterminé se signale par un point d'exclamation, pas par un véhicule sur rails."
+   },
+   {
+    "option": 2,
+    "why": "Le passage à niveau sans barrières montre une locomotive, pas un tramway."
+   }
+  ],
+  "rule": "Tramway dans un triangle = croisement de tramway, qui a la priorité.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "tramvia",
+    "fr": "tramway"
+   },
+   {
+    "ca": "encreuament",
+    "fr": "croisement"
+   }
+  ]
+ },
+ {
+  "id": "1792",
+  "verdict": "ok",
+  "correct": "Un tonnage dans un cercle rouge interdit le passage aux véhicules dont la masse en charge dépasse ce chiffre.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ce panneau ne parle pas de stationnement : il interdit le passage selon le poids total du véhicule chargé, pas seulement de sa cargaison."
+   },
+   {
+    "option": 2,
+    "why": "Un cercle rouge interdit : il n'autorise ni ne réserve une voie aux véhicules lourds."
+   }
+  ],
+  "rule": "Tonnes dans un rond rouge = poids total maximum autorisé.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "pes",
+    "fr": "poids"
+   }
+  ]
+ },
+ {
+  "id": "1793",
+  "verdict": "ok",
+  "correct": "Au passage pour piétons, le piéton qui traverse est prioritaire : tu dois t'arrêter avant la ligne et le laisser passer. S'il n'y a personne, tu approches doucement sans être obligé de t'arrêter.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "S'il n'y a aucun piéton, tu n'as pas à t'arrêter ; tu dois seulement arriver assez lentement pour pouvoir le faire."
+   },
+   {
+    "option": 2,
+    "why": "Le passage pour piétons protège les piétons ; il ne crée aucune priorité pour les autres véhicules."
+   }
+  ],
+  "rule": "Piéton sur le passage = je m'arrête avant la ligne.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "ultrapassar",
+    "fr": "franchir"
+   },
+   {
+    "ca": "vianants",
+    "fr": "piétons"
+   }
+  ]
+ },
+ {
+  "id": "1794",
+  "verdict": "ok",
+  "correct": "Le fond bleu barré d'une croix rouge interdit l'arrêt et le stationnement, du panneau jusqu'à la prochaine intersection.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'interdiction ne vise pas seulement le croisement : elle s'applique tout le long, du panneau jusqu'à l'intersection."
+   },
+   {
+    "option": 2,
+    "why": "C'est le panneau à une seule barre qui interdit le stationnement et laisse l'arrêt permis ; la croix interdit aussi l'arrêt."
+   }
+  ],
+  "rule": "Une barre = stationnement interdit ; une croix = arrêt et stationnement interdits.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "parada",
+    "fr": "arrêt"
+   },
+   {
+    "ca": "estacionament",
+    "fr": "stationnement"
+   }
+  ]
+ },
+ {
+  "id": "1795",
+  "verdict": "ok",
+  "correct": "« ITV » signifie inspection technique des véhicules : ce panneau bleu indique où se trouve une station de contrôle technique.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "« ITV » n'a rien à voir avec la télévision : c'est le contrôle technique."
+   },
+   {
+    "option": 2,
+    "why": "Aucun panneau routier n'indique une chaîne de télé ; « ITV » désigne l'inspection des véhicules."
+   }
+  ],
+  "rule": "ITV = contrôle technique.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "inspecció tècnica de vehicles",
+    "fr": "contrôle technique"
+   }
+  ]
+ },
+ {
+  "id": "1796",
+  "verdict": "fixed",
+  "correct": "Ce triangle montre une file de voitures l'une derrière l'autre. Il prévient d'un tronçon où la circulation est arrêtée ou ralentie par un bouchon.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'obstruction de la chaussée signale des véhicules arrêtés par une panne ou un accident, pas une file de voitures."
+   },
+   {
+    "option": 1,
+    "why": "La visibilité réduite a un autre pictogramme ; ici, c'est la file de voitures qui compte."
+   }
+  ],
+  "rule": "File de voitures dans un triangle = risque de bouchon.",
+  "theme": "signalisation",
+  "terms": []
+ },
+ {
+  "id": "1797",
+  "verdict": "ok",
+  "correct": "Un panneau blanc avec le seul nom d'une localité en noir marque l'entrée dans cette agglomération. À partir de là, les règles de la circulation en ville s'appliquent.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Une direction se signale avec une flèche ou une indication de direction, pas seulement par un nom de lieu."
+   },
+   {
+    "option": 2,
+    "why": "Ce panneau ne donne pas une information communale : il marque la limite de l'agglomération."
+   }
+  ],
+  "rule": "Nom de localité seul sur fond blanc = entrée d'agglomération.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "població",
+    "fr": "agglomération"
+   }
+  ]
+ },
+ {
+  "id": "1798",
+  "verdict": "ok",
+  "correct": "Un bras tendu à l'horizontale arrête tous ceux qui arrivent dans une direction qui croise ce bras, donc de face et de dos. Les véhicules qui arrivent derrière l'agent doivent s'arrêter.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le bras tendu à l'horizontale ne donne aucune autorisation de tourner : c'est un ordre d'arrêt."
+   },
+   {
+    "option": 2,
+    "why": "Ceux qui arrivent par le côté circulent dans l'axe du bras : ce signal ne les arrête pas."
+   }
+  ],
+  "rule": "Bras à l'horizontale : arrêt pour ceux qui viennent de face et de dos.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "aturar-se",
+    "fr": "s'arrêter"
+   }
+  ]
+ },
+ {
+  "id": "1800",
+  "verdict": "fixed",
+  "correct": "Ce triangle montre une voiture qui tombe d'un quai dans l'eau. Il prévient que la route débouche sur un quai ou un cours d'eau.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le panneau de pont mobile montre un pont qui peut se lever ou pivoter, pas une voiture qui tombe dans l'eau depuis un quai."
+   },
+   {
+    "option": 2,
+    "why": "La barrière et le dénivelé le long de la route ont leurs propres panneaux ; ici, c'est l'eau au bout du quai qui compte."
+   }
+  ],
+  "rule": "Voiture qui tombe dans l'eau = quai.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "moll",
+    "fr": "quai"
+   },
+   {
+    "ca": "desnivell",
+    "fr": "dénivelé"
+   }
+  ]
+ },
+ {
+  "id": "1801",
+  "verdict": "fixed",
+  "correct": "Ce rond bleu est un panneau d'obligation : il t'impose d'aller tout droit ou de tourner à droite. Comme tu dois suivre l'une de ces flèches, tourner à gauche t'est interdit.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "C'est bien un panneau d'obligation, mais imposer tout droit ou à droite revient à interdire de tourner à gauche."
+   },
+   {
+    "option": 2,
+    "why": "Ce panneau ne parle pas de dépassement : il fixe seulement les directions permises."
+   }
+  ],
+  "rule": "Rond bleu à flèches : seules les directions montrées sont permises.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "girar",
+    "fr": "tourner"
+   },
+   {
+    "ca": "avançar",
+    "fr": "dépasser"
+   }
+  ]
+ },
+ {
+  "id": "1803",
+  "verdict": "fixed",
+  "correct": "L'agent tend le bras vers un véhicule précis : il demande à ce conducteur de s'arrêter, par exemple pour un contrôle.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ce geste vise un conducteur précis et lui demande de s'arrêter ; il n'interdit pas la circulation à tout le monde."
+   },
+   {
+    "option": 2,
+    "why": "Le sens interdit est un panneau ; ici, l'agent commande un arrêt, pas un sens de circulation."
+   }
+  ],
+  "rule": "",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "parada",
+    "fr": "arrêt"
+   }
+  ]
+ },
+ {
+  "id": "1804",
+  "verdict": "ok",
+  "correct": "La croix rouge sur ce panneau bleu indique un poste de secours, c'est-à-dire un endroit reconnu où l'on peut recevoir des soins d'urgence.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "L'hôpital a son propre panneau, différent de la croix rouge."
+   },
+   {
+    "option": 2,
+    "why": "La base d'ambulances a un panneau à part, distinct du poste de secours."
+   }
+  ],
+  "rule": "Croix rouge sur panneau bleu = poste de secours.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "socors",
+    "fr": "secours"
+   }
+  ]
+ },
+ {
+  "id": "1805",
+  "verdict": "ok",
+  "correct": "Un triangle annonce un danger : ici, un endroit où des cyclistes traversent ou débouchent souvent. Ce panneau n'oblige rien et ne réserve rien.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une voie réservée aux cyclistes se signale par un panneau rond bleu, pas par un triangle."
+   },
+   {
+    "option": 1,
+    "why": "Une obligation pour les cyclistes serait aussi un panneau rond bleu ; le triangle avertit seulement."
+   }
+  ],
+  "rule": "Triangle = danger ; rond bleu = obligation.",
+  "theme": "signalisation",
+  "terms": []
+ },
+ {
+  "id": "1808",
+  "verdict": "ok",
+  "correct": "Sur une route à trois voies à double sens, tu roules sur la voie de droite. La voie du milieu sert seulement pour dépasser ponctuellement ou pour tourner à gauche, et la voie de gauche est interdite.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La voie de gauche appartient au sens inverse : il est interdit d'y circuler."
+   },
+   {
+    "option": 1,
+    "why": "La visibilité ne permet pas de choisir sa voie : on reste à droite et on n'utilise le milieu que pour dépasser."
+   }
+  ],
+  "rule": "Trois voies à double sens : droite pour rouler, milieu pour dépasser, gauche interdite.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "carril",
+    "fr": "voie"
+   },
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   }
+  ]
+ },
+ {
+  "id": "1809",
+  "verdict": "ok",
+  "correct": "Serrer à droite est la règle de base. C'est encore plus important quand tu croises un véhicule venant en face, pour garder assez d'espace latéral et éviter le choc.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une chaussée en mauvais état demande surtout d'adapter sa vitesse ; ce n'est pas le cas où serrer à droite compte le plus."
+   },
+   {
+    "option": 1,
+    "why": "En approchant d'un carrefour, tu dois parfois te placer ailleurs, par exemple au centre pour tourner à gauche."
+   }
+  ],
+  "rule": "Croisement avec un véhicule = je serre à droite.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "creuar-se",
+    "fr": "croiser"
+   },
+   {
+    "ca": "cruïlla",
+    "fr": "carrefour"
+   },
+   {
+    "ca": "ferm",
+    "fr": "revêtement"
+   }
+  ]
+ },
+ {
+  "id": "1810",
+  "verdict": "ok",
+  "correct": "L'arrêt (parada) est une immobilisation brève, de moins de deux minutes, pour prendre ou déposer des personnes ou des choses, et le conducteur reste dans le véhicule. Au-delà, c'est un stationnement.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La différence ne tient pas au caractère volontaire : l'arrêt comme le stationnement sont voulus, et ce qui les distingue, c'est la durée."
+   },
+   {
+    "option": 1,
+    "why": "C'est l'inverse : moins de deux minutes, c'est un arrêt ; plus, c'est un stationnement."
+   }
+  ],
+  "rule": "Moins de 2 minutes et conducteur présent = arrêt ; sinon = stationnement.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "parada",
+    "fr": "arrêt"
+   },
+   {
+    "ca": "estacionament",
+    "fr": "stationnement"
+   },
+   {
+    "ca": "detenció",
+    "fr": "immobilisation"
+   }
+  ]
+ },
+ {
+  "id": "1812",
+  "verdict": "ok",
+  "correct": "Sans signalisation, c'est la priorité à droite qui s'applique. Quand les deux tournent à gauche, celui qui n'a personne à sa droite passe en premier.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le critère est la droite libre, pas la gauche."
+   },
+   {
+    "option": 2,
+    "why": "La vitesse d'un véhicule ne donne jamais la priorité."
+   }
+  ],
+  "rule": "Carrefour sans panneau : celui qui a la droite libre passe d'abord.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "encreuament",
+    "fr": "intersection"
+   }
+  ]
+ }
+]

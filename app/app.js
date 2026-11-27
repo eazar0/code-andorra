@@ -6,7 +6,6 @@
   const EXAM_KEY = 'permis-andorra-exam-v1';
   const LETTERS = 'ABCD';
   const SECONDS_PER_QUESTION = 15; // pour afficher une durée indicative
-  const NEW_PER_DAY_CHOICES = [20, 40, 60, 100];
 
   const $ = (id) => document.getElementById(id);
   const view = $('view');
@@ -42,6 +41,17 @@
   const Core = window.Core;
   const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
   const BLOCS = Core.blocStats(QUESTIONS, Core.emptyProgress(), CFG).map((b) => b.bloc);
+
+  // Explications (facultatives : l'app fonctionne sans, question par question).
+  const EXPL = window.EXPLANATIONS || {};
+  const THEME_LABELS = window.EXPLANATION_THEMES || {};
+  if (!window.EXPLANATIONS) console.warn('explanations.js absent : questions affichées sans explication');
+  const themeOf = (q) => (EXPL[q.id] && EXPL[q.id].t) || null;
+  const HAS_THEMES = QUESTIONS.some((q) => themeOf(q) && THEME_LABELS[themeOf(q)]);
+  const NUMBER_QS = Core.numberQuestions(QUESTIONS);
+
+  // Libellés des réglages « auto » et « illimité » (valeurs spéciales de config.js).
+  const choiceLabel = (v) => (v === 'auto' ? 'Auto' : v === 'unlimited' ? '∞' : String(v));
 
   // ---------- Petit utilitaire DOM (textContent partout : aucun risque d'injection) ----------
 
@@ -80,6 +90,10 @@
   function fmtPct(x) { return Math.round(x * 100) + ' %'; }
   function today() { return Core.dayNumber(new Date()); }
   function minutesFor(n) { return Math.max(1, Math.round((n * SECONDS_PER_QUESTION) / 60)); }
+  function examDateLabel() {
+    const day = Core.examDay(progress);
+    return day === null ? '' : new Date(day * 86400000).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  }
 
   // ---------- Stockage ----------
 
@@ -97,11 +111,18 @@
     }
     if (!raw) return Core.emptyProgress();
     try {
-      const p = Core.validateProgress(JSON.parse(raw));
+      const parsed = JSON.parse(raw);
+      const oldVersion = parsed && parsed.version;
+      const p = Core.validateProgress(parsed, CFG);
       const moved = Core.applyAliases(p, ALIASES);
-      if (moved) {
-        console.info('Progression reportée depuis ' + moved + ' doublon(s) fusionné(s)');
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(p)); } catch (e) { console.error('Report des doublons non enregistré', e); }
+      if (moved) console.info('Progression reportée depuis ' + moved + ' doublon(s) fusionné(s)');
+      if (oldVersion !== p.version) {
+        console.info('Progression convertie de la version ' + oldVersion + ' à ' + p.version + ' (FSRS)');
+        // Copie intacte de l'ancienne version, au cas où.
+        try { localStorage.setItem(STORE_KEY + '-v' + oldVersion, raw); } catch (e) { console.error('Copie de l’ancienne progression non enregistrée', e); }
+      }
+      if (moved || oldVersion !== p.version) {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(p)); } catch (e) { console.error('Progression convertie non enregistrée', e); }
       }
       return p;
     } catch (e) {
@@ -211,10 +232,35 @@
     const g = Core.globalStats(QUESTIONS, progress, t, CFG);
     const plan = Core.dailyPlan(QUESTIONS, progress, t, CFG, Math.random);
     const todo = plan.due.length + plan.fresh.length;
-    const est = Core.estimate(QUESTIONS, progress, CFG);
+    const est = Core.estimate(QUESTIONS, progress, t, CFG);
     const errors = Core.errorQuestions(QUESTIONS, progress).length;
+    const leeches = Core.leechQuestions(QUESTIONS, progress, CFG).length;
     const pendingExam = loadExam();
     const lastExam = progress.exams[progress.exams.length - 1];
+    const left = Core.daysLeft(progress, t);
+    const examDate = examDateLabel();
+
+    // Compte à rebours et rythme nécessaire pour avoir tout vu avant l'examen.
+    let countdown;
+    if (left === null || left < 0) {
+      countdown = el('button', { class: 'card resume', type: 'button', onclick: showSettings },
+        el('span', { text: left === null ? 'Indique la date de ton examen pour un planning sur mesure' : 'Ton examen est passé ? Mets à jour sa date' }),
+        el('span', { text: '→' }));
+    } else {
+      const unseen = g.total - g.seen;
+      const perDay = left > 0 ? Math.ceil((unseen + Core.newSeenToday(progress, t)) / left) : unseen;
+      countdown = el('section', { class: 'card countdown' },
+        el('p', { class: 'eyebrow', text: 'Examen · ' + examDate }),
+        el('h2', { text: left === 0 ? 'C’est aujourd’hui, bonne chance !' : left === 1 ? 'Demain' : 'Dans ' + left + ' jours' }),
+        unseen
+          ? el('p', { class: 'muted', text: left > 0
+            ? 'Pour tout voir à temps : environ ' + plural(perDay, 'nouvelle question', 'nouvelles questions') + ' par jour (' + plural(unseen, 'jamais vue', 'jamais vues') + ').'
+            : plural(unseen, 'question jamais vue', 'questions jamais vues') + '. Concentre-toi sur la révision finale.' })
+          : el('p', { class: 'muted', text: 'Tu as vu toutes les questions. Consolide tes points faibles.' }),
+        left <= CFG.finalReviewDays
+          ? el('button', { class: 'btn secondary', type: 'button', onclick: startFinal, text: 'Révision finale : mes questions les plus fragiles' })
+          : null);
+    }
 
     const hero = todo > 0
       ? el('section', { class: 'card hero' },
@@ -252,7 +298,9 @@
           el('span', { class: 'score ' + level, text: '≈ ' + Math.round(est.expectedScore) + '/' + CFG.exam.questions }),
           el('span', { class: 'muted', text: 'Chances de réussite : ' + fmtPct(est.passProbability) })),
         bar(est.passProbability, level),
-        el('p', { class: 'small muted', text: 'Il faut ' + CFG.exam.passMark + '/' + CFG.exam.questions + '. Estimation d’après tes réponses ; les examens blancs la confirment.' }));
+        el('p', { class: 'small muted', text: 'Il faut ' + CFG.exam.passMark + '/' + CFG.exam.questions + '. Estimation '
+          + (est.horizon === 'exam' ? 'pour le jour de l’examen' : 'à une semaine')
+          + ' si tu t’arrêtais maintenant, d’après ce que tu as retenu ; les examens blancs la confirment.' }));
     }
 
     const stats = el('section', { class: 'card' },
@@ -272,93 +320,143 @@
     const tiles = el('section', { class: 'tiles' },
       tile('📝', 'Examen blanc', lastExam ? 'Dernier : ' + lastExam.score + '/' + lastExam.total + (lastExam.passed ? ' ✓' : '') : CFG.exam.questions + ' questions · ' + CFG.exam.minutes + ' min', showExamIntro),
       tile('🎯', 'Mes erreurs', errors ? plural(errors, 'à reprendre', 'à reprendre') : 'Aucune', startErrors, errors),
+      tile('🪤', 'Pièges', leeches ? plural(leeches, 'question ratée', 'questions ratées') + ' ' + CFG.leechLapses + '× ou plus' : 'Aucun pour l’instant', startLeeches, leeches),
+      HAS_THEMES ? tile('🧭', 'Par thème', 'Repère tes points faibles', showThemes) : null,
       tile('📚', 'Par bloc', BLOCS.length + ' blocs', showBlocs),
-      tile('⚙️', 'Paramètres', 'Sauvegarde, rythme', showSettings));
+      tile('🗒️', 'Fiches', 'Chiffres à retenir' + (HAS_THEMES ? ', lexique' : ''), showSheets),
+      tile('⚙️', 'Paramètres', 'Date d’examen, rythme', showSettings));
 
-    screen('Code Andorra', { home: true, name: 'home' }, examBanner, hero, readiness, stats, tiles);
+    screen('Code Andorra', { home: true, name: 'home' }, examBanner, hero, countdown, readiness, stats, tiles);
     keyHandler = (e) => {
       if (e.key === 'Enter') { startDaily(); return true; }
       return false;
     };
   }
 
-  // ---------- Séries de questions (jour, bloc, erreurs) ----------
+  // ---------- Séries de questions (jour, bloc, thème, erreurs…) ----------
 
-  // source() renvoie les ids de la prochaine série ; null/[] s'il n'y a plus rien.
-  // daily : en fin de série, proposer de continuer au-delà de l'objectif du jour.
-  function startSession(title, ids, source, daily) {
-    if (!ids.length) { showHome(); return; }
-    const s = {
+  // Taille d'un paquet de questions : la taille de série choisie, ou un paquet de la série continue.
+  function chunkSize() {
+    const n = Core.sessionSize(progress, CFG);
+    return Number.isFinite(n) ? n : CFG.unlimitedChunk;
+  }
+
+  // run() renvoie les ids de la prochaine série ; [] s'il n'y a plus rien.
+  // opts.daily : en fin de série, signaler l'objectif du jour. opts.empty : écran si rien à réviser.
+  function startSession(title, run, opts) {
+    const ids = run();
+    if (!ids.length) { if (opts && opts.empty) opts.empty(); else showHome(); return; }
+    renderQuestion({
       title: title,
       items: ids.slice(),
       index: 0,
-      done: new Set(),      // ids déjà notés dans cette série (seul le 1er essai compte)
-      requeued: new Set(),
+      done: new Set(),      // ids déjà notés dans cette série (le bilan ne compte que le 1er essai)
+      relearn: new Map(),   // id -> nombre de reprises après une erreur
       results: [],
-      source: source,
-      daily: !!daily,
-    };
-    renderQuestion(s);
+      source: run,
+      daily: !!(opts && opts.daily),
+      unlimited: !(opts && opts.fixed) && !Number.isFinite(Core.sessionSize(progress, CFG)),
+      opts: opts || {},
+    });
+  }
+
+  // Série fixe (erreurs d'un examen blanc) : pas de série suivante.
+  function startFixedSession(title, ids) {
+    let given = false;
+    startSession(title, () => (given ? [] : (given = true, ids.slice())), { fixed: true });
+  }
+
+  function emptyScreen(title, icon, heading, text) {
+    return () => screen(title, { name: 'empty' },
+      el('section', { class: 'card empty' },
+        el('p', { class: 'empty-icon', text: icon }),
+        el('h2', { text: heading }),
+        el('p', { class: 'muted', text: text }),
+        el('button', { class: 'btn secondary', type: 'button', onclick: goHome, text: 'Retour à l’accueil' })));
   }
 
   // Révisions dues et nouvelles questions du jour ; une fois l'objectif atteint,
   // l'entraînement continue sans limite (Core.extraBatch).
   function startDaily() {
-    const run = () => {
-      const plan = Core.dailyPlan(QUESTIONS, progress, today(), CFG, Math.random);
-      const batch = Core.nextBatch(plan, CFG.sessionSize, Math.random);
-      return (batch.length ? batch : Core.extraBatch(QUESTIONS, progress, CFG.sessionSize, Math.random)).map((q) => q.id);
-    };
-    startSession('Révision du jour', run(), run, true);
+    startSession('Révision du jour', () => {
+      const t = today();
+      const plan = Core.dailyPlan(QUESTIONS, progress, t, CFG, Math.random);
+      const batch = Core.nextBatch(plan, chunkSize(), Math.random);
+      return (batch.length ? batch : Core.extraBatch(QUESTIONS, progress, t, CFG, chunkSize(), Math.random)).map((q) => q.id);
+    }, { daily: true });
   }
 
-  function startBloc(bloc) {
-    const run = () => Core.blocBatch(QUESTIONS, progress, today(), bloc, CFG.sessionSize, Math.random).map((q) => q.id);
-    const ids = run();
-    if (!ids.length) {
-      // Tout le bloc est vu et rien n'est dû : révision libre d'une série au hasard.
-      const all = Core.shuffle(QUESTIONS.filter((q) => q.bloc === bloc), Math.random).slice(0, CFG.sessionSize).map((q) => q.id);
-      startSession('Bloc ' + bloc, all, null);
-      return;
-    }
-    startSession('Bloc ' + bloc, ids, run);
+  function startSubset(title, subset) {
+    startSession(title, () => Core.subsetBatch(subset, progress, today(), CFG, chunkSize(), Math.random).map((q) => q.id));
   }
+
+  function startBloc(bloc) { startSubset('Bloc ' + bloc, QUESTIONS.filter((q) => q.bloc === bloc)); }
 
   function startErrors() {
-    const run = () => Core.errorQuestions(QUESTIONS, progress).slice(0, CFG.sessionSize).map((q) => q.id);
-    const ids = run();
-    if (!ids.length) {
-      screen('Mes erreurs', { name: 'errors' },
-        el('section', { class: 'card empty' },
-          el('p', { class: 'empty-icon', text: '🎉' }),
-          el('h2', { text: 'Aucune erreur à reprendre' }),
-          el('p', { class: 'muted', text: 'Les questions ratées apparaîtront ici jusqu’à ce que tu les réussisses.' }),
-          el('button', { class: 'btn secondary', type: 'button', onclick: goHome, text: 'Retour à l’accueil' })));
-      return;
-    }
-    startSession('Mes erreurs', ids, run);
+    startSession('Mes erreurs', () => Core.errorQuestions(QUESTIONS, progress).slice(0, chunkSize()).map((q) => q.id), {
+      empty: emptyScreen('Mes erreurs', '🎉', 'Aucune erreur à reprendre', 'Les questions ratées apparaîtront ici jusqu’à ce que tu les réussisses.'),
+    });
+  }
+
+  function startLeeches() {
+    // Sans celles déjà réussies aujourd'hui (sinon « Série suivante » reposerait les mêmes).
+    const pending = () => {
+      const t = today();
+      return Core.leechQuestions(QUESTIONS, progress, CFG).filter((q) => { const s = progress.q[q.id]; return s.lastDay !== t || !s.last; });
+    };
+    startSession('Pièges', () => pending().slice(0, chunkSize()).map((q) => q.id), {
+      empty: emptyScreen('Pièges', '🪤', 'Aucun piège pour l’instant', 'Les questions ratées au moins ' + CFG.leechLapses + ' fois apparaîtront ici : ce sont celles à travailler en priorité.'),
+    });
+  }
+
+  function startFinal() {
+    startSession('Révision finale', () => Core.finalBatch(QUESTIONS, progress, today(), CFG, chunkSize(), Math.random).map((q) => q.id), {
+      empty: emptyScreen('Révision finale', '✅', 'Tout est revu pour aujourd’hui', 'Fais un examen blanc pour te mettre en conditions.'),
+    });
+  }
+
+  // Explication sous chaque réponse et encadré « À retenir » (si l'explication existe).
+  function showExplanation(q, order, buttons, after) {
+    const ex = EXPL[q.id];
+    if (!ex) return;
+    buttons.forEach((b, i) => {
+      const orig = order[i];
+      const why = orig === q.a ? ex.c : ex.w && ex.w[orig];
+      if (why) b.querySelector('.otext').appendChild(el('span', { class: 'oexpl', text: why }));
+    });
+    const terms = (ex.k || []).map((t) => t[0] + ' = ' + t[1]).join(' · ');
+    if (!ex.r && !terms && !ex.v) return;
+    after.appendChild(el('section', { class: 'card memo' },
+      ex.r ? el('p', {}, el('strong', { text: '💡 À retenir : ' }), ex.r) : null,
+      terms ? el('p', { class: 'small' }, el('strong', { text: 'Catalan : ' }), terms) : null,
+      ex.v ? el('p', { class: 'small muted', text: '⚠️ Explication à vérifier : en cas de doute, la bonne réponse officielle fait foi.' }) : null));
   }
 
   function renderQuestion(s) {
     const q = byId.get(s.items[s.index]);
-    const isNew = !progress.q[q.id];
+    const state = progress.q[q.id];
     const order = Core.optionOrder(q, Math.random);
     let answered = false;
+    let autoTimer = null;
 
     const total = s.items.length;
     const head = el('div', { class: 'qhead' },
-      el('span', { text: 'Question ' + (s.index + 1) + ' / ' + total }),
-      isNew ? el('span', { class: 'pill', text: 'Nouvelle' }) : null,
-      s.requeued.has(q.id) && s.done.has(q.id) ? el('span', { class: 'pill warn', text: 'Deuxième essai' }) : null);
+      el('span', { text: 'Question ' + (s.index + 1) + (s.unlimited ? '' : ' / ' + total) }),
+      !state ? el('span', { class: 'pill', text: 'Nouvelle' }) : null,
+      s.done.has(q.id) ? el('span', { class: 'pill warn', text: 'Nouvel essai' }) : null,
+      state && !s.done.has(q.id) && state.lapses >= CFG.leechLapses ? el('span', { class: 'pill warn', text: 'Piège · ratée ' + state.lapses + '×' }) : null,
+      el('button', { class: 'link', type: 'button', onclick: () => finish(), text: 'Terminer' }));
 
     const feedback = el('div', { class: 'feedback', 'aria-live': 'polite' });
     const nextBtn = el('button', { class: 'btn primary big', type: 'button', onclick: () => next(), text: 'Continuer' });
     const actionBar = el('div', { class: 'actionbar', hidden: true }, el('div', { class: 'stack' }, feedback, nextBtn));
+    const after = el('div', { class: 'after' });
+    const qtext = el('h2', { class: 'qtext', text: q.q });
 
     const buttons = order.map((orig, pos) =>
       el('button', { class: 'option', type: 'button', onclick: () => choose(pos) },
         el('span', { class: 'letter', text: LETTERS[pos] }),
-        el('span', { class: 'otext', text: q.o[orig] })));
+        el('span', { class: 'otext' }, el('span', { text: q.o[orig] }))));
 
     function choose(pos) {
       if (answered) return;
@@ -371,22 +469,45 @@
         else if (i === pos) b.classList.add('wrong');
         else b.classList.add('dim');
       });
+      // Une reprise dans la même série met FSRS à jour, mais ne retire pas la question de « Mes erreurs ».
+      Core.recordAnswer(progress, q.id, correct, today(), CFG, { relearn: s.done.has(q.id) });
+      saveProgress();
       if (!s.done.has(q.id)) {
         s.done.add(q.id);
-        Core.recordAnswer(progress, q.id, correct, today(), CFG);
-        saveProgress();
         s.results.push({ id: q.id, correct: correct });
-        if (!correct && !s.requeued.has(q.id)) {
-          s.requeued.add(q.id);
-          s.items.push(q.id); // on la repose en fin de série
+      }
+      let requeued = false;
+      if (!correct) {
+        const n = s.relearn.get(q.id) || 0;
+        // Série continue : charger le paquet suivant d'abord, pour garder l'écart de relearnGap questions.
+        if (s.unlimited && s.index + 1 + CFG.relearnGap > s.items.length) {
+          s.items.push(...s.source().filter((id) => !s.done.has(id) && !s.items.includes(id)));
+        }
+        const pos = Core.relearnPosition(s.index, s.items.length, CFG.relearnGap);
+        // Juste après la correction, la reprise ne servirait à rien : elle reviendra demain.
+        if (n < CFG.relearnMax && pos > s.index + 1) {
+          s.relearn.set(q.id, n + 1);
+          s.items.splice(pos, 0, q.id);
+          requeued = true;
         }
       }
       const correctPos = order.indexOf(q.a);
       feedback.textContent = '';
       feedback.className = 'feedback ' + (correct ? 'ok' : 'ko');
       feedback.appendChild(el('strong', { text: correct ? '✓ Bonne réponse' : '✗ La bonne réponse est ' + LETTERS[correctPos] }));
-      if (!correct && s.requeued.has(q.id) && s.items.lastIndexOf(q.id) > s.index) {
-        feedback.appendChild(el('span', { text: 'Tu la reverras à la fin de la série.' }));
+      if (requeued) feedback.appendChild(el('span', { text: 'Elle reviendra dans quelques questions.' }));
+      showExplanation(q, order, buttons, after);
+      // Les explications s'affichent sous les réponses : on remonte l'énoncé en haut de l'écran
+      // (l'image n'est plus utile) pour garder question, réponses et explications visibles.
+      if (EXPL[q.id]) qtext.scrollIntoView({ block: 'start', behavior: 'smooth' });
+
+      if (correct && progress.settings.autoAdvance) {
+        const stay = el('button', { class: 'link', type: 'button', text: 'Rester sur cette question',
+          onclick: () => { clearTimeout(autoTimer); countdown.remove(); stay.remove(); } });
+        const countdown = el('div', { class: 'bar thin auto' }, el('div', { class: 'bar-fill', style: 'animation-duration:' + CFG.autoAdvanceMs + 'ms' }));
+        feedback.append(countdown, stay);
+        autoTimer = setTimeout(next, CFG.autoAdvanceMs);
+        cleanup = () => clearTimeout(autoTimer);
       }
       actionBar.hidden = false;
       nextBtn.focus({ preventScroll: true });
@@ -394,23 +515,37 @@
     }
 
     function next() {
+      clearTimeout(autoTimer);
       s.index += 1;
+      if (s.index >= s.items.length && s.unlimited) {
+        // Série continue : paquet suivant, sans les questions déjà vues dans cette série.
+        const more = s.source().filter((id) => !s.done.has(id));
+        s.items.push(...more);
+      }
       if (s.index < s.items.length) renderQuestion(s);
       else renderSessionEnd(s);
     }
 
+    function finish() {
+      clearTimeout(autoTimer);
+      if (s.results.length) renderSessionEnd(s); else goHome();
+    }
+
     screen(s.title, { name: 'quiz' },
       el('div', { class: 'quiz' },
-        bar(s.index / total, 'thin'),
+        bar(s.unlimited ? 0 : s.index / total, 'thin'),
         head,
         el('article', { class: 'card qcard' },
           questionImage(q),
-          el('h2', { class: 'qtext', text: q.q })),
-        el('div', { class: 'options' }, buttons)),
+          qtext),
+        el('div', { class: 'options' }, buttons),
+        after),
       actionBar);
     preloadImage(byId.get(s.items[s.index + 1]));
 
     keyHandler = (e) => {
+      // Entrée/Espace sur un autre bouton (Terminer, Rester, image) : action normale de ce bouton.
+      if ((e.key === 'Enter' || e.key === ' ') && e.target instanceof HTMLButtonElement && e.target !== nextBtn) return false;
       const k = e.key.toLowerCase();
       const pos = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 }[k];
       if (!answered && pos !== undefined && pos < buttons.length) { choose(pos); return true; }
@@ -428,7 +563,8 @@
     const firstTry = s.results;
     const ok = firstTry.filter((r) => r.correct).length;
     const wrong = firstTry.filter((r) => !r.correct).map((r) => byId.get(r.id));
-    const nextIds = s.source ? s.source() : [];
+    const nextIds = s.source().filter((id) => byId.has(id));
+    const again = () => startSession(s.title, s.source, s.opts);
 
     const list = wrong.length
       ? el('section', { class: 'card' },
@@ -437,7 +573,8 @@
             q.img ? el('img', { class: 'thumb', src: 'img/' + q.img, alt: '', loading: 'lazy' }) : null,
             el('div', {},
               el('p', { class: 'rq', text: q.q }),
-              el('p', { class: 'ra ok', text: '✓ ' + q.o[q.a] }))))),
+              el('p', { class: 'ra ok', text: '✓ ' + q.o[q.a] }),
+              EXPL[q.id] && EXPL[q.id].r ? el('p', { class: 'ra small', text: '💡 ' + EXPL[q.id].r }) : null)))),
           el('p', { class: 'small muted', text: 'Ces questions reviendront demain.' }))
       : null;
 
@@ -447,14 +584,15 @@
         el('h2', { text: ok + ' / ' + firstTry.length + ' du premier coup' }),
         bar(firstTry.length ? ok / firstTry.length : 0, ok === firstTry.length ? 'good' : 'mid'),
         el('div', { class: 'row' },
-          nextIds && nextIds.length
-            ? el('button', { class: 'btn primary big', type: 'button', onclick: () => startSession(s.title, nextIds, s.source, s.daily), text: 'Série suivante' })
+          nextIds.length
+            ? el('button', { class: 'btn primary big', type: 'button', onclick: again, text: 'Série suivante' })
             : null,
           el('button', { class: 'btn secondary big', type: 'button', onclick: goHome, text: 'Accueil' }))),
       list);
     keyHandler = (e) => {
+      if (e.key === 'Enter' && e.target instanceof HTMLButtonElement) return false; // bouton choisi au clavier
       if (e.key === 'Enter') {
-        if (nextIds && nextIds.length) startSession(s.title, nextIds, s.source, s.daily); else goHome();
+        if (nextIds.length) again(); else goHome();
         return true;
       }
       return false;
@@ -469,7 +607,7 @@
     screen('Par bloc', { name: 'blocs' },
       el('p', { class: 'muted intro', text: 'Choisis un bloc pour travailler ses questions en priorité.' }),
       el('section', { class: 'list' }, stats.map((b) => {
-        const due = Core.dueQuestions(QUESTIONS, progress, t, b.bloc).length;
+        const due = Core.dueQuestions(QUESTIONS, progress, t, CFG, b.bloc).length;
         return el('button', { class: 'card listitem', type: 'button', onclick: () => startBloc(b.bloc) },
           el('div', { class: 'li-head' },
             el('strong', { text: 'Bloc ' + b.bloc }),
@@ -477,6 +615,65 @@
           bar(b.mastered / b.total, 'good'),
           el('span', { class: 'small muted', text: [b.total - b.seen ? plural(b.total - b.seen, 'jamais vue', 'jamais vues') : 'Tout vu', due ? plural(due, 'à revoir', 'à revoir') : null].filter(Boolean).join(' · ') }));
       })));
+  }
+
+  // ---------- Par thème ----------
+
+  function showThemes() {
+    const stats = Core.groupStats(QUESTIONS, progress, CFG, themeOf).filter((b) => THEME_LABELS[b.key]);
+    // Les plus faibles d'abord : taux de réussite sur les questions vues, les thèmes jamais travaillés à la fin.
+    const rate = (b) => (b.answers ? b.correct / b.answers : 2);
+    stats.sort((x, y) => rate(x) - rate(y) || y.total - x.total);
+    const untagged = QUESTIONS.filter((q) => !THEME_LABELS[themeOf(q)]).length;
+    screen('Par thème', { name: 'themes' },
+      el('p', { class: 'muted intro', text: 'Tes points faibles en premier : le pourcentage est ton taux de bonnes réponses dans le thème.' }),
+      el('section', { class: 'list' }, stats.map((b) => {
+        const r = b.answers ? b.correct / b.answers : null;
+        const level = r === null ? '' : r >= 0.9 ? 'good' : r >= 0.75 ? 'mid' : 'low';
+        return el('button', { class: 'card listitem', type: 'button', onclick: () => startSubset(THEME_LABELS[b.key], QUESTIONS.filter((q) => themeOf(q) === b.key)) },
+          el('div', { class: 'li-head' },
+            el('strong', { text: THEME_LABELS[b.key] }),
+            el('span', { class: 'muted', text: r === null ? 'pas encore travaillé' : fmtPct(r) + ' de réussite' })),
+          bar(b.seen / b.total, level || 'thin'),
+          el('span', { class: 'small muted', text: b.seen + '/' + b.total + ' vues · ' + b.mastered + ' maîtrisées' }));
+      })),
+      untagged ? el('p', { class: 'small muted intro', text: plural(untagged, 'question n’a', 'questions n’ont') + ' pas encore de thème.' }) : null);
+  }
+
+  // ---------- Fiches : chiffres à retenir et lexique ----------
+
+  function showSheets() {
+    const groups = new Map();
+    NUMBER_QS.forEach((q) => {
+      const k = THEME_LABELS[themeOf(q)] || 'Autres';
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(q);
+    });
+    const keys = [...groups.keys()].sort((a, b) => (a === 'Autres') - (b === 'Autres') || a.localeCompare(b, 'fr'));
+
+    const lexicon = new Map();
+    QUESTIONS.forEach((q) => ((EXPL[q.id] && EXPL[q.id].k) || []).forEach(([ca, fr]) => {
+      const key = ca.toLowerCase();
+      if (!lexicon.has(key)) lexicon.set(key, [ca, fr]);
+    }));
+    const words = [...lexicon.values()].sort((a, b) => a[0].localeCompare(b[0], 'ca'));
+
+    screen('Fiches', { name: 'sheets' },
+      el('section', { class: 'card' },
+        el('h3', { text: 'Chiffres à retenir' }),
+        el('p', { class: 'small muted', text: plural(NUMBER_QS.length, 'question dont', 'questions dont') + ' la bonne réponse contient un chiffre (vitesses, distances, âges, durées…). Tirées des réponses officielles.' }),
+        el('button', { class: 'btn secondary', type: 'button', onclick: () => startSubset('Chiffres à retenir', NUMBER_QS), text: 'M’entraîner sur ces questions' }),
+        keys.map((k) => el('details', { class: 'sheet' },
+          el('summary', { text: k + ' (' + groups.get(k).length + ')' }),
+          el('ul', { class: 'facts' }, groups.get(k).map((q) => el('li', {},
+            el('p', { class: 'rq', text: q.q }),
+            el('p', { class: 'ra ok', text: '✓ ' + q.o[q.a] }))))))),
+      words.length
+        ? el('section', { class: 'card' },
+            el('h3', { text: 'Lexique catalan' }),
+            el('p', { class: 'small muted', text: 'Les mots des questions à reconnaître le jour de l’examen.' }),
+            el('dl', { class: 'lexicon' }, words.flatMap(([ca, fr]) => [el('dt', { text: ca }), el('dd', { text: fr })])))
+        : null);
   }
 
   // ---------- Examen blanc ----------
@@ -632,7 +829,7 @@
         el('p', { class: 'muted', text: 'Il fallait ' + CFG.exam.passMark + '. Durée : ' + fmtTime(seconds * 1000) + '.' }),
         el('div', { class: 'row' },
           mistakes.length
-            ? el('button', { class: 'btn primary big', type: 'button', onclick: () => startSession('Erreurs de l’examen', mistakes.map((m) => m.q.id), null), text: 'Revoir mes erreurs' })
+            ? el('button', { class: 'btn primary big', type: 'button', onclick: () => startFixedSession('Erreurs de l’examen', mistakes.map((m) => m.q.id)), text: 'Revoir mes erreurs' })
             : null,
           el('button', { class: 'btn secondary big', type: 'button', onclick: goHome, text: 'Accueil' }))),
       mistakes.length
@@ -667,7 +864,7 @@
     reader.onload = () => {
       let data;
       try {
-        data = Core.validateProgress(JSON.parse(reader.result));
+        data = Core.validateProgress(JSON.parse(reader.result), CFG);
         Core.applyAliases(data, ALIASES);
       } catch (e) {
         console.error('Sauvegarde refusée', e);
@@ -693,21 +890,71 @@
     showSettings();
   }
 
+  // Choix exclusif (boutons segmentés) enregistré dans progress.settings[key].
+  function segmented(key, choices, current, disabled) {
+    return el('div', { class: 'segmented', role: 'radiogroup', style: 'grid-template-columns:repeat(' + choices.length + ',1fr)' }, choices.map((v) =>
+      el('button', { type: 'button', role: 'radio', 'aria-checked': String(v === current), class: v === current ? 'on' : '',
+        disabled: disabled && disabled(v), onclick: () => { progress.settings[key] = v; saveProgress(); showSettings(); }, text: choiceLabel(v) })));
+  }
+
   function showSettings() {
-    const current = Core.newPerDay(progress, CFG);
+    const t = today();
+    const s = progress.settings;
+    const currentNew = s.newPerDay === undefined ? CFG.newPerDay : s.newPerDay;
+    const currentSize = s.sessionSize === undefined ? CFG.sessionSize : s.sessionSize;
+    const quota = Core.dailyNewQuota(QUESTIONS, progress, t, CFG);
     const unseen = QUESTIONS.length - Object.keys(progress.q).length;
+    const left = Core.daysLeft(progress, t);
     const fileInput = el('input', { type: 'file', accept: 'application/json,.json', hidden: true,
       onchange: (e) => { const f = e.target.files[0]; if (f) restoreBackup(f); e.target.value = ''; } });
 
+    const dateInput = el('input', { type: 'date', class: 'date', value: s.examDate || '', 'aria-label': 'Date de l’examen',
+      onchange: (e) => {
+        const v = e.target.value;
+        // Saisie au clavier en cours (année incomplète, ex. 0202) : on attend une date complète.
+        if (v && Core.dayFromISO(v) === null) return;
+        if (v) {
+          const firstTime = !s.examDate;
+          s.examDate = v;
+          // Premier réglage de la date : rythme calculé automatiquement (modifiable ensuite).
+          if (firstTime && s.newPerDay !== 'unlimited') { s.newPerDay = 'auto'; toast('Rythme réglé automatiquement sur ta date d’examen'); }
+        } else {
+          delete s.examDate;
+          if (s.newPerDay === 'auto') delete s.newPerDay;
+        }
+        saveProgress();
+        showSettings();
+      } });
+
+    let rhythm;
+    if (!unseen) rhythm = 'Tu as vu toutes les questions.';
+    else if (!Number.isFinite(quota)) rhythm = 'Sans limite : la révision du jour continue tant qu’il reste des questions jamais vues.';
+    else if (quota === 0) rhythm = 'Aucune nouvelle question : seulement les révisions.';
+    else rhythm = (currentNew === 'auto' ? quota + ' par jour en ce moment. ' : '') + 'À ce rythme, tu auras vu toutes les questions dans environ '
+      + plural(Math.ceil(unseen / quota), 'jour', 'jours') + ' (plus les révisions).';
+
     screen('Paramètres', { name: 'settings' },
       el('section', { class: 'card' },
+        el('h3', { text: 'Date de l’examen' }),
+        dateInput,
+        el('p', { class: 'small muted', text: left === null
+          ? 'Sert au compte à rebours, au rythme automatique et à l’estimation du score le jour J.'
+          : left >= 0 ? 'Dans ' + plural(left, 'jour', 'jours') + '.' : 'Date passée.' })),
+      el('section', { class: 'card' },
         el('h3', { text: 'Nouvelles questions par jour' }),
-        el('div', { class: 'segmented', role: 'radiogroup' }, NEW_PER_DAY_CHOICES.map((v) =>
-          el('button', { type: 'button', role: 'radio', 'aria-checked': String(v === current), class: v === current ? 'on' : '',
-            onclick: () => { progress.settings.newPerDay = v; saveProgress(); showSettings(); }, text: String(v) }))),
-        el('p', { class: 'small muted', text: unseen
-          ? 'À ce rythme, tu auras vu toutes les questions dans environ ' + plural(Math.ceil(unseen / current), 'jour', 'jours') + ' (plus les révisions).'
-          : 'Tu as vu toutes les questions.' })),
+        segmented('newPerDay', CFG.newPerDayChoices, currentNew, (v) => v === 'auto' && left === null),
+        el('p', { class: 'small muted', text: 'Auto : réparties sur les jours qui restent avant l’examen. ∞ : sans limite.' }),
+        el('p', { class: 'small muted', text: rhythm })),
+      el('section', { class: 'card' },
+        el('h3', { text: 'Questions par série' }),
+        segmented('sessionSize', CFG.sessionSizeChoices, currentSize),
+        el('p', { class: 'small muted', text: '∞ : série continue, tu t’arrêtes quand tu veux avec « Terminer ».' })),
+      el('section', { class: 'card' },
+        el('label', { class: 'switch' },
+          el('input', { type: 'checkbox', checked: !!s.autoAdvance, onchange: (e) => { s.autoAdvance = e.target.checked; saveProgress(); } }),
+          el('span', {},
+            el('strong', { text: 'Avancer tout seul après une bonne réponse' }),
+            el('span', { class: 'small muted', text: 'Passe à la question suivante au bout de ' + (CFG.autoAdvanceMs / 1000).toLocaleString('fr-FR') + ' s. Après une erreur, l’app attend toujours que tu aies lu l’explication.' })))),
       el('section', { class: 'card' },
         el('h3', { text: 'Sauvegarde' }),
         el('p', { class: 'small muted', text: 'Ta progression est enregistrée automatiquement sur cet appareil. Une sauvegarde te protège si le navigateur est réinitialisé, et permet de passer d’un appareil à l’autre.' }),
@@ -721,7 +968,11 @@
       el('section', { class: 'card about' },
         el('h3', { text: 'À propos' }),
         el('p', { class: 'small muted', text: QUESTIONS.length + ' questions officielles (blocs ' + BLOCS.join(', ') + '), extraites des PDF du Govern d’Andorra.' }),
-        el('p', { class: 'small muted', text: 'Format d’examen utilisé : ' + CFG.exam.questions + ' questions, ' + CFG.exam.passMark + ' bonnes réponses pour réussir, ' + CFG.exam.minutes + ' min. À confirmer auprès de ton auto-école.' }),
+        el('p', { class: 'small muted', text: 'Format d’examen : ' + CFG.exam.questions + ' questions, ' + CFG.exam.passMark + ' bonnes réponses pour réussir, ' + CFG.exam.minutes + ' min.' }),
+        el('p', { class: 'small muted', text: 'Répétition espacée : FSRS, l’algorithme d’Anki.' }),
+        Object.keys(EXPL).length
+          ? el('p', { class: 'small muted', text: 'Explications rédigées par IA à partir du Codi de la circulació (Llei 12/2021) et relues par une seconde IA, pour ' + Object.keys(EXPL).length + ' questions. La bonne réponse officielle fait toujours foi.' })
+          : null,
         el('p', { class: 'small muted', text: 'Raccourcis clavier : A, B, C (ou 1, 2, 3) pour répondre, Entrée pour continuer.' })));
   }
 

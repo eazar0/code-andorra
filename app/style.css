@@ -168,7 +168,7 @@ h1, h2, h3, p { margin: 0; }
   background: #fff; line-height: 0;
 }
 .qimg img { width: 100%; max-height: 42vh; object-fit: contain; }
-.qtext { font-size: 20px !important; line-height: 1.35 !important; letter-spacing: 0 !important; font-weight: 650; padding: 16px 18px 18px; }
+.qtext { scroll-margin-top: 64px; font-size: 20px !important; line-height: 1.35 !important; letter-spacing: 0 !important; font-weight: 650; padding: 16px 18px 18px; }
 
 .options { display: flex; flex-direction: column; gap: 10px; }
 .option {
@@ -193,6 +193,7 @@ h1, h2, h3, p { margin: 0; }
 .option.wrong { border-color: var(--bad); background: var(--bad-soft); }
 .option.wrong .letter { background: var(--bad); color: #fff; }
 .option.dim { opacity: .5; }
+.option.dim:has(.oexpl) { opacity: .8; }
 
 .feedback { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
 .feedback.ok { background: var(--good-soft); }
@@ -286,3 +287,37 @@ h1, h2, h3, p { margin: 0; }
   * { transition: none !important; }
 }
 .noimg { padding: 16px 18px 0; font-size: 14px; color: var(--muted); }
+
+/* ---------- Explications ---------- */
+.otext { display: flex; flex-direction: column; gap: 4px; }
+.oexpl { font-size: 15px; line-height: 1.4; color: var(--text); font-weight: 400; }
+.option.correct .oexpl, .option.wrong .oexpl { opacity: .9; }
+.after { display: flex; flex-direction: column; gap: 12px; }
+.memo { gap: 8px; background: var(--primary-soft); box-shadow: none; }
+.memo p { font-size: 16px; }
+.memo .small { font-size: 14px; }
+
+/* Avance automatique : barre qui se remplit pendant le délai. */
+.bar.auto { margin-top: 6px; background: rgba(0, 0, 0, .08); }
+.bar.auto .bar-fill { width: 0; background: var(--good); animation: fill linear forwards; transition: none; }
+@keyframes fill { to { width: 100%; } }
+.feedback .link { align-self: flex-start; padding: 4px 0; font-size: 15px; }
+
+/* ---------- Compte à rebours ---------- */
+.countdown h2 { font-size: 26px; }
+
+/* ---------- Paramètres ---------- */
+.date { font: inherit; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); width: 100%; }
+.segmented button:disabled { opacity: .35; cursor: default; }
+.switch { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
+.switch input { width: 24px; height: 24px; margin: 2px 0 0; flex: none; accent-color: var(--primary); }
+.switch span { display: flex; flex-direction: column; gap: 4px; }
+
+/* ---------- Fiches ---------- */
+.sheet { border-top: 1px solid var(--line); padding-top: 10px; }
+.sheet summary { cursor: pointer; font-weight: 650; padding: 4px 0; }
+.facts { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.facts li { display: flex; flex-direction: column; gap: 2px; }
+.lexicon { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 15px; }
+.lexicon dt { font-weight: 650; }
+.lexicon dd { margin: 0; color: var(--muted); }

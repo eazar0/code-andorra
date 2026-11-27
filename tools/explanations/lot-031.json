@@ -1,0 +1,639 @@
+[
+ {
+  "id": "2391",
+  "verdict": "ok",
+  "correct": "Les huiles usagées sont extrêmement polluantes : une toute petite quantité suffit à rendre impropre une énorme masse d'eau. C'est pour ça qu'on ne les jette jamais, on les dépose au garage ou en déchetterie.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "100 000 litres sous-estime l'effet : le chiffre retenu est dix fois plus grand."
+   },
+   {
+    "option": 2,
+    "why": "1 000 litres minimise énormément la pollution : on parle d'environ un million de litres."
+   }
+  ],
+  "rule": "1 litre d'huile usagée ≈ 1 million de litres d'eau polluée.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "abocament",
+    "fr": "déversement"
+   },
+   {
+    "ca": "oli",
+    "fr": "huile"
+   }
+  ]
+ },
+ {
+  "id": "2396",
+  "verdict": "ok",
+  "correct": "La suspension fait le lien entre la caisse et les roues : elle porte le poids du véhicule et absorbe les irrégularités de la route.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Les roues sont l'élément qu'on relie à la caisse, pas l'élément qui fait la liaison."
+   },
+   {
+    "option": 2,
+    "why": "La transmission amène la force du moteur aux roues, elle ne supporte pas la carrosserie."
+   }
+  ],
+  "rule": "",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "xassís",
+    "fr": "châssis"
+   },
+   {
+    "ca": "rodes",
+    "fr": "roues"
+   }
+  ]
+ },
+ {
+  "id": "2400",
+  "verdict": "ok",
+  "correct": "Les zones qui s'écrasent pour absorber l'énergie du choc (zones à déformation programmée) sont conçues dans les voitures à caisse autoporteuse (monocoque) : l'avant et l'arrière se déforment, l'habitacle reste rigide.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Tous les véhicules n'ont pas cette conception, par exemple ceux à châssis séparé."
+   },
+   {
+    "option": 1,
+    "why": "Exclure seulement les motos ne suffit pas : ce sont les véhicules à caisse autoporteuse qui en sont équipés, pas tous les autres."
+   }
+  ],
+  "rule": "Caisse autoporteuse = avant et arrière déformables, habitacle rigide.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "casc autoportant",
+    "fr": "caisse autoporteuse (monocoque)"
+   },
+   {
+    "ca": "aixafada",
+    "fr": "écrasement"
+   }
+  ]
+ },
+ {
+  "id": "2401",
+  "verdict": "ok",
+  "correct": "Dans une voiture monocoque, l'avant et l'arrière absorbent le choc en se déformant, tandis que l'habitacle est conçu pour rester presque intact et protéger les occupants.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le moteur à l'avant n'est pas l'élément de protection ; c'est la rigidité de l'habitacle qui protège."
+   },
+   {
+    "option": 2,
+    "why": "Les pare-chocs n'amortissent que les petits chocs, ils ne protègent pas les occupants lors d'un accident sérieux."
+   }
+  ],
+  "rule": "Habitacle indéformable, zones avant et arrière déformables.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "habitacle",
+    "fr": "habitacle"
+   },
+   {
+    "ca": "paracops",
+    "fr": "pare-chocs"
+   }
+  ]
+ },
+ {
+  "id": "2406",
+  "verdict": "ok",
+  "correct": "L'aérodynamique étudie comment l'air agit sur un corps qui se déplace : résistance, portance, turbulences. Pour une voiture, elle influence la consommation et la stabilité.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La dynamique étudie les mouvements et les forces en général, pas spécifiquement dans l'air."
+   },
+   {
+    "option": 2,
+    "why": "La thermodynamique étudie la chaleur et l'énergie, comme dans un moteur, pas le déplacement dans l'air."
+   }
+  ],
+  "rule": "",
+  "theme": "vehicule",
+  "terms": []
+ },
+ {
+  "id": "2407",
+  "verdict": "fixed",
+  "correct": "La forme de la carrosserie détermine la résistance de l'air. Plus elle est profilée, plus la voiture est stable, consomme moins et peut atteindre une vitesse plus élevée.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Il manque la stabilité, qui est un effet majeur de la forme, et la pollution n'en est qu'une conséquence indirecte."
+   },
+   {
+    "option": 2,
+    "why": "Il manque l'essentiel, la stabilité et la vitesse de pointe : l'effet décisif de la forme passe par l'air, pas par le chargement."
+   }
+  ],
+  "rule": "Forme de la carrosserie → stabilité, consommation, vitesse de pointe.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "velocitat punta",
+    "fr": "vitesse de pointe"
+   },
+   {
+    "ca": "consum",
+    "fr": "consommation"
+   }
+  ]
+ },
+ {
+  "id": "2422",
+  "verdict": "ok",
+  "correct": "L'airbag est un système scellé, plié à vide, qui ne se gonfle qu'au moment du choc. Le conducteur n'a aucun entretien à faire ; il vérifie seulement que le témoin s'éteint au démarrage.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Il n'y a aucune pression à vérifier : l'airbag est vide et se gonfle seulement lors de l'impact."
+   },
+   {
+    "option": 2,
+    "why": "Aucune révision périodique de ce type n'est prévue ; seul un témoin allumé impose d'aller au garage."
+   }
+  ],
+  "rule": "Airbag : aucun entretien, surveille juste le témoin.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "coixí de seguretat",
+    "fr": "airbag (coussin gonflable)"
+   }
+  ]
+ },
+ {
+  "id": "2424",
+  "verdict": "fixed",
+  "correct": "Le verre feuilleté est fait de deux couches de verre collées de part et d'autre d'un film plastique : en cas de choc il se fissure mais reste en place, ce qui garde la visibilité et évite les éclats.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Se briser en petits morceaux, c'est le comportement du verre trempé : le pare-brise deviendrait opaque ou disparaîtrait."
+   },
+   {
+    "option": 1,
+    "why": "Le verre trempé sert aux vitres latérales et à la lunette arrière, plus au pare-brise."
+   }
+  ],
+  "rule": "Pare-brise = verre feuilleté ; vitres latérales = verre trempé.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "vidre laminat",
+    "fr": "verre feuilleté"
+   },
+   {
+    "ca": "vidre temperat",
+    "fr": "verre trempé"
+   },
+   {
+    "ca": "parabrises",
+    "fr": "pare-brise"
+   }
+  ]
+ },
+ {
+  "id": "2427",
+  "verdict": "ok",
+  "correct": "Dans un diesel, le gazole s'enflamme tout seul sous l'effet de la compression : on parle de moteur à combustion. Le moteur à essence, lui, utilise une étincelle de bougie : c'est le moteur à explosion.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le terme « explosion » est réservé au moteur à essence avec allumage par bougie."
+   },
+   {
+    "option": 1,
+    "why": "Les deux termes ne sont pas interchangeables : l'examen distingue l'explosion (essence) de la combustion (diesel)."
+   }
+  ],
+  "rule": "Essence = explosion (bougie) ; diesel = combustion (compression).",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "gasoil",
+    "fr": "gazole"
+   }
+  ]
+ },
+ {
+  "id": "2470",
+  "verdict": "ok",
+  "correct": "Un moteur fonctionne au mieux quand il est chaud mais pas en surchauffe : c'est la plage où l'usure et la consommation sont les plus faibles.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Cette plage est trop élevée : le moteur risque la surchauffe."
+   },
+   {
+    "option": 2,
+    "why": "Cette plage correspond à un moteur encore froid, qui s'use et consomme davantage."
+   }
+  ],
+  "rule": "Moteur idéal : 85 à 90 °C.",
+  "theme": "vehicule",
+  "terms": []
+ },
+ {
+  "id": "2483",
+  "verdict": "ok",
+  "correct": "Le témoin de température signale une surchauffe : arrête-toi, mais laisse tourner le moteur au ralenti pour que le liquide et le ventilateur continuent à le refroidir progressivement.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Rétrograder fait monter le régime moteur, donc la chaleur : ça aggrave la surchauffe."
+   },
+   {
+    "option": 1,
+    "why": "Couper le moteur net arrête la circulation du liquide et peut provoquer un choc thermique."
+   }
+  ],
+  "rule": "Témoin de température : arrêt, moteur au ralenti.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "testimoni lluminós",
+    "fr": "témoin lumineux"
+   },
+   {
+    "ca": "ralentí",
+    "fr": "ralenti"
+   }
+  ]
+ },
+ {
+  "id": "2506",
+  "verdict": "ok",
+  "correct": "Le diesel démarre par compression : à froid, l'air comprimé chauffe moins bien, d'où le préchauffage nécessaire et un démarrage plus difficile.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "C'est l'inverse : le diesel a un couple élevé à bas régime, c'est un de ses avantages."
+   },
+   {
+    "option": 2,
+    "why": "Le diesel a au contraire un meilleur rendement thermique, c'est pour ça qu'il consomme moins."
+   }
+  ],
+  "rule": "Diesel : bon couple, bon rendement, mais démarrage à froid difficile.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "arrencada",
+    "fr": "démarrage"
+   },
+   {
+    "ca": "parell motor",
+    "fr": "couple moteur"
+   }
+  ]
+ },
+ {
+  "id": "2515",
+  "verdict": "ok",
+  "correct": "Les ampoules classiques des phares doivent produire beaucoup de lumière pour éclairer la route : leur puissance se situe dans la fourchette la plus haute proposée.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Cette puissance est bien trop faible pour une ampoule de phare."
+   },
+   {
+    "option": 1,
+    "why": "Encore trop faible pour éclairer correctement la route avec des phares classiques."
+   }
+  ],
+  "rule": "Ampoules de phares classiques : 40 à 55 W.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "llums",
+    "fr": "feux / ampoules"
+   }
+  ]
+ },
+ {
+  "id": "2523",
+  "verdict": "ok",
+  "correct": "Appuyer sur la pédale d'embrayage sépare le moteur des roues : c'est débrayer. Relâcher la pédale les reconnecte : c'est embrayer.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "C'est l'inverse : appuyer désaccouple le moteur des roues, relâcher les réaccouple."
+   },
+   {
+    "option": 1,
+    "why": "Embrayer, c'est relâcher la pédale, pas l'enfoncer."
+   }
+  ],
+  "rule": "Pédale enfoncée = débrayé ; pédale relâchée = embrayé.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "desembragar",
+    "fr": "débrayer"
+   },
+   {
+    "ca": "trepitjar",
+    "fr": "appuyer (sur une pédale)"
+   },
+   {
+    "ca": "embragatge",
+    "fr": "embrayage"
+   }
+  ]
+ },
+ {
+  "id": "2526",
+  "verdict": "ok",
+  "correct": "La direction sert à orienter les roues qui dirigent la voiture (les roues directrices, en général à l'avant), pour lui faire suivre la trajectoire voulue.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les roues motrices sont celles qui reçoivent la force du moteur ; elles peuvent être à l'arrière et ne pas tourner."
+   },
+   {
+    "option": 1,
+    "why": "Démultiplier le mouvement du volant est un moyen utilisé par le boîtier de direction, pas sa mission."
+   }
+  ],
+  "rule": "Directrices = tournent ; motrices = poussent.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "rodes directrius",
+    "fr": "roues directrices"
+   },
+   {
+    "ca": "rodes motrius",
+    "fr": "roues motrices"
+   }
+  ]
+ },
+ {
+  "id": "2527",
+  "verdict": "fixed",
+  "correct": "La direction assistée ajoute une force à celle que tu exerces sur le volant : tourner demande moins d'effort, surtout à l'arrêt et à basse vitesse.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Son but est de rendre le volant plus léger, pas d'ajouter un dispositif de sécurité."
+   },
+   {
+    "option": 2,
+    "why": "Elle ne remplace pas la direction : c'est toujours toi qui diriges, elle aide seulement."
+   }
+  ],
+  "rule": "Assistée = aide à l'effort, pas remplacement.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "direcció assistida",
+    "fr": "direction assistée"
+   }
+  ]
+ },
+ {
+  "id": "2529",
+  "verdict": "ok",
+  "correct": "Quand les roues arrière participent aussi à la direction, la voiture suit mieux sa trajectoire et reste plus stable en virage.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Au contraire, elle réduit l'angle de braquage nécessaire dans les virages serrés."
+   },
+   {
+    "option": 2,
+    "why": "Pas toujours : à basse vitesse les roues arrière tournent souvent en sens inverse des roues avant pour faciliter les manœuvres."
+   }
+  ],
+  "rule": "",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "corbes tancades",
+    "fr": "virages serrés"
+   }
+  ]
+ },
+ {
+  "id": "2542",
+  "verdict": "ok",
+  "correct": "L'obstacle est dans ta voie : c'est toi qui dois t'écarter, donc tu cèdes le passage aux véhicules d'en face. Le Codi donne la priorité à celui qui a l'obstacle sur sa gauche, c'est-à-dire eux.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Mettre le clignotant annonce ta manœuvre mais ne te donne aucune priorité sur ceux qui arrivent en face."
+   },
+   {
+    "option": 2,
+    "why": "Klaxonner ne donne aucun droit de passage ; l'avertisseur est réservé à éviter un accident ou annoncer un dépassement hors agglomération."
+   }
+  ],
+  "rule": "Obstacle dans ta voie : tu attends que ceux d'en face passent.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   },
+   {
+    "ca": "sentit contrari",
+    "fr": "sens inverse"
+   }
+  ]
+ },
+ {
+  "id": "2543",
+  "verdict": "fixed",
+  "correct": "Sur l'image, l'agent tend un bras à l'horizontale sur le côté. Ce geste arrête tous ceux dont la direction coupe celle du bras, donc ceux qui arrivent de face comme de dos.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le bras tendu ne vise pas seulement ceux qui voient l'agent de face : ceux qui arrivent dans son dos doivent aussi s'arrêter."
+   },
+   {
+    "option": 2,
+    "why": "Ceux qui arrivent face à l'agent doivent aussi s'arrêter, pas seulement ceux qui le voient de dos."
+   }
+  ],
+  "rule": "Bras tendu(s) à l'horizontale : stop pour ceux qui arrivent de face et de dos.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "braç estès",
+    "fr": "bras tendu"
+   },
+   {
+    "ca": "alto",
+    "fr": "stop / arrêt"
+   }
+  ]
+ },
+ {
+  "id": "2546",
+  "verdict": "doubtful",
+  "correct": "Pour une voiture à essence, inutile de laisser chauffer le moteur à l'arrêt : il chauffe plus vite et consomme moins si tu pars tout de suite en roulant doucement.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La question ne porte que sur l'essence : la réponse attendue est simplement oui, sans exception à ajouter pour le gazole."
+   },
+   {
+    "option": 2,
+    "why": "La règle n'est pas la même pour tous les carburants : pour un diesel, on conseille d'attendre quelques secondes avant de partir."
+   }
+  ],
+  "rule": "Essence : démarre et pars aussitôt, en douceur.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "arrencada",
+    "fr": "démarrage"
+   }
+  ]
+ },
+ {
+  "id": "2549",
+  "verdict": "ok",
+  "correct": "La plaque montrée est bleue avec des lettres blanches qui commencent par CC : c'est l'indicatif du corps consulaire.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le corps diplomatique utilise les lettres CD, pas CC."
+   },
+   {
+    "option": 2,
+    "why": "Les véhicules d'essai ont leur propre plaque, sans les lettres CC."
+   }
+  ],
+  "rule": "CC = corps consulaire ; CD = corps diplomatique.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "cos consular",
+    "fr": "corps consulaire"
+   },
+   {
+    "ca": "matrícula",
+    "fr": "plaque d'immatriculation"
+   },
+   {
+    "ca": "vehicles de prova",
+    "fr": "véhicules d'essai"
+   }
+  ]
+ },
+ {
+  "id": "2551",
+  "verdict": "ok",
+  "correct": "Une grippe provoque fièvre, fatigue et baisse des réflexes, et ses médicaments peuvent rendre somnolent : elle diminue les capacités de n'importe quel conducteur.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Être robuste ne protège pas : la maladie affaiblit tout le monde."
+   },
+   {
+    "option": 1,
+    "why": "La grippe diminue les capacités même si tu as bien dormi ; le manque de repos n'est pas la condition."
+   }
+  ],
+  "rule": "Malade = capacités réduites, quelle que soit ta forme habituelle.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "grip",
+    "fr": "grippe"
+   },
+   {
+    "ca": "facultats",
+    "fr": "facultés, capacités"
+   }
+  ]
+ },
+ {
+  "id": "2552",
+  "verdict": "ok",
+  "correct": "La fatigue réduit surtout la vigilance : tu perçois plus tard les dangers et tu réagis plus lentement, c'est ce qui la rend dangereuse au volant.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La baisse de force musculaire existe mais ce n'est pas l'effet principal ni le plus dangereux."
+   },
+   {
+    "option": 1,
+    "why": "Lâcher le volant est une conséquence extrême de l'endormissement, pas l'effet principal de la fatigue."
+   }
+  ],
+  "rule": "Fatigue = attention en baisse.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "cansament",
+    "fr": "fatigue"
+   }
+  ]
+ },
+ {
+  "id": "2553",
+  "verdict": "ok",
+  "correct": "Contre la fatigue, seul le repos est efficace : arrête-toi, fais une pause et dors si nécessaire avant de reprendre la route.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "L'appui-tête sert à protéger la nuque en cas de choc, pas à lutter contre la fatigue ; s'y appuyer favorise même l'endormissement."
+   },
+   {
+    "option": 2,
+    "why": "Ouvrir la fenêtre ne soulage qu'un instant : la fatigue revient, seule une vraie pause la fait disparaître."
+   }
+  ],
+  "rule": "Fatigué ? Arrête-toi et repose-toi.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "recolzacaps",
+    "fr": "appui-tête"
+   }
+  ]
+ },
+ {
+  "id": "2554",
+  "verdict": "ok",
+  "correct": "Signaler une manœuvre, c'est prévenir les autres, pas obtenir le droit de la faire. Tu dois encore vérifier que tu peux l'effectuer sans danger ni gêne pour les autres.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Signaler est obligatoire, mais ça ne suffit pas : il faut aussi s'assurer que la manœuvre est sans danger."
+   },
+   {
+    "option": 1,
+    "why": "Le clignotant ne donne aucune priorité : les autres usagers peuvent garder la leur."
+   }
+  ],
+  "rule": "Le clignotant annonce, il ne donne aucun droit.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "senyalitzar",
+    "fr": "signaler"
+   },
+   {
+    "ca": "dret preferent",
+    "fr": "droit de priorité"
+   }
+  ]
+ }
+]

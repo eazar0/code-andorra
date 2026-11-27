@@ -1,0 +1,689 @@
+[
+ {
+  "id": "4537",
+  "verdict": "ok",
+  "correct": "Sans clignotant, tu signales un déplacement vers le côté où pointe ta main en tendant le bras gauche à l'horizontale, paume vers le bas. Pour tourner à gauche, c'est donc le bras gauche tendu sur le côté.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Bras tendu à l'horizontale paume vers l'arrière, c'est le signe de la marche arrière, pas d'un virage."
+   },
+   {
+    "option": 2,
+    "why": "Bras gauche plié vers le haut, c'est le signe pour aller du côté opposé, donc à droite."
+   }
+  ],
+  "rule": "Bras gauche tendu, paume vers le bas = à gauche ; plié vers le haut = à droite ; paume vers l'arrière = marche arrière.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "palmell",
+    "fr": "paume de la main"
+   },
+   {
+    "ca": "intermitent",
+    "fr": "clignotant"
+   },
+   {
+    "ca": "doblegant",
+    "fr": "en pliant"
+   }
+  ]
+ },
+ {
+  "id": "4538",
+  "verdict": "ok",
+  "correct": "La camionnette 2 est arrêtée sur le bord et veut s'insérer dans la circulation : celui qui s'insère doit céder le passage aux véhicules qui circulent déjà sur la voie.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La vitesse ne donne aucune priorité : c'est la manœuvre d'insertion qui impose de céder le passage."
+   },
+   {
+    "option": 2,
+    "why": "C'est justement la camionnette 2 qui s'insère, donc c'est elle qui doit laisser passer la voiture 1."
+   }
+  ],
+  "rule": "Qui s'insère dans la circulation cède le passage, même si un autre s'arrête pour le laisser passer.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "incorporar-se",
+    "fr": "s'insérer (dans la circulation)"
+   },
+   {
+    "ca": "turisme",
+    "fr": "voiture de tourisme"
+   }
+  ]
+ },
+ {
+  "id": "4539",
+  "verdict": "ok",
+  "correct": "Par brouillard, tu peux utiliser l'antibrouillard avant. L'antibrouillard arrière est réservé aux conditions particulièrement défavorables, comme un brouillard épais, car il éblouit ceux qui te suivent.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'antibrouillard arrière ne s'allume que si les conditions sont particulièrement défavorables, ce qui n'est pas le cas avec un brouillard peu épais."
+   },
+   {
+    "option": 2,
+    "why": "Le brouillard réduit la visibilité : l'antibrouillard avant est justement prévu et permis dans ce cas."
+   }
+  ],
+  "rule": "Brouillard léger : antibrouillard avant possible ; antibrouillard arrière seulement si c'est très défavorable.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "boira",
+    "fr": "brouillard"
+   },
+   {
+    "ca": "espessa",
+    "fr": "épaisse"
+   },
+   {
+    "ca": "posterior",
+    "fr": "arrière"
+   }
+  ]
+ },
+ {
+  "id": "4540",
+  "verdict": "ok",
+  "correct": "Quand la visibilité baisse à cause du brouillard, l'éclairage est obligatoire : sans antibrouillard avant, il te faut au minimum les feux de croisement pour voir et être vu.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'antibrouillard arrière n'est pas obligatoire par brouillard peu épais : il est réservé aux conditions particulièrement défavorables."
+   },
+   {
+    "option": 2,
+    "why": "Les feux de position ne suffisent pas : ils ne t'éclairent pas la route et te rendent peu visible dans le brouillard."
+   }
+  ],
+  "rule": "Brouillard : antibrouillard avant, croisement ou route. Jamais les seuls feux de position.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "llum de curt abast",
+    "fr": "feux de croisement"
+   },
+   {
+    "ca": "llum de posició",
+    "fr": "feux de position"
+   },
+   {
+    "ca": "boira",
+    "fr": "brouillard"
+   }
+  ]
+ },
+ {
+  "id": "4541",
+  "verdict": "ok",
+  "correct": "Une place réservée aux personnes handicapées n'est utilisable que par les véhicules autorisés (avec la carte). Si tu n'as pas cette autorisation, y stationner est interdit, qu'elle soit occupée ou non.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Que la place soit libre ne change rien : elle doit rester disponible pour une personne handicapée qui arriverait."
+   },
+   {
+    "option": 2,
+    "why": "Ce n'est jamais permis « dans tous les cas » : seules les personnes autorisées peuvent y stationner."
+   }
+  ],
+  "rule": "Place handicapé : seulement avec l'autorisation, même si elle est libre.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "estacionar",
+    "fr": "stationner"
+   },
+   {
+    "ca": "ús exclusiu",
+    "fr": "usage exclusif"
+   }
+  ]
+ },
+ {
+  "id": "4542",
+  "verdict": "ok",
+  "correct": "Une place réservée aux personnes handicapées doit rester libre pour elles : tu n'as le droit ni de t'y arrêter, ni d'y stationner, même un court moment.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La place est réservée : même sans gêner sur le moment, tu empêches qu'une personne handicapée puisse l'utiliser."
+   },
+   {
+    "option": 2,
+    "why": "Même l'arrêt bref est interdit sur ces places, pas seulement le stationnement."
+   }
+  ],
+  "rule": "Place handicapé : ni arrêt, ni stationnement, sauf autorisation.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "parar",
+    "fr": "s'arrêter (arrêt)"
+   },
+   {
+    "ca": "estacionar",
+    "fr": "stationner"
+   }
+  ]
+ },
+ {
+  "id": "4543",
+  "verdict": "ok",
+  "correct": "Le frein à main sert surtout à immobiliser la voiture à l'arrêt ; sur la plupart des voitures, il agit sur les roues arrière.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le frein à main n'agit pas sur toutes les roues : c'est le frein de service (la pédale) qui freine les quatre roues."
+   },
+   {
+    "option": 1,
+    "why": "En général, il n'agit pas sur les roues avant mais sur les roues arrière."
+   }
+  ],
+  "rule": "Pédale de frein = quatre roues ; frein à main = roues arrière, en général.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "fre de mà",
+    "fr": "frein à main"
+   },
+   {
+    "ca": "rodes posteriors",
+    "fr": "roues arrière"
+   },
+   {
+    "ca": "rodes davanteres",
+    "fr": "roues avant"
+   }
+  ]
+ },
+ {
+  "id": "4544",
+  "verdict": "ok",
+  "correct": "Le panneau de route prioritaire passe avant les règles générales : sur une chaussée prioritaire, tu as la priorité aux intersections, même face à un tramway qui arrive par ta droite.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La priorité à droite ne s'applique qu'en l'absence de signalisation ; ici, la chaussée est signalée prioritaire."
+   },
+   {
+    "option": 2,
+    "why": "La priorité des véhicules sur rails est une règle générale sans signalisation ; elle cède devant un panneau de route prioritaire."
+   }
+  ],
+  "rule": "La signalisation prime sur les règles générales de priorité.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "via preferent",
+    "fr": "route prioritaire"
+   },
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   },
+   {
+    "ca": "tramvia",
+    "fr": "tramway"
+   }
+  ]
+ },
+ {
+  "id": "4545",
+  "verdict": "ok",
+  "correct": "Le losange jaune bordé de blanc signale que tu roules sur une chaussée prioritaire : aux intersections, ce sont les véhicules venant des autres chaussées qui doivent te céder le passage.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ce panneau ne désigne pas une catégorie de route « d'attention préférente » ; il donne une priorité de passage aux intersections."
+   },
+   {
+    "option": 1,
+    "why": "Au contraire, ce panneau supprime la priorité à droite : c'est toi qui as la priorité aux intersections."
+   }
+  ],
+  "rule": "Losange jaune = route prioritaire ; barré = fin de la priorité.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "calçada amb prioritat",
+    "fr": "chaussée prioritaire"
+   },
+   {
+    "ca": "interseccions",
+    "fr": "intersections"
+   }
+  ]
+ },
+ {
+  "id": "4546",
+  "verdict": "fixed",
+  "correct": "Un panneau blanc à lettres noires portant le nom d'une localité marque l'entrée dans une agglomération : à partir de là, ce sont les règles des voies urbaines qui s'appliquent.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Ce panneau signale l'entrée dans la localité, pas la sortie."
+   },
+   {
+    "option": 2,
+    "why": "Entrer en agglomération n'interdit pas à lui seul de dépasser ; il faut pour cela un panneau ou un marquage spécifique."
+   }
+  ],
+  "rule": "Nom de localité sur fond blanc = entrée en agglomération, règles urbaines.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "poblat",
+    "fr": "agglomération, localité"
+   },
+   {
+    "ca": "vies interurbanes",
+    "fr": "routes hors agglomération"
+   }
+  ]
+ },
+ {
+  "id": "4547",
+  "verdict": "ok",
+  "correct": "Le klaxon est permis pour éviter un accident, en particulier sur les routes étroites et sinueuses où l'on ne voit pas ce qui arrive en face.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Une route large avec peu de virages ne justifie pas en soi le klaxon : c'est le cas inverse que la loi vise en particulier."
+   },
+   {
+    "option": 2,
+    "why": "C'est l'inverse : klaxonner pour annoncer un dépassement n'est permis qu'en dehors des agglomérations."
+   }
+  ],
+  "rule": "Klaxon : éviter un accident (surtout routes étroites et sinueuses) ou annoncer un dépassement hors agglomération.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "advertències acústiques",
+    "fr": "avertisseurs sonores (klaxon)"
+   },
+   {
+    "ca": "revolts",
+    "fr": "virages"
+   }
+  ]
+ },
+ {
+  "id": "4548",
+  "verdict": "ok",
+  "correct": "Éviter un possible accident est un cas où le klaxon est permis, quel que soit le type de route ; les routes étroites et sinueuses ne sont qu'un exemple particulier.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les routes étroites et sinueuses sont citées « en particulier », pas « seulement » : le klaxon pour éviter un accident vaut partout."
+   },
+   {
+    "option": 1,
+    "why": "Faux : éviter un accident fait justement partie des usages autorisés du klaxon."
+   }
+  ],
+  "rule": "Pour éviter un accident, klaxon permis sur toute route.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "senyals acústics",
+    "fr": "avertisseurs sonores"
+   }
+  ]
+ },
+ {
+  "id": "4549",
+  "verdict": "ok",
+  "correct": "Hors agglomération, tu peux klaxonner brièvement pour prévenir le conducteur que tu vas le dépasser, en plus de l'usage pour éviter un accident.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Klaxonner pour appeler quelqu'un est un usage sans motif, interdit."
+   },
+   {
+    "option": 2,
+    "why": "Hors agglomération, il y a aussi l'annonce d'un dépassement, pas seulement l'évitement d'un accident."
+   }
+  ],
+  "rule": "Hors agglomération : klaxon pour éviter un accident ou annoncer un dépassement.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "fora de poblat",
+    "fr": "hors agglomération"
+   },
+   {
+    "ca": "senyal de trucada",
+    "fr": "signal d'appel"
+   }
+  ]
+ },
+ {
+  "id": "4550",
+  "verdict": "ok",
+  "correct": "La masse maximale autorisée (MMA) est la masse maximale qu'un véhicule chargé peut avoir pour circuler sur la voie publique : c'est la limite légale à ne pas dépasser.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La tare est la masse du véhicule à vide, sans chargement : ce n'est pas un maximum."
+   },
+   {
+    "option": 2,
+    "why": "La masse en charge est la masse réelle du véhicule chargé à un moment donné ; elle doit rester inférieure à la MMA."
+   }
+  ],
+  "rule": "Tare = à vide ; masse en charge = réelle ; MMA = plafond légal.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "massa màxima autoritzada",
+    "fr": "masse maximale autorisée (MMA)"
+   },
+   {
+    "ca": "tara",
+    "fr": "tare (masse à vide)"
+   },
+   {
+    "ca": "massa en càrrega",
+    "fr": "masse en charge"
+   }
+  ]
+ },
+ {
+  "id": "4551",
+  "verdict": "ok",
+  "correct": "Un panneau de direction provisoire (bandes rouges et blanches avec flèche) ferme le passage à l'endroit où il est placé et t'indique par où continuer.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Une voie réversible se signale autrement ; ce panneau sert à dévier la circulation, par exemple lors de travaux."
+   },
+   {
+    "option": 2,
+    "why": "Il est « provisoire » : il signale une fermeture temporaire, pas une fermeture définitive de la chaussée."
+   }
+  ],
+  "rule": "Panneau de direction provisoire : passage interdit + sens à suivre.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "panells de direcció provisional",
+    "fr": "panneaux de direction provisoire"
+   },
+   {
+    "ca": "carril reversible",
+    "fr": "voie réversible"
+   }
+  ]
+ },
+ {
+  "id": "4552",
+  "verdict": "ok",
+  "correct": "Le chargement et le déchargement doivent gêner le moins possible : on les fait vite, en évitant les bruits et les nuisances inutiles.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "En principe, ces opérations se font hors de la voie publique ; sur la voie, ce n'est qu'exceptionnel."
+   },
+   {
+    "option": 2,
+    "why": "On charge par le côté le plus proche du bord de la chaussée, pas par le côté du centre, pour ne pas gêner la circulation."
+   }
+  ],
+  "rule": "Charger : hors de la voie si possible, côté trottoir, vite et sans bruit inutile.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "càrrega i descàrrega",
+    "fr": "chargement et déchargement"
+   },
+   {
+    "ca": "sorolls",
+    "fr": "bruits"
+   },
+   {
+    "ca": "molèsties",
+    "fr": "nuisances, gênes"
+   }
+  ]
+ },
+ {
+  "id": "4553",
+  "verdict": "ok",
+  "correct": "En agglomération, le klaxon n'est autorisé qu'exceptionnellement, pour éviter un possible accident.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le klaxon n'est pas libre en l'absence de panneau : il n'est jamais permis sans motif, et seulement dans les cas prévus."
+   },
+   {
+    "option": 1,
+    "why": "Annoncer un dépassement au klaxon n'est permis qu'hors agglomération."
+   }
+  ],
+  "rule": "En ville, klaxon uniquement pour éviter un accident.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "en poblat",
+    "fr": "en agglomération"
+   },
+   {
+    "ca": "advertències acústiques",
+    "fr": "avertisseurs sonores"
+   }
+  ]
+ },
+ {
+  "id": "4554",
+  "verdict": "ok",
+  "correct": "Les 50 km/h en ville sont un maximum général : une limite plus basse peut être imposée par la signalisation, comme dans les zones 30 ou 20, ou pour certains véhicules.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ce n'est pas seulement pour les véhicules chargés : un panneau ou une zone 30 ou 20 peut abaisser la limite pour tous."
+   },
+   {
+    "option": 2,
+    "why": "Faux : la loi prévoit elle-même des limites plus basses, comme les zones 30 et 20."
+   }
+  ],
+  "rule": "50 km/h en ville est un plafond : la signalisation peut le baisser.",
+  "theme": "vitesse",
+  "terms": [
+   {
+    "ca": "zones urbanes",
+    "fr": "zones urbaines"
+   }
+  ]
+ },
+ {
+  "id": "4555",
+  "verdict": "ok",
+  "correct": "Les feux tricolores circulaires s'adressent à tous les véhicules qui circulent sur la chaussée, vélos compris.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ils ne visent pas que les véhicules à moteur : vélos et autres véhicules doivent aussi les respecter."
+   },
+   {
+    "option": 1,
+    "why": "Les bicyclettes ne sont pas dispensées : ce sont des véhicules, ils obéissent aux feux comme les autres."
+   }
+  ],
+  "rule": "Feu rond = pour tous les véhicules, vélos compris.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "semàfors",
+    "fr": "feux de signalisation"
+   }
+  ]
+ },
+ {
+  "id": "4556",
+  "verdict": "ok",
+  "correct": "En ville, quand la chaussée a au moins deux voies délimitées dans le même sens, tu peux dépasser par la droite, à condition de le faire sans danger.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Dépasser par la gauche est la règle générale, mais en ville avec deux voies délimitées dans le même sens, la droite est aussi permise."
+   },
+   {
+    "option": 2,
+    "why": "Le dépassement à droite est ici permis ; tu dois seulement t'assurer qu'il ne met personne en danger."
+   }
+  ],
+  "rule": "En ville, avec deux voies délimitées dans le même sens, dépasser à droite est permis.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "avançar",
+    "fr": "dépasser"
+   },
+   {
+    "ca": "carrils",
+    "fr": "voies"
+   }
+  ]
+ },
+ {
+  "id": "4557",
+  "verdict": "ok",
+  "correct": "Faire demi-tour dans une intersection est interdit : tu couperais la route à des véhicules venant de plusieurs directions.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Aucune règle n'autorise le demi-tour dans une intersection selon la distance parcourue : c'est interdit."
+   },
+   {
+    "option": 2,
+    "why": "Les précautions ne suffisent pas : l'interdiction vaut dans tous les cas dans une intersection."
+   }
+  ],
+  "rule": "Demi-tour interdit : virages et sommets de côte sans visibilité, intersections, ponts, tunnels.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "canvi de sentit",
+    "fr": "demi-tour"
+   },
+   {
+    "ca": "intersecció",
+    "fr": "intersection, carrefour"
+   }
+  ]
+ },
+ {
+  "id": "4558",
+  "verdict": "ok",
+  "correct": "Le GPS aide, mais il devient dangereux dès qu'il détourne ton attention de la route, par exemple quand tu le regardes ou le manipules.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Une route inhabituelle n'est pas en soi le danger ; c'est la distraction qui pose problème."
+   },
+   {
+    "option": 2,
+    "why": "Il aide, mais il peut aussi distraire : il n'est pas sans risque."
+   }
+  ],
+  "rule": "GPS : on le règle avant de partir, on l'écoute plus qu'on ne le regarde.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "navegador",
+    "fr": "GPS"
+   }
+  ]
+ },
+ {
+  "id": "4559",
+  "verdict": "ok",
+  "correct": "Taper une adresse oblige à quitter la route des yeux et à lâcher le volant : c'est une distraction dangereuse. Programme ton trajet à l'arrêt.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Même intégré à la voiture, le GPS te distrait quand tu y tapes une adresse en roulant."
+   },
+   {
+    "option": 1,
+    "why": "Le GPS peut aider, mais pas pendant que tu tapes dessus : à ce moment-là, il te détourne de la conduite."
+   }
+  ],
+  "rule": "On programme le GPS avant de partir, véhicule arrêté.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "adreça",
+    "fr": "adresse"
+   }
+  ]
+ },
+ {
+  "id": "4560",
+  "verdict": "ok",
+  "correct": "Le panneau rond bleu à flèche est un passage obligatoire : tu dois passer du côté indiqué. Le panneau rond rouge vide interdit la circulation, donc le côté gauche est fermé.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Les deux panneaux ne se contredisent pas : ils se complètent, l'un ferme le côté gauche, l'autre t'envoie à droite."
+   },
+   {
+    "option": 2,
+    "why": "Un panneau d'obligation ne souffre aucune exception : même si rien n'arrive en face, tu ne peux pas passer à gauche."
+   }
+  ],
+  "rule": "Panneau bleu rond = obligation, sans exception.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "pas obligatori",
+    "fr": "passage obligatoire"
+   },
+   {
+    "ca": "fletxa",
+    "fr": "flèche"
+   }
+  ]
+ },
+ {
+  "id": "4561",
+  "verdict": "ok",
+  "correct": "Dans un virage où la visibilité est réduite, le demi-tour est toujours interdit, même sans panneau : les véhicules qui arrivent ne te verraient pas à temps.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Pas besoin de panneau : la loi interdit le demi-tour dans tout virage à visibilité réduite."
+   },
+   {
+    "option": 2,
+    "why": "Ne pas gêner ceux qui te suivent ne suffit pas : le danger vient surtout de ceux qui arrivent en face sans te voir."
+   }
+  ],
+  "rule": "Pas de visibilité, pas de demi-tour.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "revolt",
+    "fr": "virage"
+   },
+   {
+    "ca": "canviar de sentit",
+    "fr": "faire demi-tour"
+   },
+   {
+    "ca": "visibilitat reduïda",
+    "fr": "visibilité réduite"
+   }
+  ]
+ }
+]

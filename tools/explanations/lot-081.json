@@ -1,0 +1,652 @@
+[
+ {
+  "id": "4204",
+  "verdict": "ok",
+  "correct": "Enlever le casque d'un motard blessé peut aggraver une lésion de la colonne vertébrale ou du cou. On ne le fait que si c'est vraiment nécessaire (par exemple s'il ne respire plus) et seulement si on connaît la technique.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le retirer vite « pour éviter l'asphyxie » est dangereux : un mauvais geste peut léser la moelle épinière."
+   },
+   {
+    "option": 2,
+    "why": "Être conscient ne veut pas dire ne pas avoir de lésion au cou : le risque reste le même."
+   }
+  ],
+  "rule": "Casque du motard blessé : on n'y touche pas, sauf nécessité vitale et technique maîtrisée.",
+  "theme": "accidents",
+  "terms": [
+   {
+    "ca": "casc",
+    "fr": "casque"
+   },
+   {
+    "ca": "ferit",
+    "fr": "blessé"
+   }
+  ]
+ },
+ {
+  "id": "4205",
+  "verdict": "ok",
+  "correct": "La sécurité active regroupe tout ce qui aide à éviter l'accident. Bien voir et être vu en fait partie, donc l'éclairage est un élément de sécurité active.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La sécurité passive réduit les conséquences d'un accident déjà en cours (ceinture, airbag) ; l'éclairage, lui, aide à l'éviter."
+   },
+   {
+    "option": 2,
+    "why": "Voir et être vu, c'est justement ce qui évite les accidents : c'est donc bien un système de sécurité."
+   }
+  ],
+  "rule": "Active = éviter l'accident. Passive = limiter ses conséquences.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "enllumenat",
+    "fr": "éclairage"
+   }
+  ]
+ },
+ {
+  "id": "4206",
+  "verdict": "ok",
+  "correct": "Sur une chaussée à double sens et trois voies, le code réserve la voie centrale aux dépassements ponctuels et aux tourne-à-gauche. Tu t'y places donc pour tourner à gauche.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La voie la plus à gauche est réservée au sens inverse : il est interdit d'y circuler."
+   },
+   {
+    "option": 2,
+    "why": "L'accotement ne sert qu'en cas d'urgence, et tourner à gauche depuis la droite couperait la route à ceux qui te suivent."
+   }
+  ],
+  "rule": "Double sens à 3 voies : on roule à droite, la voie du centre sert à dépasser ou à tourner à gauche, celle de gauche est interdite.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   },
+   {
+    "ca": "carril",
+    "fr": "voie"
+   },
+   {
+    "ca": "voral",
+    "fr": "accotement"
+   }
+  ]
+ },
+ {
+  "id": "4207",
+  "verdict": "ok",
+  "correct": "Sur une moto classique, le pied droit commande le frein arrière et le pied gauche le sélecteur de vitesses. La main droite gère l'accélérateur et le frein avant.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le pied gauche sert au sélecteur de vitesses, pas au frein."
+   },
+   {
+    "option": 2,
+    "why": "La main gauche commande l'embrayage sur une moto à vitesses ; le frein arrière à la main gauche n'existe que sur certains scooters, d'où le « généralement »."
+   }
+  ],
+  "rule": "Moto : pied droit = frein arrière, pied gauche = vitesses.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "fre posterior",
+    "fr": "frein arrière"
+   }
+  ]
+ },
+ {
+  "id": "4208",
+  "verdict": "ok",
+  "correct": "Quand on sort d'un garage, d'une propriété ou d'un stationnement, on s'insère dans la circulation : c'est le véhicule qui sort qui doit céder le passage. Toi qui roules sur la rue, tu n'as pas à lui céder.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La priorité à droite vaut entre deux routes qui se croisent, pas pour un véhicule qui sort d'un garage."
+   },
+   {
+    "option": 2,
+    "why": "Être un véhicule de service public (taxi, bus) ne donne aucune priorité pour sortir d'un garage."
+   }
+  ],
+  "rule": "Celui qui s'insère dans la circulation (garage, parking, propriété) cède toujours le passage.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   },
+   {
+    "ca": "garatge",
+    "fr": "garage"
+   }
+  ]
+ },
+ {
+  "id": "4209",
+  "verdict": "ok",
+  "correct": "Un véhicule qui sort d'une maison s'insère dans la circulation : c'est à lui de céder le passage à ceux qui circulent déjà sur la rue.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Sortir d'une propriété n'est pas arriver d'une route à droite : la priorité à droite ne s'applique pas."
+   },
+   {
+    "option": 2,
+    "why": "Rouler dans une traversée d'agglomération ne change rien : celui qui sort d'une propriété cède toujours le passage."
+   }
+  ],
+  "rule": "Celui qui s'insère dans la circulation (garage, parking, propriété) cède toujours le passage.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "travessia",
+    "fr": "traversée d'agglomération"
+   }
+  ]
+ },
+ {
+  "id": "4210",
+  "verdict": "ok",
+  "correct": "Dans le brouillard, il faut allumer de quoi voir et être vu. Les feux de croisement éclairent la route sans renvoyer trop de lumière vers tes yeux.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les feux de route se reflètent dans le brouillard et forment un mur blanc qui t'éblouit."
+   },
+   {
+    "option": 1,
+    "why": "Les feux de position seuls ne t'éclairent pas assez et te rendent peu visible."
+   }
+  ],
+  "rule": "Brouillard sans antibrouillards avant : feux de croisement.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "boira",
+    "fr": "brouillard"
+   },
+   {
+    "ca": "llums curts",
+    "fr": "feux de croisement"
+   }
+  ]
+ },
+ {
+  "id": "4211",
+  "verdict": "fixed",
+  "correct": "En ville, on s'arrête et on redémarre sans cesse (feux, embouteillages), et c'est le redémarrage qui consomme le plus. En général, on consomme donc plus en ville.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Sur route, l'allure est plus régulière ; on n'y consomme pas « toujours » plus."
+   },
+   {
+    "option": 2,
+    "why": "Le type de route change la façon de conduire (arrêts, accélérations, vitesse), donc la consommation."
+   }
+  ],
+  "rule": "Stop-and-go = surconsommation.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "vies interurbanes",
+    "fr": "routes hors agglomération"
+   },
+   {
+    "ca": "vies urbanes",
+    "fr": "voies urbaines"
+   }
+  ]
+ },
+ {
+  "id": "4212",
+  "verdict": "ok",
+  "correct": "Hors agglomération, la nuit ou par mauvaise visibilité, un piéton qui marche sur la chaussée ou sur l'accotement doit porter un élément lumineux ou réfléchissant homologué. Il doit être visible de 150 m par les conducteurs.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'obligation ne vaut que hors agglomération, pas sur toutes les routes."
+   },
+   {
+    "option": 2,
+    "why": "Hors agglomération, ce n'est pas un simple conseil : c'est obligatoire."
+   }
+  ],
+  "rule": "Piéton de nuit hors agglomération = lumière ou réflecteur obligatoire.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "vianant",
+    "fr": "piéton"
+   },
+   {
+    "ca": "voral",
+    "fr": "accotement"
+   },
+   {
+    "ca": "fora de poblat",
+    "fr": "hors agglomération"
+   }
+  ]
+ },
+ {
+  "id": "4213",
+  "verdict": "ok",
+  "correct": "Quand deux chaussées sont séparées par un terre-plein, chacune sert à un seul sens. Comme on roule à droite, tu prends celle qui est à ta droite.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Tu ne choisis pas ta chaussée selon ta destination : celle de gauche sert au sens inverse."
+   },
+   {
+    "option": 2,
+    "why": "La chaussée de gauche est celle du sens contraire : y rouler, c'est circuler à contresens."
+   }
+  ],
+  "rule": "",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "mitjana",
+    "fr": "terre-plein central"
+   },
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   }
+  ]
+ },
+ {
+  "id": "4214",
+  "verdict": "ok",
+  "correct": "Les distractions peuvent venir de partout : de la route (travaux, panneaux), de ce qui l'entoure (publicités, paysage, accident à côté) et de la voiture elle-même (écran, radio, téléphone).",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'environnement distrait aussi : publicités, paysage, scène d'accident."
+   },
+   {
+    "option": 1,
+    "why": "Le véhicule et l'environnement peuvent aussi détourner ton attention, pas seulement la route."
+   }
+  ],
+  "rule": "Route, environnement, véhicule : tout peut distraire.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "entorn",
+    "fr": "environnement"
+   },
+   {
+    "ca": "al volant",
+    "fr": "au volant"
+   }
+  ]
+ },
+ {
+  "id": "4215",
+  "verdict": "ok",
+  "correct": "Les lunettes ne posent pas de problème particulier avec un airbag. Tu peux les garder, à condition de porter ta ceinture comme toujours.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Il ne faut jamais rouler sans ceinture ni désactiver l'airbag : les deux protections fonctionnent ensemble."
+   },
+   {
+    "option": 1,
+    "why": "Porter des lunettes n'est pas considéré comme dangereux face à un airbag."
+   }
+  ],
+  "rule": "Ceinture + airbag toujours ensemble ; les lunettes ne changent rien.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "coixí de seguretat",
+    "fr": "airbag"
+   },
+   {
+    "ca": "ulleres",
+    "fr": "lunettes"
+   }
+  ]
+ },
+ {
+  "id": "4216",
+  "verdict": "ok",
+  "correct": "Une remorque légère ne dépasse pas 750 kg de masse maximale autorisée. Avec le permis B, tu peux l'atteler à toute voiture que tu as le droit de conduire avec ce permis.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Pour une remorque légère, il suffit que la voiture se conduise avec le permis B ; la règle sur la masse de l'ensemble concerne les remorques de plus de 750 kg."
+   },
+   {
+    "option": 2,
+    "why": "Le permis B autorise bien à tracter une remorque légère."
+   }
+  ],
+  "rule": "Permis B + remorque légère (750 kg maximum) : c'est autorisé.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "remolc lleuger",
+    "fr": "remorque légère"
+   },
+   {
+    "ca": "massa màxima autoritzada",
+    "fr": "masse maximale autorisée (PTAC)"
+   }
+  ]
+ },
+ {
+  "id": "4217",
+  "verdict": "ok",
+  "correct": "Ce panneau carré ajoute un schéma sous un panneau de priorité. Le trait épais montre la route prioritaire : il arrive de ta direction et part vers la branche de gauche. Les traits fins sont les routes secondaires.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le trait qui continue tout droit est fin : c'est une route secondaire, pas l'itinéraire prioritaire."
+   },
+   {
+    "option": 2,
+    "why": "La branche de droite est dessinée en trait fin : elle n'est pas prioritaire."
+   }
+  ],
+  "rule": "Panonceau d'itinéraire prioritaire : trait épais = prioritaire, trait fin = tu cèdes.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "panell complementari",
+    "fr": "panonceau"
+   },
+   {
+    "ca": "ramal",
+    "fr": "branche (d'une intersection)"
+   }
+  ]
+ },
+ {
+  "id": "4218",
+  "verdict": "ok",
+  "correct": "L'airbag se gonfle entre ta tête et le volant ou le pare-brise. Il amortit le choc et te protège le visage, notamment contre les éclats de verre du pare-brise.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'effet sous-marin (glisser sous la ceinture) s'évite par un bon réglage de la ceinture et du siège, pas par l'airbag."
+   },
+   {
+    "option": 1,
+    "why": "Le recul de la colonne de direction est limité par sa conception (colonne qui se rétracte ou se déforme), pas par l'airbag."
+   }
+  ],
+  "rule": "",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "coixí de seguretat",
+    "fr": "airbag"
+   },
+   {
+    "ca": "efecte submarí",
+    "fr": "effet sous-marin"
+   },
+   {
+    "ca": "columna de direcció",
+    "fr": "colonne de direction"
+   }
+  ]
+ },
+ {
+  "id": "4219",
+  "verdict": "ok",
+  "correct": "En principe, une voiture a la priorité sur les animaux, mais il y a des exceptions. Un groupe d'animaux, comme ces cavaliers, garde la priorité dès que le premier s'est engagé : tu les laisses finir de traverser.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les véhicules à moteur n'ont pas « toujours » la priorité : la loi prévoit des exceptions pour les animaux."
+   },
+   {
+    "option": 1,
+    "why": "Même sur la partie réservée aux véhicules, un groupe d'animaux déjà engagé garde la priorité."
+   }
+  ],
+  "rule": "Animaux en groupe : si le premier est engagé, tout le groupe passe.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "genets",
+    "fr": "cavaliers"
+   },
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   }
+  ]
+ },
+ {
+  "id": "4222",
+  "verdict": "fixed",
+  "correct": "Normalement, tu as la priorité sur les animaux. Mais quand tu tournes pour entrer dans une route que des animaux traversent, c'est à toi de les laisser passer.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le triangle rouge avec une croix noire annonce un carrefour où s'applique la priorité à droite : il ne donne aucune priorité aux animaux."
+   },
+   {
+    "option": 2,
+    "why": "Les animaux ont parfois la priorité : quand tu tournes vers une route qu'ils traversent, ou quand un troupeau est déjà engagé."
+   }
+  ],
+  "rule": "Tu tournes et des animaux traversent la route où tu entres : tu les laisses passer.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "canviar de direcció",
+    "fr": "changer de direction"
+   }
+  ]
+ },
+ {
+  "id": "4223",
+  "verdict": "ok",
+  "correct": "En règle générale, tu as la priorité sur les animaux. Exception : si tu tournes pour entrer dans une route que des animaux traversent, tu leur cèdes le passage, même sans passage prévu pour eux.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Tu ne leur cèdes pas chaque fois que vos trajectoires se croisent : en général, c'est le véhicule qui a la priorité."
+   },
+   {
+    "option": 2,
+    "why": "Il n'y a pas que les chemins de transhumance : tu dois aussi céder quand tu tournes vers une route que des animaux traversent."
+   }
+  ],
+  "rule": "Tu tournes et des animaux traversent la route où tu entres : tu les laisses passer.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "carrerada",
+    "fr": "chemin de transhumance"
+   }
+  ]
+ },
+ {
+  "id": "4224",
+  "verdict": "ok",
+  "correct": "Beaucoup d'antidouleurs et d'antiallergiques peuvent donner de la somnolence ou ralentir tes réflexes. Lis la notice et sois attentif à tes effets secondaires avant de conduire.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "L'interdiction n'est pas automatique : tout dépend du médicament et de la façon dont il agit sur toi."
+   },
+   {
+    "option": 2,
+    "why": "Conduire comme si de rien n'était ignore les effets possibles, comme la somnolence."
+   }
+  ],
+  "rule": "Médicament = lire la notice et surveiller ses effets avant de prendre le volant.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "efectes secundaris",
+    "fr": "effets secondaires"
+   }
+  ]
+ },
+ {
+  "id": "4225",
+  "verdict": "ok",
+  "correct": "Un même médicament n'agit pas pareil sur tout le monde. L'âge, l'état physique et l'habitude de le prendre changent son effet.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Il manque l'habitude de consommation, qui change aussi l'effet du médicament."
+   },
+   {
+    "option": 2,
+    "why": "L'âge n'est qu'un des facteurs : l'état physique et l'habitude comptent aussi."
+   }
+  ],
+  "rule": "",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "fàrmacs",
+    "fr": "médicaments"
+   },
+   {
+    "ca": "hàbit de consum",
+    "fr": "habitude de consommation"
+   }
+  ]
+ },
+ {
+  "id": "4226",
+  "verdict": "ok",
+  "correct": "Les drogues perturbent la perception, l'attention, les réflexes et le jugement. C'est un danger important pour la sécurité routière.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les drogues ont bien un effet sur la conduite, et il est important."
+   },
+   {
+    "option": 1,
+    "why": "Même un consommateur habitué a ses capacités réduites : l'habitude ne supprime pas les effets."
+   }
+  ],
+  "rule": "Drogue et volant : jamais.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "drogues d’abús",
+    "fr": "drogues (stupéfiants)"
+   }
+  ]
+ },
+ {
+  "id": "4227",
+  "verdict": "ok",
+  "correct": "Les drogues dégradent les capacités dont tu as besoin pour conduire. Sous leur effet, le risque d'accident augmente donc.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Aucune drogue ne rend la conduite plus sûre : le risque augmente."
+   },
+   {
+    "option": 2,
+    "why": "Le risque n'est pas le même : il est plus élevé, car les capacités sont réduites."
+   }
+  ],
+  "rule": "",
+  "theme": "conducteur",
+  "terms": []
+ },
+ {
+  "id": "4228",
+  "verdict": "ok",
+  "correct": "Le STOP s'applique à tous les véhicules qui arrivent à ce carrefour, quelle que soit leur direction. Il faut donc marquer l'arrêt complet, même pour aller tout droit.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Au STOP, l'arrêt est obligatoire même si personne n'arrive sur la route transversale."
+   },
+   {
+    "option": 1,
+    "why": "Un panneau placé à gauche reste valable pour tes voies : son emplacement ne t'en dispense pas."
+   }
+  ],
+  "rule": "STOP = arrêt complet obligatoire, même si la route paraît libre.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "detenir-se",
+    "fr": "s'arrêter"
+   },
+   {
+    "ca": "via transversal",
+    "fr": "route transversale"
+   }
+  ]
+ },
+ {
+  "id": "4220",
+  "verdict": "ok",
+  "correct": "Une couche d'eau sur la route réduit l'adhérence des pneus. À vitesse élevée, la voiture peut même flotter sur l'eau (aquaplaning) et ne plus répondre.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "L'eau ne fait pas mieux freiner : l'adhérence baisse et les distances de freinage s'allongent."
+   },
+   {
+    "option": 2,
+    "why": "Des freins mouillés perdent en efficacité, mais ne chauffent pas : le vrai danger, c'est la perte d'adhérence."
+   }
+  ],
+  "rule": "Pluie = moins d'adhérence : ralentis et augmente tes distances.",
+  "theme": "montagne-meteo",
+  "terms": [
+   {
+    "ca": "adherència",
+    "fr": "adhérence"
+   },
+   {
+    "ca": "paviment",
+    "fr": "revêtement de la route"
+   }
+  ]
+ },
+ {
+  "id": "4221",
+  "verdict": "fixed",
+  "correct": "Sur une rue à double sens, l'arrêt et le stationnement se font toujours du côté droit, au plus près du trottoir. Le texte ne permet de s'arrêter à gauche que dans une rue urbaine à sens unique.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "À double sens, le côté gauche est interdit : seul le côté droit est autorisé."
+   },
+   {
+    "option": 2,
+    "why": "Même si ça ne gêne personne, le côté gauche reste interdit sur une rue à double sens."
+   }
+  ],
+  "rule": "Double sens : arrêt et stationnement toujours à droite.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "estacionar",
+    "fr": "stationner"
+   },
+   {
+    "ca": "vies urbanes",
+    "fr": "voies urbaines"
+   }
+  ]
+ }
+]

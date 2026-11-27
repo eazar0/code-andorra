@@ -75,32 +75,65 @@ test('dayNumber change à minuit local', () => {
   assert.equal(b - a, 1);
 });
 
-test('Leitner : nouvelle réussie -> boîte 2, puis monte, erreur -> boîte 1', () => {
+// Vecteurs de py-fsrs 6.3.3 (tests/test_basic.py), paramètres par défaut.
+test('FSRS : test_memo_state de py-fsrs (S et D après 6 révisions)', () => {
+  let m = null;
+  for (const [g, days] of [[1, 0], [3, 0], [3, 1], [3, 3], [3, 8], [3, 21]]) m = Core.fsrsNext(m, g, days, CFG.fsrs);
+  assert.ok(Math.abs(m.s - 53.62691) < 1e-4, 'S ' + m.s);
+  assert.ok(Math.abs(m.d - 6.3574867) < 1e-4, 'D ' + m.d);
+});
+
+test('FSRS : test_repeated_correct_reviews de py-fsrs (difficulté plancher)', () => {
+  let m = null;
+  for (let i = 0; i < 10; i++) m = Core.fsrsNext(m, 4, 0, CFG.fsrs);
+  assert.equal(m.d, 1);
+});
+
+test('FSRS : une bonne réponse le même jour ne fait pas baisser la stabilité', () => {
+  const m = Core.fsrsNext(null, 3, 0, CFG.fsrs);
+  assert.ok(Core.fsrsNext(m, 2, 0, CFG.fsrs).s >= m.s);
+  assert.ok(Core.fsrsNext(m, 3, 0, CFG.fsrs).s >= m.s);
+});
+
+test('FSRS : intervalles croissants si juste, retour rapide si faux', () => {
   const p = Core.emptyProgress();
   let s = Core.recordAnswer(p, '1', true, 100, CFG);
-  assert.equal(s.b, CFG.newCorrectBox);
-  assert.equal(s.due, 100 + CFG.intervals[CFG.newCorrectBox - 1]);
-  s = Core.recordAnswer(p, '1', true, 103, CFG);
-  assert.equal(s.b, 3);
-  assert.equal(s.due, 103 + CFG.intervals[2]);
-  s = Core.recordAnswer(p, '1', false, 110, CFG);
-  assert.equal(s.b, 1);
-  assert.equal(s.due, 111);
+  assert.equal(s.due, 102);                                  // py-fsrs : 2 jours
+  s = Core.recordAnswer(p, '1', true, 102, CFG);
+  assert.equal(s.due, 113);                                  // puis 11
+  s = Core.recordAnswer(p, '1', true, 113, CFG);
+  assert.equal(s.due, 159);                                  // puis 46
+  s = Core.recordAnswer(p, '1', false, 159, CFG);
+  assert.ok(s.due - 159 <= 3, 'revue vite après une erreur');
   assert.equal(s.last, false);
+  assert.equal(s.lapses, 1);
+  assert.equal(s.seen, 4);
+  assert.equal(s.ok, 3);
 });
 
-test('Leitner : la boîte ne dépasse pas la dernière', () => {
+test('FSRS : ratée puis réussie dans la même série -> revue le lendemain', () => {
   const p = Core.emptyProgress();
-  for (let d = 0; d < 10; d++) Core.recordAnswer(p, '1', true, d, CFG);
-  assert.equal(p.q['1'].b, CFG.intervals.length);
+  Core.recordAnswer(p, '1', false, 10, CFG);
+  const s = Core.recordAnswer(p, '1', true, 10, CFG);
+  assert.equal(s.due, 11);
+  assert.equal(s.lapses, 1, 'l’erreur du premier coup compte pour les pièges');
+  assert.equal(Core.newSeenToday(p, 10), 1);
 });
 
-test('nouvelle ratée -> boîte 1 et compte dans les nouvelles du jour', () => {
+test('mémorisation : 1 juste après la révision, décroît ensuite', () => {
+  const p = Core.emptyProgress();
+  const s = Core.recordAnswer(p, '1', true, 0, CFG);
+  assert.equal(Core.recall(s, 0, CFG), 1);
+  assert.ok(Math.abs(Core.recall(s, 0 + Math.round(s.s), CFG) - CFG.fsrs.desiredRetention) < 0.03);
+  assert.ok(Core.recall(s, 30, CFG) < Core.recall(s, 5, CFG));
+});
+
+test('nouvelle ratée -> marquée fausse et compte dans les nouvelles du jour', () => {
   const p = Core.emptyProgress();
   Core.recordAnswer(p, '1', false, 50, CFG);
   Core.recordAnswer(p, '2', true, 50, CFG);
   Core.recordAnswer(p, '2', true, 50, CFG); // déjà vue : ne compte pas
-  assert.equal(p.q['1'].b, 1);
+  assert.equal(p.q['1'].last, false);
   assert.equal(Core.newSeenToday(p, 50), 2);
   assert.equal(Core.newSeenToday(p, 51), 0);
   assert.deepEqual(p.firstTry, { n: 2, c: 1 });
@@ -110,7 +143,7 @@ test('examen blanc : ne consomme pas le quota de nouvelles questions', () => {
   const p = Core.emptyProgress();
   Core.recordAnswer(p, '1', true, 7, CFG, { exam: true });
   assert.equal(Core.newSeenToday(p, 7), 0);
-  assert.equal(p.q['1'].b, CFG.newCorrectBox);
+  assert.equal(p.q['1'].due, 9);
 });
 
 test('série de jours consécutifs', () => {
@@ -141,6 +174,88 @@ test('plan du jour : révisions dues d’abord, nouvelles limitées par le régl
   for (let i = 10; i < 15; i++) Core.recordAnswer(p, String(i), true, 10, CFG);
   assert.equal(Core.dailyPlan(qs, p, 10, CFG, seeded(1)).fresh.length, 0, 'objectif atteint');
   assert.equal(Core.dailyPlan(qs, p, 10, CFG, seeded(1), 20).fresh.length, 20, 'continuer au-delà');
+  p.settings.newPerDay = 'unlimited';
+  assert.equal(Core.dailyPlan(qs, p, 10, CFG, seeded(1)).fresh.length, 100 - 7, 'illimité : toutes les jamais vues');
+});
+
+test('rythme automatique : jamais vues réparties jusqu’à l’examen', () => {
+  const qs = Array.from({ length: 100 }, (_, i) => Q(String(i + 1)));
+  const p = Core.emptyProgress();
+  const today = Core.dayFromISO('2026-11-27');
+  p.settings.newPerDay = 'auto';
+  assert.equal(Core.dailyNewQuota(qs, p, today, CFG), CFG.newPerDay, 'sans date : valeur par défaut');
+  p.settings.examDate = '2026-12-02';
+  assert.equal(Core.daysLeft(p, today), 5);
+  assert.equal(Core.dailyNewQuota(qs, p, today, CFG), 20);
+  for (let i = 1; i <= 20; i++) Core.recordAnswer(p, String(i), true, today, CFG);
+  assert.equal(Core.dailyNewQuota(qs, p, today, CFG), 20, 'stable dans la journée');
+  assert.equal(Core.dailyPlan(qs, p, today, CFG, seeded(1)).fresh.length, 0);
+  assert.equal(Core.dailyNewQuota(qs, p, today + 1, CFG), 20, 'lendemain : 80 sur 4 jours');
+  assert.equal(Core.dailyNewQuota(qs, p, today + 5, CFG), Infinity, 'le jour J : sans limite');
+});
+
+test('taille de série et date d’examen', () => {
+  const p = Core.emptyProgress();
+  assert.equal(Core.sessionSize(p, CFG), CFG.sessionSize);
+  p.settings.sessionSize = 40;
+  assert.equal(Core.sessionSize(p, CFG), 40);
+  p.settings.sessionSize = 'unlimited';
+  assert.equal(Core.sessionSize(p, CFG), Infinity);
+  assert.equal(Core.dayFromISO('2026-02-30'), null);
+  assert.equal(Core.dayFromISO('bonjour'), null);
+  assert.equal(Core.dayFromISO('0002-12-02'), null, 'année en cours de saisie');
+  assert.equal(Core.dayFromISO('2026-12-02') - Core.dayFromISO('2026-11-27'), 5);
+  assert.equal(Core.daysLeft(p, 0), null);
+});
+
+test('reprise dans la série : FSRS mis à jour, la question reste dans « Mes erreurs »', () => {
+  const qs = [Q('1')];
+  const p = Core.emptyProgress();
+  Core.recordAnswer(p, '1', true, 0, CFG);
+  Core.recordAnswer(p, '1', false, 5, CFG);
+  const before = p.q['1'].s;
+  const s = Core.recordAnswer(p, '1', true, 5, CFG, { relearn: true });
+  assert.ok(s.s >= before, 'stabilité mise à jour');
+  assert.equal(s.last, false);
+  assert.equal(s.lapses, 1);
+  assert.deepEqual(Core.errorQuestions(qs, p).map((q) => q.id), ['1']);
+  Core.recordAnswer(p, '1', false, 5, CFG, { relearn: true });
+  assert.equal(p.q['1'].lapses, 1, 'une seule erreur comptée par série');
+  Core.recordAnswer(p, '1', true, 6, CFG);
+  assert.equal(Core.errorQuestions(qs, p).length, 0, 'réussie le lendemain : sortie des erreurs');
+});
+
+test('erreur reposée quelques questions plus loin dans la série', () => {
+  assert.equal(Core.relearnPosition(2, 20, 5), 8);
+  assert.equal(Core.relearnPosition(18, 20, 5), 20);
+});
+
+test('pièges : ratées au moins N fois, les plus ratées d’abord', () => {
+  const qs = [Q('1'), Q('2'), Q('3')];
+  const p = Core.emptyProgress();
+  Core.recordAnswer(p, '1', false, 0, CFG);
+  Core.recordAnswer(p, '1', false, 1, CFG);
+  for (let d = 0; d < 3; d++) Core.recordAnswer(p, '2', false, d, CFG);
+  Core.recordAnswer(p, '3', false, 0, CFG);
+  assert.deepEqual(Core.leechQuestions(qs, p, CFG).map((q) => q.id), ['2', '1']);
+});
+
+test('révision finale : les moins bien retenues pour le jour J, hors celles vues aujourd’hui', () => {
+  const qs = [Q('1'), Q('2'), Q('3')];
+  const p = Core.emptyProgress();
+  p.settings.examDate = '2026-12-02';
+  const exam = Core.dayFromISO('2026-12-02');
+  Core.recordAnswer(p, '1', false, exam - 3, CFG);
+  Core.recordAnswer(p, '2', true, exam - 3, CFG);
+  Core.recordAnswer(p, '3', false, exam - 1, CFG);
+  const ids = Core.finalBatch(qs, p, exam - 1, CFG, 1, seeded(1)).map((q) => q.id);
+  assert.deepEqual(ids, ['1']);
+});
+
+test('questions à chiffres : bonne réponse contenant un chiffre', () => {
+  const qs = [Q('1', 'C', { o: ['50 m', 'b', 'c'], a: 0 }), Q('2', 'C', { o: ['a', '90 km/h', 'c'], a: 0 })];
+  assert.deepEqual(Core.numberQuestions(qs).map((q) => q.id), ['1']);
+  assert.ok(Core.numberQuestions(QUESTIONS).length > 100);
 });
 
 test('série : au plus N questions, révisions prioritaires', () => {
@@ -154,12 +269,12 @@ test('entraînement libre : nouvelles d’abord, puis les plus fragiles, jamais 
   const qs = Array.from({ length: 30 }, (_, i) => Q(String(i)));
   const p = Core.emptyProgress();
   for (let i = 0; i < 25; i++) Core.recordAnswer(p, String(i), true, 0, CFG);
-  const first = Core.extraBatch(qs, p, 20, seeded(5));
+  const first = Core.extraBatch(qs, p, 0, CFG, 20, seeded(5));
   assert.deepEqual(first.map((q) => q.id).sort(), ['25', '26', '27', '28', '29']);
   for (let i = 25; i < 30; i++) Core.recordAnswer(p, String(i), true, 0, CFG);
   Core.recordAnswer(p, '7', false, 1, CFG);
-  Core.recordAnswer(p, '8', true, 1, CFG); // monte en boîte 3
-  const weak = Core.extraBatch(qs, p, 3, seeded(6)).map((q) => q.id);
+  Core.recordAnswer(p, '8', true, 1, CFG); // mieux retenue
+  const weak = Core.extraBatch(qs, p, 20, CFG, 3, seeded(6)).map((q) => q.id);
   assert.equal(weak.length, 3);
   assert.ok(weak.includes('7'), 'la question ratée est prioritaire');
   assert.ok(!weak.includes('8'), 'la question la mieux sue passe après');
@@ -167,8 +282,11 @@ test('entraînement libre : nouvelles d’abord, puis les plus fragiles, jamais 
 
 test('série par bloc : uniquement le bloc demandé', () => {
   const qs = [Q('1', 'C'), Q('2', 'D'), Q('3', 'C')];
-  const batch = Core.blocBatch(qs, Core.emptyProgress(), 0, 'C', 20, seeded(3));
+  const p = Core.emptyProgress();
+  const batch = Core.blocBatch(qs, p, 0, CFG, 'C', 20, seeded(3));
   assert.deepEqual(batch.map((q) => q.id).sort(), ['1', '3']);
+  ['1', '2', '3'].forEach((id) => Core.recordAnswer(p, id, true, 0, CFG));
+  assert.deepEqual(Core.blocBatch(qs, p, 0, CFG, 'C', 20, seeded(3)).map((q) => q.id).sort(), ['1', '3'], 'tout vu : jamais vide');
 });
 
 test('mes erreurs : dernière réponse fausse, la plus récente d’abord', () => {
@@ -216,23 +334,63 @@ test('loi binomiale', () => {
 test('estimation : masquée avant le seuil, croissante avec la maîtrise', () => {
   const qs = Array.from({ length: 200 }, (_, i) => Q(String(i)));
   const p = Core.emptyProgress();
-  assert.equal(Core.estimate(qs, p, CFG).ready, false);
+  assert.equal(Core.estimate(qs, p, 0, CFG).ready, false);
   for (let i = 0; i < CFG.estimateMinAnswers; i++) Core.recordAnswer(p, String(i), i % 2 === 0, 0, CFG);
-  const e1 = Core.estimate(qs, p, CFG);
+  const e1 = Core.estimate(qs, p, 0, CFG);
   assert.equal(e1.ready, true);
-  for (let i = 0; i < 200; i++) for (let d = 1; d < 6; d++) Core.recordAnswer(p, String(i), true, d, CFG);
-  const e2 = Core.estimate(qs, p, CFG);
+  assert.equal(e1.horizon, 'week');
+  for (let i = 0; i < 200; i++) for (const d of [1, 3, 14, 60]) Core.recordAnswer(p, String(i), true, d, CFG);
+  const e2 = Core.estimate(qs, p, 60, CFG);
   assert.ok(e2.expectedScore > e1.expectedScore);
   assert.ok(e2.passProbability > 0.9);
+  p.settings.examDate = '2026-12-02';
+  assert.equal(Core.estimate(qs, p, Core.dayFromISO('2026-11-30'), CFG).horizon, 'exam');
 });
 
 test('validation des sauvegardes', () => {
   const p = Core.emptyProgress();
   Core.recordAnswer(p, '1', true, 0, CFG);
-  assert.doesNotThrow(() => Core.validateProgress(JSON.parse(JSON.stringify(p))));
-  assert.throws(() => Core.validateProgress(null), /illisible/);
-  assert.throws(() => Core.validateProgress({ version: 99 }), /version/);
-  assert.throws(() => Core.validateProgress(Object.assign(Core.emptyProgress(), { q: { 1: { b: 'x' } } })), /mal formée/);
+  assert.doesNotThrow(() => Core.validateProgress(JSON.parse(JSON.stringify(p)), CFG));
+  assert.throws(() => Core.validateProgress(null, CFG), /illisible/);
+  assert.throws(() => Core.validateProgress({ version: 99 }, CFG), /version/);
+  assert.throws(() => Core.validateProgress(Object.assign(Core.emptyProgress(), { q: { 1: { s: 'x', d: 5, due: 1, lastDay: 0 } } }), CFG), /mal formée/);
+});
+
+test('ancienne progression (boîtes de Leitner) convertie pour FSRS', () => {
+  const v1 = {
+    version: 1,
+    q: {
+      a: { b: 3, due: 117, seen: 3, ok: 3, last: true, lastDay: 110 },
+      b: { b: 1, due: 111, seen: 2, ok: 1, last: false, lastDay: 110 },
+    },
+    daily: { day: 110, newCount: 2 }, streak: { lastDay: 110, count: 4 }, firstTry: { n: 2, c: 1 }, exams: [], settings: { newPerDay: 60 },
+  };
+  assert.throws(() => Core.validateProgress(Object.assign({}, v1, { q: { x: { b: 'x', due: 1, lastDay: 0 } } }), CFG), /mal formée/);
+  const p = Core.validateProgress(JSON.parse(JSON.stringify(v1)), CFG);
+  assert.equal(p.version, 2);
+  assert.equal(p.q.a.s, 7, 'stabilité = intervalle programmé');
+  assert.equal(p.q.a.due, 117, 'date due conservée');
+  assert.equal(p.q.b.lapses, 1);
+  assert.ok(p.q.b.d > p.q.a.d, 'ratée en dernier : plus difficile');
+  assert.equal(p.settings.newPerDay, 60);
+  assert.equal(p.streak.count, 4);
+  const s = Core.recordAnswer(p, 'a', true, 117, CFG);
+  assert.ok(s.due > 117 + 7, 'continue normalement avec FSRS');
+});
+
+test('explanations.js : chaque explication correspond à une question et à ses réponses', () => {
+  require(path.join(__dirname, '..', 'app', 'explanations.js'));
+  const EX = window.EXPLANATIONS, THEMES = window.EXPLANATION_THEMES;
+  const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
+  assert.ok(Object.keys(EX).length > 0);
+  for (const [id, e] of Object.entries(EX)) {
+    const q = byId.get(id);
+    assert.ok(q, 'question inconnue ' + id);
+    assert.ok(e.c.length > 10, 'explication vide ' + id);
+    assert.ok(THEMES[e.t], 'thème inconnu ' + id);
+    const wrong = q.o.map((_, i) => i).filter((i) => i !== q.a);
+    assert.deepEqual(Object.keys(e.w).map(Number).sort(), wrong, 'mauvaises réponses ' + id);
+  }
 });
 
 test('doublons fusionnés : la progression est reportée sur la question conservée', () => {

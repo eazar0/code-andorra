@@ -1,0 +1,660 @@
+[
+ {
+  "id": "4460",
+  "verdict": "ok",
+  "correct": "Les feux de route sont obligatoires la nuit hors agglomération quand la route interurbaine est mal éclairée et que tu roules à plus de 40 km/h. En dessous, ou sur une route bien éclairée, ce n'est pas exigé.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le seuil n'est pas 20 km/h : la loi fixe 40 km/h."
+   },
+   {
+    "option": 1,
+    "why": "Le seuil est faux (40 km/h, pas 20) et la traversée d'agglomération n'est pas visée par cette obligation."
+   }
+  ],
+  "rule": "Route interurbaine mal éclairée + plus de 40 km/h = feux de route (sauf risque d'éblouir).",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "enllumenat de llarg abast o carretera",
+    "fr": "feux de route"
+   },
+   {
+    "ca": "insuficientment il·luminada",
+    "fr": "mal éclairée"
+   },
+   {
+    "ca": "travessia",
+    "fr": "traversée d'agglomération"
+   }
+  ]
+ },
+ {
+  "id": "4461",
+  "verdict": "ok",
+  "correct": "Pluie, vent ou gel réduisent l'adhérence et déstabilisent une moto, qui n'a que deux roues. Le risque de glissade, de chute ou d'écart brusque augmente pour tous les motards.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un bon équipement protège en cas de chute mais n'empêche pas la moto de glisser ou d'être déportée."
+   },
+   {
+    "option": 1,
+    "why": "Faux : la moto est justement le véhicule le plus sensible à la météo."
+   }
+  ],
+  "rule": "Mauvais temps à moto = moins d'adhérence, plus de chutes : ralentis et anticipe.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "caigudes",
+    "fr": "chutes"
+   },
+   {
+    "ca": "motoristes",
+    "fr": "motards"
+   }
+  ]
+ },
+ {
+  "id": "4462",
+  "verdict": "ok",
+  "correct": "C'est le constructeur qui fixe la bonne pression, adaptée au véhicule et à sa charge. Il faut s'y tenir, ni plus ni moins.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La pression n'a pas à être différente par principe : c'est le constructeur qui indique les valeurs pour chaque essieu."
+   },
+   {
+    "option": 2,
+    "why": "Gonfler au maximum par défaut réduit la surface de contact et l'adhérence ; on suit la valeur prévue pour l'usage."
+   }
+  ],
+  "rule": "Pression des pneus = celle du constructeur, vérifiée à froid.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "pneumàtics",
+    "fr": "pneus"
+   },
+   {
+    "ca": "eix",
+    "fr": "essieu"
+   }
+  ]
+ },
+ {
+  "id": "4463",
+  "verdict": "ok",
+  "correct": "Une moto doit toujours rouler avec ses feux de croisement allumés, de jour, sur n'importe quelle route. Ça la rend plus visible pour les autres.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Pour les motos et cyclomoteurs, l'obligation vaut tout le temps de jour, pas seulement par mauvais temps."
+   },
+   {
+    "option": 2,
+    "why": "La loi n'impose pas les feux de jour aux autres véhicules sur une route à une voie dans chaque sens ; seule la moto (et le cyclomoteur) est visée partout."
+   }
+  ],
+  "rule": "Moto ou cyclo : feux de croisement allumés de jour, partout.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "enllumenat",
+    "fr": "éclairage, feux"
+   }
+  ]
+ },
+ {
+  "id": "4464",
+  "verdict": "ok",
+  "correct": "L'orange clignotant ne t'oblige pas à t'arrêter : il signale un danger. Tu passes avec une prudence extrême et tu cèdes le passage si la situation l'exige.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le rouge interdit de passer ; l'orange clignotant, lui, autorise le passage avec prudence."
+   },
+   {
+    "option": 2,
+    "why": "L'orange fixe impose de s'arrêter si c'est possible sans danger ; le clignotant n'impose pas l'arrêt."
+   }
+  ],
+  "rule": "Orange clignotant = prudence + cédez le passage si besoin.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "intermitent",
+    "fr": "clignotant"
+   },
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   }
+  ]
+ },
+ {
+  "id": "4465",
+  "verdict": "ok",
+  "correct": "L'orange fixe vaut un rouge : tu dois t'arrêter. Seule exception : tu es déjà si près de la ligne que freiner serait dangereux.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Céder le passage puis repartir, c'est la conduite face à un orange clignotant, pas fixe."
+   },
+   {
+    "option": 1,
+    "why": "Accélérer pour passer avant le rouge est interdit : l'orange fixe demande de s'arrêter."
+   }
+  ],
+  "rule": "Orange fixe = stop, sauf si l'arrêt devient dangereux.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "no intermitent",
+    "fr": "fixe"
+   },
+   {
+    "ca": "detenir-me",
+    "fr": "m'arrêter"
+   }
+  ]
+ },
+ {
+  "id": "4466",
+  "verdict": "ok",
+  "correct": "Le panneau triangulaire de danger montre une route dont le bord droit se resserre. Il annonce un rétrécissement de la chaussée par la droite.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La circulation à double sens est annoncée par un autre panneau, avec deux flèches opposées."
+   },
+   {
+    "option": 2,
+    "why": "Le panneau ne dit pas qu'il ne restera qu'une voie : il indique seulement que la chaussée se rétrécit côté droit."
+   }
+  ],
+  "rule": "Le côté où la ligne se resserre = le côté du rétrécissement.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   },
+   {
+    "ca": "es fa estreta",
+    "fr": "se rétrécit"
+   }
+  ]
+ },
+ {
+  "id": "4467",
+  "verdict": "ok",
+  "correct": "Rond blanc cerclé de rouge avec une personne qui pousse une charrette : c'est une interdiction d'accès aux charrettes à bras, quelle qu'elle soit.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le panneau vise toutes les charrettes à bras, pas un seul type d'essieu."
+   },
+   {
+    "option": 1,
+    "why": "Le dessin montre une charrette poussée à la main, pas un fauteuil ou un véhicule pour personnes à mobilité réduite."
+   }
+  ],
+  "rule": "Cercle rouge + silhouette = interdit à ce qui est dessiné.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "carros de mà",
+    "fr": "charrettes à bras"
+   }
+  ]
+ },
+ {
+  "id": "4468",
+  "verdict": "ok",
+  "correct": "Sous la pluie, la peinture au sol devient très glissante, surtout pour une moto. Évite de freiner ou de pencher dessus.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Un moteur de moto est conçu pour rouler sous la pluie ; ce n'est pas le vrai danger."
+   },
+   {
+    "option": 2,
+    "why": "La pluie ne diminue pas ton temps de réaction ; c'est l'adhérence qui baisse et la distance de freinage qui s'allonge."
+   }
+  ],
+  "rule": "Moto + pluie : méfie-toi des bandes peintes, plaques et feuilles.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "marques viàries",
+    "fr": "marquages au sol"
+   },
+   {
+    "ca": "rellisquen",
+    "fr": "glissent"
+   }
+  ]
+ },
+ {
+  "id": "4469",
+  "verdict": "ok",
+  "correct": "Une ligne transversale continue n'oblige à s'arrêter que si autre chose l'impose : panneau STOP, feu, agent, ou piéton sur le passage. Devant un passage piéton vide, tu peux la franchir.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Elle n'impose pas toujours l'arrêt : elle marque où s'arrêter quand un arrêt est obligatoire."
+   },
+   {
+    "option": 2,
+    "why": "C'est l'inverse : s'il y a des piétons, tu dois justement t'arrêter avant la ligne."
+   }
+  ],
+  "rule": "Ligne continue en travers = où t'arrêter, quand un arrêt est imposé.",
+  "theme": "marquage",
+  "terms": [
+   {
+    "ca": "marca transversal contínua",
+    "fr": "ligne transversale continue"
+   },
+   {
+    "ca": "franquejar",
+    "fr": "franchir"
+   }
+  ]
+ },
+ {
+  "id": "4470",
+  "verdict": "ok",
+  "correct": "L'alcool, même en petite quantité, altère la concentration et rend plus distrait. Il n'améliore jamais l'attention.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Même une petite dose dégrade l'attention ; l'impression d'être plus vif est trompeuse."
+   },
+   {
+    "option": 2,
+    "why": "L'alcool fait l'inverse : il diminue la vigilance au volant."
+   }
+  ],
+  "rule": "Alcool = moins d'attention, dès le premier verre.",
+  "theme": "conducteur",
+  "terms": []
+ },
+ {
+  "id": "4471",
+  "verdict": "ok",
+  "correct": "La voiture bleue est sur la voie de droite, où la flèche au sol pointe à la fois tout droit et à droite. Elle peut donc choisir l'une des deux directions.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La flèche a aussi une branche vers la droite : tourner à droite est permis."
+   },
+   {
+    "option": 2,
+    "why": "La flèche a aussi une branche tout droit : continuer est permis."
+   }
+  ],
+  "rule": "Flèche au sol à deux branches = tu as le choix entre les deux.",
+  "theme": "marquage",
+  "terms": [
+   {
+    "ca": "de front",
+    "fr": "tout droit"
+   }
+  ]
+ },
+ {
+  "id": "4472",
+  "verdict": "ok",
+  "correct": "En zone interurbaine, pour dépasser un piéton, un cycliste ou un animal, tu dois laisser au moins 1,50 m. En ville, la loi demande une marge adaptée à la vitesse et à la chaussée, sans chiffre fixe.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le minimum chiffré ne s'applique pas partout : en agglomération, la marge est simplement proportionnée."
+   },
+   {
+    "option": 1,
+    "why": "C'est l'inverse : le minimum de 1,50 m concerne les routes interurbaines, pas la ville."
+   }
+  ],
+  "rule": "Hors ville : 1,50 m mini pour dépasser piéton, vélo, animal.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "vianant",
+    "fr": "piéton"
+   },
+   {
+    "ca": "separació lateral",
+    "fr": "écart latéral"
+   },
+   {
+    "ca": "vies interurbanes",
+    "fr": "routes hors agglomération"
+   }
+  ]
+ },
+ {
+  "id": "4473",
+  "verdict": "fixed",
+  "correct": "Le permis B couvre les véhicules jusqu'à 3 500 kg de masse maximale autorisée. Un petit camion qui reste dans cette limite peut donc se conduire avec le B.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un camion léger reste autorisé avec le B tant qu'il ne dépasse pas la masse limite."
+   },
+   {
+    "option": 1,
+    "why": "Au-delà de 3 500 kg de MMA, il faut un permis de la catégorie C1 ou C."
+   }
+  ],
+  "rule": "Permis B = MMA jusqu'à 3 500 kg.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "MMA (massa màxima autoritzada)",
+    "fr": "PTAC / masse maximale autorisée"
+   },
+   {
+    "ca": "camió",
+    "fr": "camion"
+   }
+  ]
+ },
+ {
+  "id": "4474",
+  "verdict": "fixed",
+  "correct": "La nuit, même sur une route bien éclairée, tu dois allumer les feux de position et les feux de croisement. L'éclairage public ne te dispense pas d'être vu.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une rue bien éclairée ne dispense jamais d'allumer ses feux la nuit."
+   },
+   {
+    "option": 1,
+    "why": "Les feux de position seuls ne suffisent pas pour rouler la nuit : il faut aussi les croisements."
+   }
+  ],
+  "rule": "La nuit sur une voie bien éclairée : position + croisement.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "travessia",
+    "fr": "traversée d'agglomération"
+   },
+   {
+    "ca": "curt abast o d'encreuament",
+    "fr": "feux de croisement"
+   },
+   {
+    "ca": "llums de posició",
+    "fr": "feux de position"
+   }
+  ]
+ },
+ {
+  "id": "4475",
+  "verdict": "ok",
+  "correct": "Îlots, terre-pleins et balises guident la circulation : y stationner gêne et crée du danger. C'est donc interdit.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Cette distance de 7 mètres n'est pas une règle du code ; la limite porte sur le fait de gêner la circulation."
+   },
+   {
+    "option": 2,
+    "why": "Incomplet : l'interdiction concerne une ligne continue, quand on ne laisse pas assez de place sans empiéter à gauche."
+   }
+  ],
+  "rule": "",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "illetes",
+    "fr": "îlots"
+   },
+   {
+    "ca": "mitjanes",
+    "fr": "terre-pleins centraux"
+   },
+   {
+    "ca": "estacionar",
+    "fr": "stationner"
+   }
+  ]
+ },
+ {
+  "id": "4476",
+  "verdict": "ok",
+  "correct": "Énervé, tu fais attention moins bien et tu prends plus de risques. Le plus sûr est de t'arrêter dans un endroit autorisé et d'attendre d'être calme.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un médicament relaxant peut provoquer de la somnolence et gêner la conduite."
+   },
+   {
+    "option": 2,
+    "why": "Accélérer sous le coup de la colère augmente encore le risque d'accident."
+   }
+  ],
+  "rule": "Trop énervé pour conduire ? Gare-toi et souffle.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "estacionar",
+    "fr": "stationner"
+   }
+  ]
+ },
+ {
+  "id": "4477",
+  "verdict": "ok",
+  "correct": "Dans un lieu fermé comme un passage souterrain, au-delà de deux minutes d'arrêt, tu coupes le moteur thermique pour ne pas accumuler de gaz. Tu gardes les feux de position pour rester visible.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le moteur doit être coupé : le laisser tourner pollue l'air de cet espace fermé."
+   },
+   {
+    "option": 1,
+    "why": "Le moteur doit être coupé, et ce sont les feux de position qui sont demandés, pas les croisements."
+   }
+  ],
+  "rule": "Tunnel bloqué + de 2 min : moteur coupé, feux de position allumés.",
+  "theme": "autoroute-tunnel",
+  "terms": [
+   {
+    "ca": "pas inferior",
+    "fr": "passage souterrain"
+   },
+   {
+    "ca": "enllumenat de posició",
+    "fr": "feux de position"
+   }
+  ]
+ },
+ {
+  "id": "4478",
+  "verdict": "fixed",
+  "correct": "Le demi-tour est interdit partout où le dépassement l'est, car ces tronçons manquent de visibilité ou de place. La logique est la même pour les deux manœuvres.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Être sur une route prioritaire n'interdit pas en soi le demi-tour."
+   },
+   {
+    "option": 2,
+    "why": "Dans un giratoire, faire le tour pour repartir en sens inverse est une manœuvre normale, pas un demi-tour interdit."
+   }
+  ],
+  "rule": "Dépassement interdit = demi-tour interdit (sauf autorisation).",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "canviar el sentit de la marxa",
+    "fr": "faire demi-tour"
+   },
+   {
+    "ca": "avançar",
+    "fr": "dépasser"
+   }
+  ]
+ },
+ {
+  "id": "4479",
+  "verdict": "fixed",
+  "correct": "Le « L » blanc sur fond vert collé à l'arrière signale un conducteur novice, qui a son permis depuis peu. Les autres savent ainsi qu'il manque d'expérience.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Ce signe n'est lié à aucune interdiction de circuler le week-end."
+   },
+   {
+    "option": 2,
+    "why": "Une voiture d'auto-école se signale autrement ; le « L » vert désigne un conducteur qui vient d'avoir son permis."
+   }
+  ],
+  "rule": "« L » vert à l'arrière = conducteur novice.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "conductor novell",
+    "fr": "conducteur novice"
+   }
+  ]
+ },
+ {
+  "id": "4480",
+  "verdict": "ok",
+  "correct": "Céder le passage, c'est ne jamais forcer le véhicule prioritaire à freiner ou à dévier. Tu ne repars que si tu en es sûr.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Repartir juste derrière ce véhicule peut gêner les suivants qui sont aussi prioritaires."
+   },
+   {
+    "option": 1,
+    "why": "Avoir la place ne suffit pas : il faut aussi ne pas obliger le prioritaire à ralentir ou changer de trajectoire."
+   }
+  ],
+  "rule": "Tu cèdes = le prioritaire ne doit ni freiner ni dévier.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "reprendre la marxa",
+    "fr": "repartir"
+   },
+   {
+    "ca": "trajectòria",
+    "fr": "trajectoire"
+   }
+  ]
+ },
+ {
+  "id": "4481",
+  "verdict": "ok",
+  "correct": "Sur une route à double sens à trois voies, la voie centrale sert aux dépassements et aux virages à gauche. Tu t'y places, si elle est libre, pour tourner à gauche.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le bord gauche de la chaussée est la voie du sens inverse : tu ne dois pas y aller."
+   },
+   {
+    "option": 2,
+    "why": "Ici il n'y a pas de ligne unique au milieu : la voie centrale existe pour ça."
+   }
+  ],
+  "rule": "Trois voies, double sens : voie centrale pour tourner à gauche.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "cenyit",
+    "fr": "serré contre"
+   },
+   {
+    "ca": "carril central",
+    "fr": "voie centrale"
+   }
+  ]
+ },
+ {
+  "id": "4482",
+  "verdict": "ok",
+  "correct": "Sur une route à double sens avec trois voies séparées par des lignes discontinues, on roule à droite. La voie centrale sert à dépasser ponctuellement et à tourner à gauche.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La voie de gauche appartient au sens inverse : y circuler est interdit."
+   },
+   {
+    "option": 2,
+    "why": "Depuis la voie de droite, tu couperais la voie centrale en tournant ; il faut d'abord te placer au centre."
+   }
+  ],
+  "rule": "Trois voies, double sens : centre = dépasser ou tourner à gauche.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "girar a l'esquerra",
+    "fr": "tourner à gauche"
+   }
+  ]
+ },
+ {
+  "id": "4483",
+  "verdict": "ok",
+  "correct": "Sans signalisation, c'est la priorité à droite. La voiture n'a personne à sa droite, alors que le camion l'a à sa droite et doit la laisser passer.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le camion a la voiture à sa droite : il doit lui céder le passage."
+   },
+   {
+    "option": 2,
+    "why": "Le deux-roues a le camion à sa droite : il doit attendre."
+   }
+  ],
+  "rule": "Pas de panneau = priorité à celui qui vient de ta droite.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "turisme",
+    "fr": "voiture de tourisme"
+   },
+   {
+    "ca": "encreuament",
+    "fr": "intersection"
+   }
+  ]
+ },
+ {
+  "id": "4484",
+  "verdict": "ok",
+  "correct": "La ligne transversale discontinue marque où t'arrêter si tu dois céder le passage. Si personne n'arrive, tu peux la franchir sans t'arrêter.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ce qui décide de l'arrêt, c'est la présence d'un prioritaire, pas seulement la visibilité."
+   },
+   {
+    "option": 1,
+    "why": "Faux raisonnement : tu dois t'arrêter s'il le faut pour céder le passage."
+   }
+  ],
+  "rule": "Ligne discontinue en travers = cédez le passage, arrêt seulement si nécessaire.",
+  "theme": "marquage",
+  "terms": [
+   {
+    "ca": "marca transversal discontínua",
+    "fr": "ligne transversale discontinue"
+   },
+   {
+    "ca": "franquejar",
+    "fr": "franchir"
+   }
+  ]
+ }
+]

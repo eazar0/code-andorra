@@ -1,0 +1,622 @@
+[
+ {
+  "id": "3543",
+  "verdict": "ok",
+  "correct": "Un triangle à bord rouge annonce un danger : avec un cycliste dessiné, il prévient qu'un passage pour cyclistes approche ou que des vélos sortent souvent sur la route ou la traversent.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une interdiction se signale par un panneau rond à bord rouge, pas par un triangle."
+   },
+   {
+    "option": 1,
+    "why": "Une voie réservée aux vélos s'indique par un panneau d'obligation rond et bleu, pas par un triangle de danger."
+   }
+  ],
+  "rule": "Triangle rouge = danger à venir ; rond rouge = interdiction ; rond bleu = obligation.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "pas per a ciclistes",
+    "fr": "passage pour cyclistes"
+   }
+  ]
+ },
+ {
+  "id": "3544",
+  "verdict": "ok",
+  "correct": "Les autres doivent comprendre ce que tu vas faire avant que tu le fasses : tu signales donc assez tôt, et un signal lumineux reste allumé jusqu'à la fin de la manœuvre.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Signaler au moment où tu commences ne laisse pas aux autres le temps de réagir."
+   },
+   {
+    "option": 2,
+    "why": "Signaler seulement pendant la manœuvre, c'est trop tard : l'avertissement doit la précéder."
+   }
+  ],
+  "rule": "On prévient d'abord, on manœuvre ensuite.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "advertències òptiques",
+    "fr": "avertissements lumineux / visuels"
+   },
+   {
+    "ca": "antelació",
+    "fr": "avance (à l'avance)"
+   }
+  ]
+ },
+ {
+  "id": "3545",
+  "verdict": "ok",
+  "correct": "Pour dépasser une voiture ou un camion, la loi n'impose pas de distance chiffrée : tu laisses un écart latéral de sécurité adapté à ta vitesse, à la largeur et à l'état de la chaussée.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Rien n'oblige à empiéter toujours sur la voie d'à côté : ce qui compte, c'est un écart latéral suffisant."
+   },
+   {
+    "option": 2,
+    "why": "Le minimum de 1,50 m vaut hors agglomération pour les piétons, animaux, deux-roues, VMP et attelages, pas pour un camion."
+   }
+  ],
+  "rule": "1,50 m minimum pour les usagers vulnérables ; pour les autres véhicules, un écart proportionné à la vitesse et à la route.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   },
+   {
+    "ca": "carril contigu",
+    "fr": "voie adjacente"
+   }
+  ]
+ },
+ {
+  "id": "3546",
+  "verdict": "ok",
+  "correct": "Pour dépasser, il faut aller plus vite que le véhicule dépassé, et assez vite pour que la manœuvre soit brève et sûre, sans dépasser la limitation de vitesse.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La vitesse maximale s'applique aussi pendant un dépassement : aucune tolérance n'est prévue."
+   },
+   {
+    "option": 2,
+    "why": "Un dépassement qui traîne t'expose longtemps sur l'autre voie : il doit se faire avec rapidité."
+   }
+  ],
+  "rule": "Dépasser vite et franchement, mais jamais au-dessus de la limite.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "rebassar",
+    "fr": "dépasser (une limite)"
+   }
+  ]
+ },
+ {
+  "id": "3547",
+  "verdict": "ok",
+  "correct": "La conduite préventive consiste à bien regarder, à prévoir ce qui peut arriver et à garder de l'espace autour de toi pour avoir le temps de réagir.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Il s'agit de gérer l'espace autour du véhicule, pas le temps."
+   },
+   {
+    "option": 1,
+    "why": "Il manque l'anticipation, qui est au cœur de la conduite préventive."
+   }
+  ],
+  "rule": "Conduite préventive : voir, anticiper, garder de l'espace.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "conducció preventiva",
+    "fr": "conduite préventive"
+   }
+  ]
+ },
+ {
+  "id": "3548",
+  "verdict": "ok",
+  "correct": "Ce panneau rond à bord rouge, avec un camion marqué 3,5 t, interdit l'accès aux véhicules de transport de marchandises dont la MMA dépasse ce chiffre, même s'ils roulent à vide.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'interdiction dépend de la masse maximale autorisée, pas de la charge transportée : elle vaut aussi à vide."
+   },
+   {
+    "option": 1,
+    "why": "C'est l'inverse : le panneau vise les véhicules au-dessus de la masse indiquée, pas en dessous."
+   }
+  ],
+  "rule": "Camion + tonnage : interdit au-dessus de cette MMA, chargé ou vide.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "massa màxima autoritzada (MMA)",
+    "fr": "masse maximale autorisée (PTAC)"
+   },
+   {
+    "ca": "càrrega",
+    "fr": "chargement"
+   }
+  ]
+ },
+ {
+  "id": "3549",
+  "verdict": "ok",
+  "correct": "Une brûlure doit être protégée du contact et des infections : tu la couvres avec des compresses humides, sans y toucher davantage.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Nettoyer une brûlure l'agresse encore plus et risque de l'infecter."
+   },
+   {
+    "option": 2,
+    "why": "Arracher un vêtement collé à la brûlure arrache aussi la peau : on le laisse en place."
+   }
+  ],
+  "rule": "Brûlure : couvrir humide, ne rien arracher.",
+  "theme": "accidents",
+  "terms": [
+   {
+    "ca": "cremada",
+    "fr": "brûlure"
+   },
+   {
+    "ca": "gases humides",
+    "fr": "compresses humides"
+   },
+   {
+    "ca": "enganxada",
+    "fr": "collée"
+   }
+  ]
+ },
+ {
+  "id": "3550",
+  "verdict": "ok",
+  "correct": "Toute personne impliquée dans un accident doit, selon ses moyens, porter aux blessés l'aide la plus adaptée à la situation, par exemple donner les premiers secours et appeler les secours.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "S'il y a des blessés, on évite de modifier les véhicules et les traces de l'accident, sauf pour la sécurité des blessés ou de la circulation."
+   },
+   {
+    "option": 2,
+    "why": "Transporter un blessé soi-même peut aggraver ses lésions : on attend les secours sanitaires."
+   }
+  ],
+  "rule": "Aider oui, déplacer ou tout modifier non.",
+  "theme": "accidents",
+  "terms": [
+   {
+    "ca": "ferits",
+    "fr": "blessés"
+   },
+   {
+    "ca": "auxili",
+    "fr": "secours, aide"
+   }
+  ]
+ },
+ {
+  "id": "3551",
+  "verdict": "ok",
+  "correct": "Un véhicule long a besoin de place pour tourner : avant de tourner à droite, il s'écarte souvent d'abord vers la gauche. Ne le dépasse pas par la droite à ce moment-là.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Pour tourner, un gros véhicule ralentit forcément, souvent beaucoup."
+   },
+   {
+    "option": 2,
+    "why": "Un véhicule long ne peut pas tourner en restant collé à droite : il doit s'écarter pour faire passer l'arrière."
+   }
+  ],
+  "rule": "Gros véhicule qui tourne à droite : il s'écarte à gauche, reste derrière lui.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "dreta",
+    "fr": "droite"
+   },
+   {
+    "ca": "esquerra",
+    "fr": "gauche"
+   }
+  ]
+ },
+ {
+  "id": "3552",
+  "verdict": "ok",
+  "correct": "La plupart des accidents viennent d'erreurs humaines (vitesse, distraction, fatigue…) : avec un comportement prudent, on peut les éviter.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Dire que les accidents sont une fatalité est faux : la plupart ont une cause évitable."
+   },
+   {
+    "option": 2,
+    "why": "C'est le contraire : dans la majorité des cas, l'accident aurait pu être évité."
+   }
+  ],
+  "rule": "Un accident n'est presque jamais une fatalité.",
+  "theme": "conducteur",
+  "terms": []
+ },
+ {
+  "id": "3553",
+  "verdict": "ok",
+  "correct": "Le klaxon n'est permis que dans quelques cas précis : pour éviter un accident, ou hors agglomération pour prévenir un conducteur que tu vas le dépasser.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "En ville, le klaxon n'est pas libre : c'est hors agglomération qu'on peut l'utiliser pour annoncer un dépassement."
+   },
+   {
+    "option": 1,
+    "why": "Il n'est pas permis partout ni n'importe quand : son usage sans motif est interdit."
+   }
+  ],
+  "rule": "Klaxon : seulement pour éviter un accident ou annoncer un dépassement hors agglomération.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "senyals acústics",
+    "fr": "avertisseurs sonores (klaxon)"
+   },
+   {
+    "ca": "avançar",
+    "fr": "dépasser"
+   }
+  ]
+ },
+ {
+  "id": "3555",
+  "verdict": "ok",
+  "correct": "Laisser des objets ou des matières sur la route est interdit, car ils peuvent gêner ou mettre en danger les autres usagers.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Une zone d'arrêt sert à arrêter un véhicule, pas à y laisser des objets."
+   },
+   {
+    "option": 2,
+    "why": "Une zone de stationnement sert à garer un véhicule, pas à y déposer des objets."
+   }
+  ],
+  "rule": "Rien ne doit être abandonné sur la route, nulle part.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "entorpir",
+    "fr": "gêner, entraver"
+   }
+  ]
+ },
+ {
+  "id": "3556",
+  "verdict": "ok",
+  "correct": "Sur un véhicule de moins d'un mètre de large, le chargement peut dépasser d'au plus 0,50 m de chaque côté de l'axe du véhicule, jamais à l'avant, et d'au plus 0,25 m à l'arrière.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La règle des 15 % pour une charge indivisible vaut pour d'autres véhicules ; ici l'arrière est limité à 0,25 m."
+   },
+   {
+    "option": 2,
+    "why": "La limite de 0,40 m par côté concerne les charges indivisibles des véhicules de marchandises, pas les véhicules de moins d'un mètre de large."
+   }
+  ],
+  "rule": "Moins de 1 m de large : 0,50 m par côté, rien devant, 0,25 m derrière.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "sobresortir",
+    "fr": "dépasser, déborder"
+   },
+   {
+    "ca": "eix longitudinal",
+    "fr": "axe longitudinal"
+   }
+  ]
+ },
+ {
+  "id": "3557",
+  "verdict": "ok",
+  "correct": "Écrire un message te fait quitter la route des yeux, et tes mains et ton esprit sont pris ailleurs : c'est une distraction majeure.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le téléphone détourne l'attention de la conduite, il ne la renforce jamais."
+   },
+   {
+    "option": 2,
+    "why": "Même lentement, pendant que tu regardes l'écran tu ne vois pas ce qui se passe devant."
+   }
+  ],
+  "rule": "Au volant, pas de message, quelle que soit la vitesse.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "telèfon mòbil",
+    "fr": "téléphone portable"
+   }
+  ]
+ },
+ {
+  "id": "3558",
+  "verdict": "ok",
+  "correct": "Changer ses heures de sommeil dérègle l'horloge interne et provoque fatigue et somnolence au volant, pour tout le monde.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un sommeil perturbé fait baisser la vigilance : ce n'est pas bon pour la sécurité."
+   },
+   {
+    "option": 1,
+    "why": "Les personnes qui changent souvent d'horaire ne sont pas protégées, elles sont même particulièrement exposées à la fatigue."
+   }
+  ],
+  "rule": "",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "son",
+    "fr": "sommeil"
+   }
+  ]
+ },
+ {
+  "id": "3559",
+  "verdict": "fixed",
+  "correct": "L'horloge biologique fait baisser la vigilance la nuit, surtout en fin de nuit, et en début d'après-midi après le repas : ce sont les moments où l'on s'endort le plus facilement.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le milieu de matinée est plutôt une période de bonne vigilance."
+   },
+   {
+    "option": 2,
+    "why": "Le début de matinée et la fin d'après-midi ne sont pas les pics de somnolence ; ceux-ci sont la fin de nuit et le début d'après-midi."
+   }
+  ],
+  "rule": "Somnolence : fin de nuit et début d'après-midi.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "matinada",
+    "fr": "fin de nuit (heures avant l'aube)"
+   },
+   {
+    "ca": "son",
+    "fr": "sommeil, somnolence"
+   }
+  ]
+ },
+ {
+  "id": "3560",
+  "verdict": "ok",
+  "correct": "Le microsommeil est un endormissement de quelques secondes dont on ne se rend pas compte : pendant ce temps, la voiture roule sans conducteur.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Il ne s'agit pas de rêver : on s'assoupit brièvement sans même le remarquer."
+   },
+   {
+    "option": 1,
+    "why": "Une pause volontaire pour se reposer est une bonne pratique, pas un microsommeil."
+   }
+  ],
+  "rule": "Microsommeil = s'endormir quelques secondes sans s'en rendre compte.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "microson",
+    "fr": "microsommeil"
+   },
+   {
+    "ca": "adormit",
+    "fr": "endormi"
+   }
+  ]
+ },
+ {
+  "id": "3561",
+  "verdict": "ok",
+  "correct": "Anticiper, c'est s'attendre à ce qu'un danger survienne et être prêt à réagir à tout moment.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Tout le monde se trompe, toi compris : croire le contraire empêche d'anticiper."
+   },
+   {
+    "option": 2,
+    "why": "Garder le pied sur le frein en permanence n'est pas de l'anticipation : cela crispe et peut faire freiner sans raison."
+   }
+  ],
+  "rule": "",
+  "theme": "conducteur",
+  "terms": []
+ },
+ {
+  "id": "3562",
+  "verdict": "ok",
+  "correct": "Le temps de réaction va du moment où tu vois le danger jusqu'à celui où tu commences à agir, par exemple en appuyant sur le frein.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le temps que met le véhicule à s'arrêter une fois le frein actionné, c'est le temps de freinage."
+   },
+   {
+    "option": 2,
+    "why": "Du danger aperçu jusqu'à l'arrêt complet, c'est le temps d'arrêt total : réaction plus freinage."
+   }
+  ],
+  "rule": "Arrêt total = réaction + freinage.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "temps de reacció",
+    "fr": "temps de réaction"
+   }
+  ]
+ },
+ {
+  "id": "3563",
+  "verdict": "ok",
+  "correct": "En marche arrière, tu vois mal et tu manœuvres à contresens de la normale : il faut avancer lentement et avec la plus grande prudence.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La marche arrière se signale avec le feu de recul, ou à défaut avec le bras, pas avec les feux de détresse."
+   },
+   {
+    "option": 2,
+    "why": "Aller vite en marche arrière augmente le risque de heurter quelqu'un que tu n'as pas vu."
+   }
+  ],
+  "rule": "Marche arrière : lentement, prudemment, sur le plus court trajet.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "marxa enrere",
+    "fr": "marche arrière"
+   }
+  ]
+ },
+ {
+  "id": "3564",
+  "verdict": "ok",
+  "correct": "Si un autre usager t'avertit pendant ta marche arrière, il y a sans doute un danger : tu t'arrêtes, et tu renonces à la manœuvre si nécessaire.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Allumer les feux de détresse ne règle pas le danger signalé : il faut s'arrêter."
+   },
+   {
+    "option": 1,
+    "why": "Te dépêcher de finir risque justement de provoquer la collision qu'on te signale."
+   }
+  ],
+  "rule": "Doute en marche arrière : stop.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "desistint",
+    "fr": "renonçant"
+   },
+   {
+    "ca": "senyal d'avís",
+    "fr": "signal d'avertissement"
+   }
+  ]
+ },
+ {
+  "id": "3565",
+  "verdict": "ok",
+  "correct": "À moto, rien ne protège ton corps : une tenue adaptée te protège du froid, de la pluie et du vent, et limite les blessures en cas de chute.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le casque protège la tête, pas le reste du corps, qui reste exposé."
+   },
+   {
+    "option": 2,
+    "why": "Blouson, gants, pantalon et bottes adaptés améliorent nettement la sécurité."
+   }
+  ],
+  "rule": "À moto, le casque ne suffit pas : on protège tout le corps.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "vestuari",
+    "fr": "tenue, vêtements"
+   },
+   {
+    "ca": "inclemències del temps",
+    "fr": "intempéries"
+   }
+  ]
+ },
+ {
+  "id": "3566",
+  "verdict": "ok",
+  "correct": "Plus tu vas vite, moins tu as de temps pour réagir et plus il te faut de distance pour t'arrêter : le risque d'accident augmente.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La vitesse excessive ne fluidifie pas la circulation, elle provoque surtout des accidents et des bouchons."
+   },
+   {
+    "option": 1,
+    "why": "Le mot « toujours » est faux : elle augmente le risque de perdre le contrôle, sans le rendre certain."
+   }
+  ],
+  "rule": "Méfie-toi des réponses avec « toujours » ou « jamais ».",
+  "theme": "vitesse",
+  "terms": []
+ },
+ {
+  "id": "3567",
+  "verdict": "doubtful",
+  "correct": "Ce panneau rond à bord rouge avec un tonnage seul, sans dessin, interdit le passage à tout véhicule, quel qu'il soit, dont la masse maximale autorisée dépasse le chiffre indiqué.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Il n'y a aucun dessin de camion : l'interdiction vise tous les véhicules, pas seulement camions et fourgons."
+   },
+   {
+    "option": 1,
+    "why": "La réponse attendue retient la masse maximale autorisée du véhicule, pas sa masse chargée au moment où il passe."
+   }
+  ],
+  "rule": "Tonnage seul = tous les véhicules ; camion + tonnage = seulement les véhicules de marchandises.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "massa màxima autoritzada",
+    "fr": "masse maximale autorisée (PTAC)"
+   },
+   {
+    "ca": "massa en càrrega",
+    "fr": "masse en charge (poids réel chargé)"
+   }
+  ]
+ },
+ {
+  "id": "3568",
+  "verdict": "ok",
+  "correct": "Un feu tricolore qui montre la silhouette d'un vélo ne règle que les vélos et les cyclomoteurs ; les autres véhicules suivent les feux normaux.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Ce feu concerne aussi les cyclomoteurs, pas seulement les vélos."
+   },
+   {
+    "option": 2,
+    "why": "Il concerne d'abord les vélos ; les cyclomoteurs sont visés en plus, pas à leur place."
+   }
+  ],
+  "rule": "Feu vélo = vélos + cyclomoteurs.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "semàfors",
+    "fr": "feux de signalisation"
+   },
+   {
+    "ca": "ciclomotors",
+    "fr": "cyclomoteurs"
+   }
+  ]
+ }
+]

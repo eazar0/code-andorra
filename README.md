@@ -4,13 +4,16 @@ Application pour réviser les 2 781 questions officielles de l'examen théorique
 
 ## Utilisation
 
-- **Révision du jour** : le bouton principal. L'application choisit les questions à revoir et en ajoute de nouvelles. Une série dure environ 5 minutes.
+- **Révision du jour** : le bouton principal. L'application choisit les questions à revoir (répétition espacée FSRS, l'algorithme d'Anki) et en ajoute de nouvelles. Une question ratée revient quelques questions plus loin dans la série, jusqu'à ce qu'elle soit réussie.
+- **Explications** : après chaque réponse, une phrase sous chaque réponse explique pourquoi elle est juste ou fausse, avec la règle à retenir et les mots catalans utiles.
+- **Date d'examen** (Paramètres) : compte à rebours, nombre de nouvelles questions par jour calculé pour tout voir à temps, et « Révision finale » sur les questions les plus fragiles les deux derniers jours.
 - **Examen blanc** : 40 questions en 45 minutes, sans correction pendant l'épreuve. Il faut 35 bonnes réponses.
-- **Mes erreurs** : reprendre uniquement les questions ratées.
-- **Par bloc** : travailler un bloc précis.
-- **Paramètres** : rythme (nouvelles questions par jour), sauvegarde et restauration.
+- **Mes erreurs** : les questions dont la dernière réponse était fausse. **Pièges** : celles ratées au moins 2 fois.
+- **Par thème** / **Par bloc** : travailler un thème (priorités, panneaux, vitesse…) ou un bloc précis ; les thèmes les plus faibles sont en tête.
+- **Fiches** : tous les chiffres à retenir (tirés des réponses officielles) et le lexique catalan.
+- **Paramètres** : date d'examen, nouvelles questions par jour (dont « Auto » et « ∞ »), questions par série (dont « ∞ », série continue), avance automatique, sauvegarde et restauration.
 
-Conseil : une ou deux séries par jour, tous les jours, valent mieux qu'une longue séance par semaine. Quand le score estimé dépasse 35/40 et que les examens blancs sont réussis, tu es prêt.
+Conseil : quand le score estimé dépasse 35/40 et que les examens blancs sont réussis, tu es prêt.
 
 ## Installer sur le téléphone
 
@@ -29,8 +32,9 @@ Elle est enregistrée automatiquement **sur chaque appareil, séparément**. Pou
 | Élément | Rôle |
 |---|---|
 | `app/` | L'application publiée : HTML/CSS/JS sans dépendance. |
-| `app/config.js` | Réglages : format de l'examen, rythme, intervalles de révision. |
+| `app/config.js` | Réglages : format de l'examen, rythme, choix proposés, paramètres FSRS. |
 | `app/data.js`, `app/img/` | Questions et images, générées par l'extraction. Ne pas modifier à la main. |
+| `app/explanations.js` | Explications, générées par `node tools/build_explanations.js` à partir de `tools/explanations/*.json` (rédigées par IA d'après le Codi de la circulació, relues par une seconde IA). Ne pas modifier à la main. |
 | `tools/extract.py` | Extraction des PDF (`pdf/`, non publiés) : `python3 -I tools/extract.py`. Nécessite poppler. Fusionne les doublons et produit `tools/extract_report.txt`. |
 | `tools/test_core.js` | Tests : `node --test tools/test_core.js`. Lancés aussi avant chaque publication. |
 | `.github/workflows/pages.yml` | Publie `app/` sur GitHub Pages à chaque envoi sur `main`. |

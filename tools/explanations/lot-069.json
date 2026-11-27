@@ -1,0 +1,617 @@
+[
+ {
+  "id": "3888",
+  "verdict": "ok",
+  "correct": "Oui : l'alcool ralentit tes réflexes, réduit ton champ de vision et te rend trop sûr de toi. C'est l'une des grandes causes d'accidents.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'habitude ne protège pas : même chez un buveur régulier, l'alcool dégrade les réflexes, il en masque seulement les effets."
+   },
+   {
+    "option": 2,
+    "why": "L'alcool agit sur tout le monde, habitué ou non ; l'habitude te rend juste moins conscient du danger."
+   }
+  ],
+  "rule": "Alcool et volant : jamais, même si tu « tiens bien l'alcool ».",
+  "theme": "conducteur",
+  "terms": []
+ },
+ {
+  "id": "3889",
+  "verdict": "ok",
+  "correct": "Les feux de détresse ne suffisent pas : si ton véhicule bloque la chaussée, tu dois aussi poser les dispositifs de présignalisation (triangles ou signal lumineux), sauf si la circulation ne le permet pas.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les feux de détresse s'ajoutent aux dispositifs de présignalisation, ils ne les remplacent pas."
+   },
+   {
+    "option": 2,
+    "why": "Feux de détresse et feux de position ne dispensent pas de poser les dispositifs de présignalisation de danger."
+   }
+  ],
+  "rule": "Véhicule immobilisé sur la chaussée = feux de détresse + triangles.",
+  "theme": "accidents",
+  "terms": [
+   {
+    "ca": "llum d'emergència",
+    "fr": "feux de détresse"
+   },
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   }
+  ]
+ },
+ {
+  "id": "3890",
+  "verdict": "fixed",
+  "correct": "Dans un tunnel, un moteur qui tourne pollue un espace fermé et augmente le risque d'incendie ; les feux de détresse et de position te rendent visible malgré le manque de lumière.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "C'est l'inverse : tu dois couper le moteur, pas le laisser tourner."
+   },
+   {
+    "option": 1,
+    "why": "C'est l'inverse : le Code prévoit que conducteur et passagers quittent le véhicule et gagnent vite le refuge ou la sortie la plus proche."
+   }
+  ],
+  "rule": "Arrêt d'urgence en tunnel : moteur coupé, feux de détresse, feux de position.",
+  "theme": "autoroute-tunnel",
+  "terms": [
+   {
+    "ca": "detenció",
+    "fr": "arrêt"
+   },
+   {
+    "ca": "llums de posició",
+    "fr": "feux de position"
+   }
+  ]
+ },
+ {
+  "id": "3891",
+  "verdict": "ok",
+  "correct": "Des bagages sur le toit augmentent la résistance à l'air, donc la consommation. Dans le coffre, ils ne freinent pas la voiture.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ce n'est pas pareil : la galerie chargée offre plus de prise au vent et fait consommer davantage."
+   },
+   {
+    "option": 1,
+    "why": "La galerie est justement la pire solution pour la consommation, à cause de la résistance de l'air."
+   }
+  ],
+  "rule": "Pour consommer moins : bagages dans le coffre, galerie vide démontée.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "baca",
+    "fr": "galerie de toit"
+   },
+   {
+    "ca": "maleter",
+    "fr": "coffre"
+   }
+  ]
+ },
+ {
+  "id": "3892",
+  "verdict": "ok",
+  "correct": "Chaque changement de rapport inutile et chaque accélération pour relancer coûtent du carburant. Une conduite souple, en gardant le bon rapport, économise.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Rouler sur un rapport court fait tourner le moteur trop vite et augmente la consommation ; il faut plutôt monter vite au rapport le plus long possible."
+   },
+   {
+    "option": 2,
+    "why": "Un moteur qui tourne à haut régime consomme beaucoup plus."
+   }
+  ],
+  "rule": "Économie de carburant : rapport long, régime bas, conduite souple.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "canvis de marxa",
+    "fr": "changements de vitesse"
+   },
+   {
+    "ca": "revolucionat",
+    "fr": "en surrégime"
+   }
+  ]
+ },
+ {
+  "id": "3895",
+  "verdict": "ok",
+  "correct": "Sur chaussée glissante ou quand tu risques d'éclabousser les autres (eau, gravillons), tu ralentis, et tu t'arrêtes si nécessaire pour ne mettre personne en danger, surtout les piétons et les deux-roues.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Klaxonner ne sert à rien ici et n'évite pas les projections : c'est la vitesse qu'il faut réduire."
+   },
+   {
+    "option": 1,
+    "why": "Accélérer augmente les projections et le risque de dérapage, c'est l'inverse de ce qu'il faut faire."
+   }
+  ],
+  "rule": "Chaussée glissante ou flaques : on ralentit.",
+  "theme": "vitesse",
+  "terms": [
+   {
+    "ca": "paviment lliscant",
+    "fr": "chaussée glissante"
+   },
+   {
+    "ca": "esquitxar",
+    "fr": "éclabousser"
+   },
+   {
+    "ca": "graveta",
+    "fr": "gravillons"
+   }
+  ]
+ },
+ {
+  "id": "3896",
+  "verdict": "ok",
+  "correct": "Le GPS peut afficher ta vitesse et la limite en vigueur, c'est une aide utile. Mais la référence reste ton compteur de vitesse.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Faux : beaucoup de GPS affichent la vitesse et alertent en cas de dépassement de la limite."
+   },
+   {
+    "option": 2,
+    "why": "La signalisation fixe la limite, mais elle ne mesure pas ta vitesse ; le GPS peut t'aider à la respecter."
+   }
+  ],
+  "rule": "GPS = aide ; compteur = référence.",
+  "theme": "vitesse",
+  "terms": [
+   {
+    "ca": "velocímetre",
+    "fr": "compteur de vitesse"
+   }
+  ]
+ },
+ {
+  "id": "3897",
+  "verdict": "ok",
+  "correct": "Le GPS t'aide à trouver ta route, mais regarder l'écran ou le manipuler détourne ton attention de la route. En Andorre, manipuler un navigateur en conduisant est d'ailleurs sanctionné.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le GPS ne supprime pas les distractions : il en crée une nouvelle si tu le regardes ou le manipules."
+   },
+   {
+    "option": 2,
+    "why": "Regarder la carte à l'écran pendant que tu conduis, c'est justement ce qui distrait ; il vaut mieux se fier surtout aux instructions vocales."
+   }
+  ],
+  "rule": "Le GPS se règle à l'arrêt, puis on l'écoute plus qu'on ne le regarde.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "navegador",
+    "fr": "GPS (navigateur)"
+   }
+  ]
+ },
+ {
+  "id": "3898",
+  "verdict": "ok",
+  "correct": "Ce disque blanc bordé de rouge, sans aucun symbole, est le panneau « Circulation interdite » : aucun véhicule ne peut passer, dans aucun sens.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le panneau ne prévoit aucune exception pour la livraison ; une telle exception serait indiquée par un panonceau."
+   },
+   {
+    "option": 1,
+    "why": "Ça, c'est une zone piétonne ou résidentielle avec un panneau bleu ; ici tout passage de véhicules est interdit."
+   }
+  ],
+  "rule": "Rond blanc cerclé de rouge, vide = aucun véhicule.",
+  "theme": "signalisation",
+  "terms": []
+ },
+ {
+  "id": "3899",
+  "verdict": "ok",
+  "correct": "Le disque blanc cerclé de rouge, vide, interdit la circulation à tous les véhicules, dans les deux sens. Pour un seul sens, on utilise un autre panneau.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'interdiction dans un seul sens, c'est le panneau « Sens interdit » : disque rouge avec une barre blanche."
+   },
+   {
+    "option": 2,
+    "why": "L'interdiction d'arrêt et de stationnement se signale par un disque bleu bordé de rouge barré d'une croix rouge."
+   }
+  ],
+  "rule": "Disque blanc vide = circulation interdite dans les deux sens.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "ambdós sentits",
+    "fr": "les deux sens"
+   },
+   {
+    "ca": "parada i estacionament",
+    "fr": "arrêt et stationnement"
+   }
+  ]
+ },
+ {
+  "id": "3900",
+  "verdict": "ok",
+  "correct": "Ce panneau interdit la circulation à toutes les catégories de véhicules. Le cyclomoteur est un véhicule, il est donc concerné.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Peu importe qu'il soit classé ou non « véhicule à moteur » : le panneau vise tous les véhicules, cyclomoteurs compris."
+   },
+   {
+    "option": 2,
+    "why": "Ce panneau ne vise pas que les automobiles : sans symbole, il concerne absolument tous les véhicules."
+   }
+  ],
+  "rule": "Disque blanc vide : aucun véhicule, même un cyclomoteur ou un vélo.",
+  "theme": "signalisation",
+  "terms": []
+ },
+ {
+  "id": "3901",
+  "verdict": "ok",
+  "correct": "Dépasser ne donne aucun droit à aller plus vite : la limite de la route s'applique aussi pendant le dépassement. Sur une route générale (carretera general), elle est de 90 km/h.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Aucune marge n'est accordée pour dépasser : 100 km/h, c'est dépasser la limite de 90 km/h."
+   },
+   {
+    "option": 2,
+    "why": "80 km/h n'est pas la limite d'une route générale ; tu peux aller jusqu'à 90 km/h, dépassement compris."
+   }
+  ],
+  "rule": "Même en dépassant, on respecte la limite de vitesse.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "carretera general",
+    "fr": "route principale (route générale)"
+   },
+   {
+    "ca": "avançar",
+    "fr": "dépasser"
+   }
+  ]
+ },
+ {
+  "id": "3902",
+  "verdict": "ok",
+  "correct": "Les amphétamines sont des stimulants : elles masquent la fatigue et donnent un faux sentiment de sécurité. Tu prends plus de risques, puis la fatigue revient d'un coup.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "C'est l'inverse : ce sont des stimulants qui cachent la fatigue au lieu de l'augmenter."
+   },
+   {
+    "option": 2,
+    "why": "La forte somnolence est l'effet des dépresseurs (calmants, alcool), pas d'un stimulant comme les amphétamines."
+   }
+  ],
+  "rule": "Stimulants = fatigue masquée + excès de confiance.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "falsa seguretat",
+    "fr": "faux sentiment de sécurité"
+   }
+  ]
+ },
+ {
+  "id": "3903",
+  "verdict": "ok",
+  "correct": "Les médicaments qui agissent sur le cerveau (calmants, somnifères, antidépresseurs…) peuvent provoquer somnolence et réflexes ralentis, même sans alcool. Lis la notice et demande l'avis de ton médecin.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "L'alcool aggrave leurs effets, mais ces médicaments sont déjà dangereux seuls."
+   },
+   {
+    "option": 2,
+    "why": "Faux : ils agissent justement sur la vigilance et les réflexes, donc sur la conduite."
+   }
+  ],
+  "rule": "Psychotropes : danger au volant, même sans alcool.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "psicofàrmacs",
+    "fr": "médicaments psychotropes"
+   },
+   {
+    "ca": "greument",
+    "fr": "gravement"
+   }
+  ]
+ },
+ {
+  "id": "3904",
+  "verdict": "ok",
+  "correct": "La police peut te soumettre au dépistage dans plusieurs cas, y compris lors d'un simple contrôle préventif. Quand un agent te le demande, tu dois le faire.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'accident n'est qu'un des cas possibles ; un contrôle préventif suffit."
+   },
+   {
+    "option": 1,
+    "why": "Avoir commis une infraction n'est qu'un des cas ; même sans infraction, un contrôle préventif t'oblige à souffler."
+   }
+  ],
+  "rule": "Un agent demande un dépistage : on souffle, toujours.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "prova d'alcohol",
+    "fr": "dépistage d'alcoolémie"
+   }
+  ]
+ },
+ {
+  "id": "3906",
+  "verdict": "ok",
+  "correct": "Le piéton, c'est quelqu'un qui se déplace à pied sur la voie publique sans être conducteur. C'est la définition générale du Code.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "C'est un cas particulier assimilé au piéton (qui pousse à pied un vélo ou un cyclomoteur), pas la définition du piéton."
+   },
+   {
+    "option": 1,
+    "why": "Celui qui a la charge d'un ou plusieurs animaux est considéré comme conducteur, pas comme piéton."
+   }
+  ],
+  "rule": "Piéton = à pied et pas conducteur.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "vianant",
+    "fr": "piéton"
+   }
+  ]
+ },
+ {
+  "id": "3907",
+  "verdict": "ok",
+  "correct": "Le panneau triangulaire avec une croix annonce une intersection où la priorité à droite s'applique. La voiture blanche arrive par ta gauche : c'est elle qui doit te céder le passage.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le revêtement ne compte pas ici : toutes les voies sont goudronnées et c'est la règle de la priorité à droite qui s'applique."
+   },
+   {
+    "option": 1,
+    "why": "Justement, entre voies de même catégorie on applique la priorité à droite, et la voiture blanche vient de ta gauche."
+   }
+  ],
+  "rule": "Croix dans un triangle = priorité à droite.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   }
+  ]
+ },
+ {
+  "id": "3908",
+  "verdict": "ok",
+  "correct": "En agglomération, sans panneau qui dise autre chose, la limite générale est de 50 km/h en Andorre.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "70 km/h n'est pas une limite générale en Andorre ; en ville, c'est 50 km/h sauf panneau."
+   },
+   {
+    "option": 2,
+    "why": "90 km/h, c'est la limite des routes générales hors agglomération, pas celle des zones urbaines."
+   }
+  ],
+  "rule": "Ville 50, route générale 90, route secondaire 60.",
+  "theme": "vitesse",
+  "terms": []
+ },
+ {
+  "id": "3909",
+  "verdict": "ok",
+  "correct": "Un véhicule d'urgence doit normalement utiliser gyrophares et sirène ensemble. À titre exceptionnel, il peut n'utiliser que les signaux lumineux si l'absence de sirène ne crée aucun danger, et il garde alors sa priorité.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Être en ville ne donne pas la priorité ; c'est le service d'urgence avec ses signaux qui compte."
+   },
+   {
+    "option": 2,
+    "why": "Le Code autorise par exception les seuls signaux lumineux quand omettre la sirène ne présente pas de danger."
+   }
+  ],
+  "rule": "Gyrophares seuls : priorité quand même, si l'absence de sirène ne crée pas de danger.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "senyal acústic",
+    "fr": "signal sonore (sirène)"
+   },
+   {
+    "ca": "senyalització lluminosa",
+    "fr": "signaux lumineux (gyrophares)"
+   }
+  ]
+ },
+ {
+  "id": "3910",
+  "verdict": "ok",
+  "correct": "Au passage à niveau fermé, tu t'arrêtes à droite de ta voie et les véhicules suivants se placent derrière, en file. Il est interdit d'occuper la moitié gauche de la chaussée.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les feux de détresse ne sont pas la règle prévue ici : il suffit de s'arrêter et d'attendre en file."
+   },
+   {
+    "option": 1,
+    "why": "Rien ne t'oblige à faire demi-tour : tu attends simplement que le passage se rouvre."
+   }
+  ],
+  "rule": "Passage à niveau fermé : on attend en file, à droite.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "pas a nivell",
+    "fr": "passage à niveau"
+   },
+   {
+    "ca": "carril",
+    "fr": "voie"
+   }
+  ]
+ },
+ {
+  "id": "3911",
+  "verdict": "ok",
+  "correct": "Une serviette fait glisser ton bassin vers l'avant en cas de choc : tu passes sous la ceinture ventrale, c'est l'effet sous-marin, avec risque de blessures graves.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Protéger le siège n'est pas une bonne raison : la serviette rend l'assise glissante et diminue l'efficacité de la ceinture."
+   },
+   {
+    "option": 1,
+    "why": "Si, elle est dangereuse : en cas de choc, ton corps glisse sous la ceinture."
+   }
+  ],
+  "rule": "Rien de glissant sur le siège : la ceinture doit tenir le bassin.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "tovallola",
+    "fr": "serviette"
+   },
+   {
+    "ca": "seient",
+    "fr": "siège"
+   },
+   {
+    "ca": "efecte submarí",
+    "fr": "effet sous-marin"
+   }
+  ]
+ },
+ {
+  "id": "3912",
+  "verdict": "ok",
+  "correct": "La voie d'accélération sert à prendre une vitesse adaptée à la circulation de la route que tu rejoins, pour t'insérer sans gêner. Ni trop lent, ni forcément la vitesse maximale.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Arriver à la vitesse minimale obligerait les autres à freiner : tu dois t'adapter au trafic."
+   },
+   {
+    "option": 2,
+    "why": "La vitesse maximale n'est pas un objectif : la circulation peut demander moins, et tu dois toujours céder le passage."
+   }
+  ],
+  "rule": "Voie d'accélération : vitesse adaptée au trafic, et on cède le passage.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "carril d'acceleració",
+    "fr": "voie d'accélération"
+   }
+  ]
+ },
+ {
+  "id": "3913",
+  "verdict": "fixed",
+  "correct": "Triangle rouge = danger. Le symbole en zigzag annonce une succession de virages dangereux proches les uns des autres ; le premier part vers la droite.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une intersection se signale par un symbole de croisement ou de croix, pas par une ligne en zigzag."
+   },
+   {
+    "option": 2,
+    "why": "Un triangle rouge annonce toujours un danger : ces virages sont dangereux."
+   }
+  ],
+  "rule": "Triangle avec zigzag : virages dangereux, le premier dans le sens du dessin.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "corbes",
+    "fr": "virages"
+   }
+  ]
+ },
+ {
+  "id": "3914",
+  "verdict": "ok",
+  "correct": "Les feux d'encombrement signalent la largeur des grands véhicules. Ils sont obligatoires si le véhicule dépasse 2,10 m de large (ou s'il fait 6 m de long ou plus).",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La hauteur n'est pas le critère : c'est la largeur (ou la longueur) qui compte."
+   },
+   {
+    "option": 2,
+    "why": "Le seuil de largeur est de plus de 2,10 m, pas 2 m, et la longueur suffit seule : les deux conditions ne sont pas cumulatives."
+   }
+  ],
+  "rule": "Plus de 2,10 m de large : feux d'encombrement.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "llum de gàlib",
+    "fr": "feu d'encombrement"
+   },
+   {
+    "ca": "ample",
+    "fr": "large"
+   }
+  ]
+ },
+ {
+  "id": "3915",
+  "verdict": "ok",
+  "correct": "Dès que tu perçois sirène ou gyrophares, tu dois faciliter le passage du véhicule d'urgence : te serrer sur le bord de la chaussée et t'arrêter si nécessaire.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Se serrer à droite ne suffit pas toujours : parfois il faut s'arrêter, et le bon côté dépend de la situation."
+   },
+   {
+    "option": 2,
+    "why": "Faux : tous les usagers doivent laisser le passage libre aux véhicules en service d'urgence."
+   }
+  ],
+  "rule": "Véhicule d'urgence : on se serre et on s'arrête si besoin.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "facilitar el pas",
+    "fr": "laisser passer"
+   },
+   {
+    "ca": "aturant-se",
+    "fr": "en s'arrêtant"
+   }
+  ]
+ }
+]

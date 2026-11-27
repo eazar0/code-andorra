@@ -1,0 +1,644 @@
+[
+  {
+    "id": "4562",
+    "verdict": "ok",
+    "correct": "Un freinage très fort dans un virage peut bloquer les roues ou déséquilibrer la voiture : les pneus perdent leur adhérence et le véhicule dérape. On freine avant le virage, en ligne droite, pas dedans.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Freiner fort en courbe ne freine pas mieux : l'adhérence est déjà partagée avec le virage et la voiture risque de partir en glissade."
+      },
+      {
+        "option": 1,
+        "why": "Le vrai risque d'un freinage brutal en virage est la perte d'adhérence, pas l'éclatement d'un pneu."
+      }
+    ],
+    "rule": "On freine avant le virage, pas dedans.",
+    "theme": "vehicule",
+    "terms": [
+      {
+        "ca": "revolt",
+        "fr": "virage"
+      },
+      {
+        "ca": "trepitjar el fre",
+        "fr": "appuyer sur le frein"
+      }
+    ]
+  },
+  {
+    "id": "4563",
+    "verdict": "ok",
+    "correct": "Aucune règle n'interdit de dépasser deux véhicules d'affilée. Ce qui compte, c'est d'être sûr de pouvoir finir tout le dépassement sans danger avant de te rabattre.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Dépasser plusieurs véhicules en une seule fois n'est pas réservé aux autoroutes ou voies rapides : c'est permis partout où dépasser est autorisé et sûr."
+      },
+      {
+        "option": 1,
+        "why": "Le fait que ce soient des camions n'interdit pas de les dépasser ; il faut juste plus de place et de visibilité."
+      }
+    ],
+    "rule": "Plusieurs véhicules d'un coup : oui, si tu es sûr de finir sans danger.",
+    "theme": "depassement",
+    "terms": [
+      {
+        "ca": "avançar",
+        "fr": "dépasser"
+      },
+      {
+        "ca": "avançament",
+        "fr": "dépassement"
+      }
+    ]
+  },
+  {
+    "id": "4564",
+    "verdict": "ok",
+    "correct": "Hors agglomération, sur une route à une voie par sens, si tu ne comptes pas dépasser, tu laisses devant toi un espace suffisant pour qu'un véhicule qui te double puisse s'y rabattre en sécurité. La règle ne fixe pas de distance en mètres : c'est un espace fonctionnel.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Le code ne fixe pas cette distance en mètres : elle dépend de la situation, il faut juste qu'un véhicule puisse s'insérer devant toi."
+      },
+      {
+        "option": 1,
+        "why": "Aucune distance fixe n'est imposée ici : ce qui compte, c'est de laisser de la place à celui qui te dépasse pour se rabattre."
+      }
+    ],
+    "rule": "Route à double sens, pas d'intention de dépasser : laisse un trou pour celui qui te double.",
+    "theme": "securite",
+    "terms": [
+      {
+        "ca": "turisme",
+        "fr": "voiture particulière"
+      },
+      {
+        "ca": "separació",
+        "fr": "distance (intervalle)"
+      }
+    ]
+  },
+  {
+    "id": "4565",
+    "verdict": "ok",
+    "correct": "Un véhicule arrêté sur la chaussée pour faire des travaux doit signaler l'obstacle avec un feu jaune auto, clignotant ou rotatif. Le jaune auto veut dire : obstacle potentiellement dangereux.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Le feu bleu est réservé aux véhicules d'urgence et de police, pas aux véhicules de travaux."
+      },
+      {
+        "option": 2,
+        "why": "La couleur n'est pas libre : pour un véhicule de travaux, c'est obligatoirement le jaune auto."
+      }
+    ],
+    "rule": "Gyrophare jaune auto = obstacle ou travaux ; bleu = urgence.",
+    "theme": "eclairage",
+    "terms": [
+      {
+        "ca": "llum rotatiu",
+        "fr": "gyrophare"
+      },
+      {
+        "ca": "groc auto",
+        "fr": "jaune auto (orange)"
+      },
+      {
+        "ca": "calçada",
+        "fr": "chaussée"
+      }
+    ]
+  },
+  {
+    "id": "4566",
+    "verdict": "ok",
+    "correct": "Déplacer un blessé peut aggraver une lésion grave, surtout à la colonne vertébrale. On ne le bouge que si c'est indispensable pour sa sécurité, par exemple en cas d'incendie ou de danger immédiat.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Trop absolu : s'il y a un danger immédiat (feu, risque d'être percuté), il faut le déplacer pour le protéger."
+      },
+      {
+        "option": 2,
+        "why": "Tu ne peux pas savoir sur place si les lésions sont graves ; une blessure cachée peut s'aggraver si tu le bouges."
+      }
+    ],
+    "rule": "Un blessé, on ne le bouge pas, sauf danger immédiat.",
+    "theme": "accidents",
+    "terms": [
+      {
+        "ca": "ferits",
+        "fr": "blessés"
+      },
+      {
+        "ca": "moure",
+        "fr": "déplacer"
+      }
+    ]
+  },
+  {
+    "id": "4567",
+    "verdict": "ok",
+    "correct": "Une fois le bilan fait et la respiration normale, ton rôle est de surveiller le blessé en continu, car son état peut se dégrader. S'il cesse de respirer normalement, tu dois le voir tout de suite.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Nettoyer les plaies n'est pas ta priorité ; tu risques de perdre de vue l'essentiel, qui est sa respiration."
+      },
+      {
+        "option": 2,
+        "why": "La recherche d'hémorragie fait partie de l'évaluation déjà réalisée ; ensuite, on surveille la respiration."
+      }
+    ],
+    "rule": "Après le bilan : surveiller la respiration jusqu'aux secours.",
+    "theme": "accidents",
+    "terms": [
+      {
+        "ca": "ferides",
+        "fr": "plaies"
+      },
+      {
+        "ca": "netejar",
+        "fr": "nettoyer"
+      },
+      {
+        "ca": "ajuda sanitària",
+        "fr": "secours médicaux"
+      }
+    ]
+  },
+  {
+    "id": "4568",
+    "verdict": "ok",
+    "correct": "La nuit, seule la plaque arrière doit être éclairée, pour que les véhicules qui te suivent puissent la lire. La plaque avant n'a pas d'éclairage propre : elle est réfléchissante.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "La plaque avant n'a pas à être éclairée ; seule l'arrière a un feu de plaque."
+      },
+      {
+        "option": 1,
+        "why": "C'est l'inverse : c'est la plaque arrière qui est éclairée, pas celle de l'avant."
+      }
+    ],
+    "rule": "Feu de plaque : à l'arrière seulement.",
+    "theme": "eclairage",
+    "terms": [
+      {
+        "ca": "ocàs",
+        "fr": "coucher du soleil"
+      },
+      {
+        "ca": "sortida del sol",
+        "fr": "lever du soleil"
+      },
+      {
+        "ca": "plaques de matrícula",
+        "fr": "plaques d'immatriculation"
+      }
+    ]
+  },
+  {
+    "id": "4569",
+    "verdict": "ok",
+    "correct": "Ce panneau rond cerclé de rouge, avec un camion rouge à côté d'une voiture noire, vise les camions de plus de 3 500 kg de MMA. Ils ne peuvent pas dépasser d'autres véhicules à moteur, sauf les motos à deux roues et à condition de ne pas empiéter sur le sens inverse.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Trop large : l'interdiction ne concerne que les camions de plus de 3 500 kg, et ils peuvent encore dépasser les motos à deux roues."
+      },
+      {
+        "option": 1,
+        "why": "Le critère est la masse (plus de 3 500 kg de MMA), pas le fait de transporter des marchandises."
+      }
+    ],
+    "rule": "Camion rouge à côté d'une voiture : les camions de plus de 3 500 kg ne dépassent pas (sauf motos).",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "MMA (massa màxima autoritzada)",
+        "fr": "PTAC (poids total autorisé en charge)"
+      },
+      {
+        "ca": "envair",
+        "fr": "empiéter sur"
+      }
+    ]
+  },
+  {
+    "id": "4570",
+    "verdict": "ok",
+    "correct": "Le camion dessiné en rouge désigne qui reçoit l'interdiction : les camions de plus de 3 500 kg de MMA. Les autres véhicules ne sont pas concernés.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "C'est l'inverse : ce sont les camions au-dessus de 3 500 kg qui ne peuvent pas dépasser, pas ceux en dessous."
+      },
+      {
+        "option": 2,
+        "why": "Le panneau ne touche pas tous les véhicules : voitures, motos ou bus peuvent toujours dépasser."
+      }
+    ],
+    "rule": "Le véhicule en rouge sur le panneau, c'est celui qui n'a pas le droit de dépasser.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "avançament",
+        "fr": "dépassement"
+      }
+    ]
+  },
+  {
+    "id": "4571",
+    "verdict": "ok",
+    "correct": "L'interdiction ne vise que les camions de plus de 3 500 kg qui veulent dépasser. Un autobus n'est pas un camion : il peut donc dépasser un camion, si la manœuvre est possible.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Le poids du camion dépassé n'a pas d'importance : le panneau concerne celui qui dépasse, et un autobus n'est pas visé."
+      },
+      {
+        "option": 2,
+        "why": "Le panneau n'interdit rien à l'autobus ; il reste soumis aux règles normales du dépassement."
+      }
+    ],
+    "rule": "Le panneau vise le camion qui dépasse, pas le véhicule dépassé.",
+    "theme": "signalisation",
+    "terms": []
+  },
+  {
+    "id": "4572",
+    "verdict": "ok",
+    "correct": "Ce panneau ne s'adresse qu'aux camions de plus de 3 500 kg. En voiture, tu peux dépasser normalement, camions compris, en respectant les règles habituelles.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Le panneau ne parle pas de dépasser par la droite ; il interdit aux gros camions de dépasser."
+      },
+      {
+        "option": 2,
+        "why": "L'interdiction générale de dépasser est un autre panneau, avec deux voitures (une rouge, une noire) ; celui-ci, avec le camion rouge, ne vise que les camions."
+      }
+    ],
+    "rule": "Camion rouge sur le panneau : la voiture n'est pas concernée.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "turisme",
+        "fr": "voiture particulière"
+      }
+    ]
+  },
+  {
+    "id": "4573",
+    "verdict": "fixed",
+    "correct": "Sans signalisation, chacun cède le passage à celui qui arrive par sa droite. Le jaune n'a personne à sa droite : il passe en premier.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Le rouge arrive par la droite du bleu : le bleu doit lui céder le passage."
+      },
+      {
+        "option": 2,
+        "why": "Le jaune arrive par la droite du rouge : le rouge doit lui céder le passage."
+      }
+    ],
+    "rule": "Sans panneau ni feu : priorité à droite.",
+    "theme": "priorite",
+    "terms": [
+      {
+        "ca": "preferència",
+        "fr": "priorité"
+      }
+    ]
+  },
+  {
+    "id": "4574",
+    "verdict": "ok",
+    "correct": "Quand rien ne règle la priorité, la règle générale s'applique : tu cèdes le passage aux véhicules qui arrivent par ta droite.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "C'est l'inverse : c'est la droite qui a la priorité, pas la gauche."
+      },
+      {
+        "option": 1,
+        "why": "La vitesse ne donne aucune priorité ; la règle générale ne dépend que du côté d'où arrive le véhicule."
+      }
+    ],
+    "rule": "Aucune signalisation = priorité à droite.",
+    "theme": "priorite",
+    "terms": [
+      {
+        "ca": "cedir el pas",
+        "fr": "céder le passage"
+      },
+      {
+        "ca": "s'aproximin",
+        "fr": "s'approchent"
+      }
+    ]
+  },
+  {
+    "id": "4575",
+    "verdict": "ok",
+    "correct": "Sans ligne d'arrêt, tu t'arrêtes juste avant d'entrer dans l'intersection, à l'endroit d'où tu vois bien. Tu ne bloques jamais le carrefour.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "S'arrêter dans l'intersection bloque le passage des autres et t'expose à une collision."
+      },
+      {
+        "option": 2,
+        "why": "Aucune distance minimale de ce type n'existe : il faut s'arrêter immédiatement avant l'intersection."
+      }
+    ],
+    "rule": "Pas de ligne d'arrêt : on s'arrête juste avant l'intersection.",
+    "theme": "priorite",
+    "terms": [
+      {
+        "ca": "línia de detenció",
+        "fr": "ligne d'arrêt"
+      },
+      {
+        "ca": "detenir-se",
+        "fr": "s'arrêter"
+      }
+    ]
+  },
+  {
+    "id": "4576",
+    "verdict": "ok",
+    "correct": "La sécurité d'une voiture repose sur deux familles de systèmes : la sécurité active, qui aide à éviter l'accident (freins, pneus, direction), et la passive, qui protège pendant le choc (ceinture, airbags, carrosserie).",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Les airbags ne sont qu'un élément de la sécurité passive, pas le seul facteur."
+      },
+      {
+        "option": 2,
+        "why": "La carrosserie fait partie de la sécurité passive, mais elle ne suffit pas sans la sécurité active."
+      }
+    ],
+    "rule": "Active = éviter l'accident ; passive = limiter les blessures.",
+    "theme": "securite",
+    "terms": [
+      {
+        "ca": "coixins de seguretat",
+        "fr": "airbags"
+      }
+    ]
+  },
+  {
+    "id": "4577",
+    "verdict": "ok",
+    "correct": "Les boissons stimulantes, comme le café, masquent la fatigue un moment, mais ne la suppriment pas. Quand l'effet passe, le sommeil revient, parfois brutalement : seul le repos est efficace.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Avec l'habitude, l'effet des stimulants diminue ; ils ne préviennent jamais le sommeil durablement."
+      },
+      {
+        "option": 2,
+        "why": "Les boissons gazeuses n'ont aucun effet particulier contre le sommeil ; seul le repos est efficace."
+      }
+    ],
+    "rule": "Contre la fatigue : s'arrêter et se reposer, pas un café.",
+    "theme": "conducteur",
+    "terms": [
+      {
+        "ca": "son",
+        "fr": "sommeil"
+      },
+      {
+        "ca": "begudes",
+        "fr": "boissons"
+      }
+    ]
+  },
+  {
+    "id": "4578",
+    "verdict": "ok",
+    "correct": "Ce triangle rouge avec une croix noire annonce une intersection où s'applique la règle générale : priorité à droite. Tu dois donc céder le passage à ceux qui arrivent par ta droite.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "La difficulté de manœuvre ne donne pas la priorité ici ; ce qui compte est le côté d'où arrive le véhicule."
+      },
+      {
+        "option": 2,
+        "why": "Ce panneau ne te donne aucune priorité : la route prioritaire s'annonce par un autre panneau, avec une large flèche verticale."
+      }
+    ],
+    "rule": "Triangle à croix noire = priorité à droite.",
+    "theme": "priorite",
+    "terms": [
+      {
+        "ca": "cedir el pas",
+        "fr": "céder le passage"
+      }
+    ]
+  },
+  {
+    "id": "4579",
+    "verdict": "ok",
+    "correct": "Le triangle rouge à croix noire avertit d'une intersection où s'applique la règle générale de priorité à droite.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Ce panneau dit précisément quelle règle s'applique : la priorité à droite, il n'est donc pas « sans priorité »."
+      },
+      {
+        "option": 1,
+        "why": "Il ne te donne pas la priorité : l'intersection où tu es prioritaire s'annonce par un triangle avec une large flèche verticale."
+      }
+    ],
+    "rule": "",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "prioritat de pas",
+        "fr": "priorité de passage"
+      }
+    ]
+  },
+  {
+    "id": "4580",
+    "verdict": "ok",
+    "correct": "Le panneau carré bleu avec une flèche blanche indique une chaussée à sens unique : on circule seulement dans le sens de la flèche. Le panneau rond bleu avec la même flèche est une obligation (sens obligatoire), qui t'impose une direction mais ne dit pas que la rue est à sens unique.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "Le panneau rond est une obligation de direction (tout droit), pas l'indication d'une chaussée à sens unique."
+      },
+      {
+        "option": 1,
+        "why": "Seul le panneau carré indique un sens unique ; le rond est un panneau d'obligation."
+      }
+    ],
+    "rule": "Rond bleu = obligation ; carré bleu = indication (sens unique).",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "calçada",
+        "fr": "chaussée"
+      },
+      {
+        "ca": "sentit únic",
+        "fr": "sens unique"
+      }
+    ]
+  },
+  {
+    "id": "4581",
+    "verdict": "ok",
+    "correct": "Pour une même quantité d'alcool, les effets varient selon la personne : corpulence, âge, sexe, habitude de boire, estomac vide ou plein. Tu ne peux donc pas te fier à ce que boit quelqu'un d'autre.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "À jeun, l'alcool passe plus vite dans le sang : ses effets sont plus forts, cela ne rend pas les gens égaux."
+      },
+      {
+        "option": 1,
+        "why": "Une même quantité ne donne pas le même effet chez tout le monde : cela dépend de la personne."
+      }
+    ],
+    "rule": "Même verre, effets différents selon la personne.",
+    "theme": "conducteur",
+    "terms": [
+      {
+        "ca": "en dejú",
+        "fr": "à jeun"
+      },
+      {
+        "ca": "costum de beure",
+        "fr": "habitude de boire"
+      }
+    ]
+  },
+  {
+    "id": "4582",
+    "verdict": "ok",
+    "correct": "Ce triangle rouge, avec une large flèche verticale noire coupée d'un trait fin, annonce une intersection où tu as la priorité : ceux de la route transversale doivent te céder le passage. Reste quand même prudent.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "La voie étroite s'annonce avec un autre panneau, montrant la chaussée qui se rétrécit."
+      },
+      {
+        "option": 2,
+        "why": "C'est l'inverse : ce symbole indique que tu es prioritaire."
+      }
+    ],
+    "rule": "Grosse flèche verticale dans le triangle = je suis prioritaire.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "encreuament",
+        "fr": "croisement"
+      }
+    ]
+  },
+  {
+    "id": "4583",
+    "verdict": "ok",
+    "correct": "Une ligne continue sépare les sens sur ce tronçon : le dépassement y est interdit. Un camion lent ne lève pas l'interdiction, il faut patienter jusqu'à la fin de la ligne continue.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Gêner la circulation ne supprime pas l'interdiction de dépasser ; il faut attendre un endroit où c'est permis."
+      },
+      {
+        "option": 2,
+        "why": "Même avec une bonne visibilité et personne en face, l'interdiction s'applique."
+      }
+    ],
+    "rule": "Interdiction de dépasser : elle vaut même derrière un véhicule lent.",
+    "theme": "depassement",
+    "terms": [
+      {
+        "ca": "avançar",
+        "fr": "dépasser"
+      },
+      {
+        "ca": "tram",
+        "fr": "tronçon"
+      }
+    ]
+  },
+  {
+    "id": "4584",
+    "verdict": "ok",
+    "correct": "Le panneau stop t'oblige à marquer un arrêt complet, puis à céder le passage. Tu ne repars que lorsque cette obligation est remplie, c'est-à-dire quand la voie est libre.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Aucune durée d'arrêt n'est imposée : on repart quand c'est sûr, ni avant, ni au bout d'un temps fixe."
+      },
+      {
+        "option": 2,
+        "why": "Les véhicules qui te suivent n'ont rien à voir ; c'est la circulation prioritaire devant toi qui compte."
+      }
+    ],
+    "rule": "Stop : arrêt complet, puis on repart quand la voie est libre.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "detenir-se",
+        "fr": "s'arrêter"
+      },
+      {
+        "ca": "reprendre la marxa",
+        "fr": "repartir"
+      }
+    ]
+  },
+  {
+    "id": "4585",
+    "verdict": "ok",
+    "correct": "Le panneau bleu montrant un tunnel barré d'une bande rouge indique la fin d'un tunnel. Une bande rouge en diagonale sur un panneau signifie toujours la fin de ce qu'il annonçait.",
+    "wrong": [
+      {
+        "option": 1,
+        "why": "Le début d'un tunnel s'annonce avec le même dessin, mais sans la bande rouge."
+      },
+      {
+        "option": 2,
+        "why": "Ce panneau peut concerner un passage souterrain, pas un passage supérieur (pont au-dessus de la route)."
+      }
+    ],
+    "rule": "Bande rouge en travers = fin de ce qu'annonce le panneau.",
+    "theme": "signalisation",
+    "terms": [
+      {
+        "ca": "pas superior",
+        "fr": "passage supérieur (pont)"
+      }
+    ]
+  },
+  {
+    "id": "4586",
+    "verdict": "fixed",
+    "correct": "Ce panneau bleu montre trois voies : les deux de gauche portent un 70 dans un cercle blanc, une vitesse minimale. Elles sont réservées à ceux qui roulent à 70 km/h ou plus, mais même au-dessus de 70 tu dois rester sur la voie de droite quand c'est possible.",
+    "wrong": [
+      {
+        "option": 0,
+        "why": "La voie de droite n'est pas réservée aux véhicules lents : sans vitesse minimale, elle est ouverte à tous, et c'est même là que tu dois rouler si possible."
+      },
+      {
+        "option": 1,
+        "why": "C'est l'inverse : les voies avec le 70 sont pour ceux qui roulent à au moins 70 km/h."
+      }
+    ],
+    "rule": "Chiffre dans un cercle blanc sur fond bleu = vitesse minimale ; garde ta droite quand même.",
+    "theme": "vitesse",
+    "terms": [
+      {
+        "ca": "carril",
+        "fr": "voie"
+      }
+    ]
+  }
+]

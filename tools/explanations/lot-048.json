@@ -1,0 +1,611 @@
+[
+ {
+  "id": "3323",
+  "verdict": "ok",
+  "correct": "La sécurité active regroupe tout ce qui aide à éviter l'accident : la direction te permet de contrôler ta trajectoire et d'esquiver un obstacle, c'est donc de la sécurité active.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La sécurité passive limite les blessures une fois l'accident arrivé (ceinture, airbag, appui-tête) ; la direction sert à éviter l'accident, pas à protéger pendant le choc."
+   },
+   {
+    "option": 2,
+    "why": "Pour l'examen, la direction est classée en sécurité active seulement : elle sert à garder le contrôle, pas à amortir le choc."
+   }
+  ],
+  "rule": "Active = éviter l'accident (freins, direction, pneus). Passive = réduire les blessures (ceinture, airbag, appui-tête).",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "direcció",
+    "fr": "direction"
+   }
+  ]
+ },
+ {
+  "id": "3324",
+  "verdict": "ok",
+  "correct": "Toutes les drogues perturbent le cerveau : elles allongent le temps de réaction ou donnent une fausse impression d'être plus rapide, sans jamais améliorer la conduite.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Aucune drogue ne raccourcit réellement le temps de réaction ; certaines donnent seulement l'illusion d'être plus vif."
+   },
+   {
+    "option": 1,
+    "why": "La cocaïne donne une impression d'euphorie et de rapidité, mais elle pousse à prendre des risques et dégrade la perception ; elle n'améliore pas la réaction."
+   }
+  ],
+  "rule": "Drogue au volant : jamais d'amélioration, toujours un danger.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "temps de reacció",
+    "fr": "temps de réaction"
+   }
+  ]
+ },
+ {
+  "id": "3325",
+  "verdict": "ok",
+  "correct": "Les ordres de l'agent passent avant tout le reste : feux, panneaux, marquage et règles générales de priorité.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les panneaux de priorité restent en place, mais quand un agent règle la circulation, ses signaux priment sur eux."
+   },
+   {
+    "option": 1,
+    "why": "La priorité à droite ne s'applique qu'en l'absence de signalisation ; ici, c'est l'agent qui décide."
+   }
+  ],
+  "rule": "Ordre de priorité : agent > signalisation temporaire > feux > panneaux > marquage au sol.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "agent",
+    "fr": "agent (de police)"
+   }
+  ]
+ },
+ {
+  "id": "3326",
+  "verdict": "ok",
+  "correct": "La loi permet aux agents d'immobiliser un véhicule qui n'a pas l'autorisation administrative de circuler, ou qui ne respecte pas les conditions de cette autorisation.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Porter le casque, c'est respecter la règle : il n'y a rien à sanctionner ; d'ailleurs, l'absence de casque ne justifie pas l'immobilisation d'un vélo."
+   },
+   {
+    "option": 2,
+    "why": "Pour un défaut technique, l'immobilisation n'est prévue que si le défaut représente un danger pour la circulation."
+   }
+  ],
+  "rule": "",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "immobilització",
+    "fr": "immobilisation"
+   },
+   {
+    "ca": "autorització administrativa",
+    "fr": "autorisation administrative"
+   }
+  ]
+ },
+ {
+  "id": "3327",
+  "verdict": "ok",
+  "correct": "Quand la fatigue s'installe, ton corps cherche à se réveiller : tu changes souvent de position et tu t'étires. C'est un signal d'alarme pour faire une pause.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La fatigue fait baisser la concentration, elle ne l'augmente pas."
+   },
+   {
+    "option": 1,
+    "why": "La fatigue réduit ta perception, y compris l'ouïe ; elle ne l'améliore pas."
+   }
+  ],
+  "rule": "Tu bouges sans arrêt sur ton siège ou tu t'étires ? Fais une pause.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "fatiga",
+    "fr": "fatigue"
+   },
+   {
+    "ca": "estiraments",
+    "fr": "étirements"
+   }
+  ]
+ },
+ {
+  "id": "3328",
+  "verdict": "fixed",
+  "correct": "Une voiture bien aérée, entre 20 et 23 degrés, t'aide à rester éveillé ; la chaleur et l'air confiné endorment.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La musique très forte fatigue et te distrait, et elle t'empêche d'entendre les bruits de la circulation (klaxon, sirène)."
+   },
+   {
+    "option": 1,
+    "why": "Mettre la clim alors qu'il fait déjà froid rend l'habitacle inconfortable : il faut une température agréable, pas un habitacle glacé."
+   }
+  ],
+  "rule": "Contre la fatigue : air renouvelé et 20 à 23 degrés.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "ventilar",
+    "fr": "aérer"
+   }
+  ]
+ },
+ {
+  "id": "3329",
+  "verdict": "ok",
+  "correct": "Les véhicules sur rails, comme le tramway, ont la priorité sur les autres usagers : ils ne peuvent pas t'éviter et freinent sur une longue distance.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La voiture doit laisser passer le tramway, qui croise sur ses rails, sur la droite de l'image."
+   },
+   {
+    "option": 2,
+    "why": "La priorité du tramway ne dépend pas de la route principale : elle vient du fait qu'il circule sur des rails."
+   }
+  ],
+  "rule": "Tramway = priorité, il ne peut ni dévier ni s'arrêter court.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "tramvia",
+    "fr": "tramway"
+   }
+  ]
+ },
+ {
+  "id": "3330",
+  "verdict": "ok",
+  "correct": "Le permis A couvre les motos les plus puissantes, au-delà de 35 kW. On l'obtient après avoir eu le permis A2 pendant un certain temps.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le permis A1 est réservé aux petites motos : 125 cm3 et 11 kW au maximum."
+   },
+   {
+    "option": 2,
+    "why": "Le permis A2 s'arrête justement à 35 kW ; au-delà, il faut le permis A."
+   }
+  ],
+  "rule": "A1 : jusqu'à 11 kW. A2 : jusqu'à 35 kW. A : plus de 35 kW.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "permís de conducció",
+    "fr": "permis de conduire"
+   }
+  ]
+ },
+ {
+  "id": "3331",
+  "verdict": "fixed",
+  "correct": "Sur une route sans trottoir, le piéton marche sur le bord gauche, face aux voitures, pour les voir arriver. Il ne peut passer à droite que si c'est plus sûr.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un « non » sans nuance est trop absolu : la loi permet de marcher à droite quand la sécurité le justifie (virage sans visibilité, bas-côté impraticable…)."
+   },
+   {
+    "option": 2,
+    "why": "En règle générale, le piéton doit marcher à gauche ; la droite n'est permise qu'à titre exceptionnel."
+   }
+  ],
+  "rule": "Piéton hors agglomération : à gauche, face aux voitures, sauf raison de sécurité.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "vianant",
+    "fr": "piéton"
+   },
+   {
+    "ca": "fora de poblat",
+    "fr": "hors agglomération"
+   }
+  ]
+ },
+ {
+  "id": "3332",
+  "verdict": "ok",
+  "correct": "Chaque occupant a une taille différente : il faut régler l'appui-tête de chaque siège pour qu'il protège la nuque en cas de choc arrière.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le réglage d'usine ne correspond pas à ta morphologie : tu dois le régler pour toi."
+   },
+   {
+    "option": 2,
+    "why": "La plupart des appuis-tête se règlent en hauteur ; on ne peut pas les considérer comme fixes."
+   }
+  ],
+  "rule": "Appui-tête : à régler à toutes les places, devant comme derrière.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "reposacaps",
+    "fr": "appui-tête"
+   },
+   {
+    "ca": "seients del darrera",
+    "fr": "sièges arrière"
+   }
+  ]
+ },
+ {
+  "id": "3333",
+  "verdict": "ok",
+  "correct": "Si le haut de l'appui-tête arrive au niveau du haut de la tête, il retient bien la tête en cas de choc arrière et limite le coup du lapin.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Placé juste au-dessus de la nuque, l'appui-tête est trop bas : la tête peut basculer par-dessus lors d'un choc."
+   },
+   {
+    "option": 2,
+    "why": "Sous la nuque, il ne retient pas la tête du tout et peut même aggraver la blessure aux cervicales."
+   }
+  ],
+  "rule": "Haut de l'appui-tête = haut de la tête.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "clatell",
+    "fr": "nuque"
+   }
+  ]
+ },
+ {
+  "id": "3334",
+  "verdict": "ok",
+  "correct": "Les feux de route (pleins phares) éblouissent : tu dois les éteindre dès que tu risques d'aveugler un autre usager, qu'il vienne en face ou qu'il roule devant toi.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les feux de croisement peuvent rester allumés avec les feux de route ; ce n'est pas ce qui les interdit."
+   },
+   {
+    "option": 2,
+    "why": "Allumer le feu de brouillard avant n'interdit pas les feux de route ; seul le risque d'éblouissement compte."
+   }
+  ],
+  "rule": "Risque d'éblouissement = pas de feux de route.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "llum de llarg abast",
+    "fr": "feu de route"
+   },
+   {
+    "ca": "enlluernar",
+    "fr": "éblouir"
+   }
+  ]
+ },
+ {
+  "id": "3335",
+  "verdict": "fixed",
+  "correct": "Si un danger apparaît ou si tu n'as pas assez de vitesse, tu renonces au dépassement : tu reprends ta place sans mettre personne en danger et tu le signales à ceux qui te suivent.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Accélérer pour forcer le passage, c'est justement le comportement à risque : la loi impose de renoncer au dépassement."
+   },
+   {
+    "option": 2,
+    "why": "Le conducteur dépassé n'a pas à changer de position pour te sauver la mise : c'est à toi, qui dépasses, de renoncer et de te rabattre."
+   }
+  ],
+  "rule": "Dépassement compromis = on renonce et on se rabat.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "avançament",
+    "fr": "dépassement"
+   },
+   {
+    "ca": "voral",
+    "fr": "accotement"
+   }
+  ]
+ },
+ {
+  "id": "3336",
+  "verdict": "ok",
+  "correct": "Là où il y a beaucoup de monde, un piéton peut surgir à tout moment : en roulant moins vite, tu as le temps de réagir et de t'arrêter.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Rouler près du trottoir ou des voitures garées est dangereux : un piéton peut sortir d'entre deux voitures sans que tu le voies."
+   },
+   {
+    "option": 2,
+    "why": "Faire signe aux piétons de traverser est dangereux : sur une route à plusieurs voies, un autre véhicule peut ne pas s'arrêter."
+   }
+  ],
+  "rule": "Foule ou piétons en vue : lève le pied.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "atropellament",
+    "fr": "fait de renverser un piéton"
+   },
+   {
+    "ca": "vorera",
+    "fr": "trottoir"
+   }
+  ]
+ },
+ {
+  "id": "3337",
+  "verdict": "ok",
+  "correct": "Sous une pluie torrentielle, on ne voit plus rien et les pneus peuvent perdre l'adhérence : le plus sûr est de t'arrêter dans un endroit autorisé et de garder les feux de position allumés pour être vu.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Accélérer sur une route inondée et sans visibilité augmente le risque d'aquaplaning et d'accident."
+   },
+   {
+    "option": 2,
+    "why": "S'arrêter sur la chaussée sous une pluie qui cache tout, c'est risquer d'être percuté : il faut un endroit sûr et autorisé."
+   }
+  ],
+  "rule": "",
+  "theme": "montagne-meteo",
+  "terms": [
+   {
+    "ca": "pluja torrencial",
+    "fr": "pluie torrentielle"
+   },
+   {
+    "ca": "llums de posició",
+    "fr": "feux de position"
+   }
+  ]
+ },
+ {
+  "id": "3338",
+  "verdict": "doubtful",
+  "correct": "Une pluie très forte fait partie des conditions météo particulièrement défavorables où le feu de brouillard arrière est permis : il te rend visible pour ceux qui te suivent.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Pour l'examen, une pluie très forte justifie simplement le feu arrière de brouillard : il n'y a pas à le présenter comme un usage exceptionnel."
+   },
+   {
+    "option": 2,
+    "why": "Le feu de brouillard arrière n'est pas réservé au brouillard dense ou à la forte neige : une pluie très forte le justifie aussi."
+   }
+  ],
+  "rule": "Feu de brouillard arrière : seulement par conditions très défavorables (brouillard dense, forte neige, pluie très forte). À éteindre dès que la visibilité revient.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "llum antiboira del darrera",
+    "fr": "feu de brouillard arrière"
+   }
+  ]
+ },
+ {
+  "id": "3339",
+  "verdict": "ok",
+  "correct": "La pluie, la neige ou le brouillard t'obligent à rester très attentif : tu te fatigues plus vite, donc il faut faire des pauses plus souvent.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Avec une météo difficile, le besoin de repos augmente : tu ne peux pas t'en passer."
+   },
+   {
+    "option": 1,
+    "why": "La fatigue arrive plus vite, pas plus lentement, car la conduite demande plus d'effort."
+   }
+  ],
+  "rule": "Mauvais temps = plus de concentration = plus de pauses.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "condicions climatològiques adverses",
+    "fr": "mauvaises conditions météo"
+   }
+  ]
+ },
+ {
+  "id": "3340",
+  "verdict": "ok",
+  "correct": "Le panonceau placé sous un panneau limite son interdiction aux véhicules qu'il représente : ici, le tourne-à-droite est interdit seulement aux véhicules avec remorque.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Sans panonceau, l'interdiction viserait tous les véhicules, mais ici le panonceau la réserve aux véhicules avec remorque."
+   },
+   {
+    "option": 1,
+    "why": "Le panneau n'interdit pas de circuler : il interdit seulement de tourner à droite, et seulement aux véhicules avec remorque."
+   }
+  ],
+  "rule": "Le panonceau précise à qui le panneau s'applique.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "panell",
+    "fr": "panonceau"
+   },
+   {
+    "ca": "remolc",
+    "fr": "remorque"
+   }
+  ]
+ },
+ {
+  "id": "3341",
+  "verdict": "ok",
+  "correct": "L'airbag amortit le choc de la tête et du buste : il évite que tu heurtes le volant ou le tableau de bord et limite les blessures au cou.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'effet sous-marin (le corps qui glisse sous la ceinture) est évité par une ceinture bien placée et un siège bien réglé, pas par l'airbag."
+   },
+   {
+    "option": 1,
+    "why": "Le ventre est surtout protégé par une ceinture bien portée, sur les hanches ; l'airbag protège la tête et le buste."
+   }
+  ],
+  "rule": "Airbag = complément de la ceinture, jamais un remplaçant.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "coixins de seguretat",
+    "fr": "airbags"
+   },
+   {
+    "ca": "efecte submarí",
+    "fr": "effet sous-marin"
+   }
+  ]
+ },
+ {
+  "id": "3342",
+  "verdict": "ok",
+  "correct": "Un panneau blanc barré de traits noirs annonce la fin d'une interdiction : ici, la limite de 50 km/h ne s'applique plus.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La limite de 50 km/h s'affiche dans un rond blanc bordé de rouge, sans barres ; ici, le panneau la barre."
+   },
+   {
+    "option": 2,
+    "why": "Une vitesse minimale s'affiche sur un panneau rond et bleu, pas sur un panneau blanc barré."
+   }
+  ],
+  "rule": "Panneau blanc barré de noir = fin d'interdiction.",
+  "theme": "signalisation",
+  "terms": []
+ },
+ {
+  "id": "3343",
+  "verdict": "ok",
+  "correct": "Quand tu commences à te fatiguer, tu ne tiens plus en place : tu bouges sans cesse sur ton siège pour lutter contre l'inconfort et le sommeil.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Avoir tantôt chaud, tantôt froid n'est pas un signe typique de fatigue au volant."
+   },
+   {
+    "option": 2,
+    "why": "Le temps de réaction ne diminue pas avec la fatigue, il s'allonge : cette réponse décrit l'inverse."
+   }
+  ],
+  "rule": "",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "seient",
+    "fr": "siège"
+   }
+  ]
+ },
+ {
+  "id": "3344",
+  "verdict": "ok",
+  "correct": "La fatigue réduit l'attention et ralentit tes réactions : tu fais donc beaucoup plus d'erreurs.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "C'est l'inverse : la fatigue fait augmenter les erreurs, pas diminuer."
+   },
+   {
+    "option": 1,
+    "why": "Fatigué, tu remarques moins bien les panneaux ; tu peux même ne pas les voir du tout."
+   }
+  ],
+  "rule": "",
+  "theme": "conducteur",
+  "terms": []
+ },
+ {
+  "id": "3345",
+  "verdict": "ok",
+  "correct": "Le détecteur de fatigue ne fait que prévenir : il repère les signes de somnolence et te conseille de faire une pause, mais il ne conduit pas à ta place.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Ce système n'arrête pas la voiture tout seul : il se contente d'alerter le conducteur."
+   },
+   {
+    "option": 2,
+    "why": "Il n'annonce aucun arrêt automatique ; c'est à toi de décider de t'arrêter pour te reposer."
+   }
+  ],
+  "rule": "Aide à la conduite = alerte. C'est toi qui décides de t'arrêter.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "sistema de detecció de fatiga",
+    "fr": "détecteur de fatigue"
+   }
+  ]
+ },
+ {
+  "id": "3346",
+  "verdict": "fixed",
+  "correct": "Fatigué, tu réagis moins : tu corriges moins souvent ta trajectoire et la voiture dérive vers le bord ou la ligne du milieu.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La fatigue réduit l'ouïe et la perception en général ; elle ne les améliore pas."
+   },
+   {
+    "option": 2,
+    "why": "La fatigue augmente les distractions, car tu as plus de mal à te concentrer."
+   }
+  ],
+  "rule": "Tu dérives sans corriger ? C'est la fatigue.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "trajectòries",
+    "fr": "trajectoires"
+   }
+  ]
+ },
+ {
+  "id": "3347",
+  "verdict": "ok",
+  "correct": "Une étincelle électrique près des vapeurs d'essence peut provoquer un incendie : pendant le plein, moteur coupé, éclairage et appareils électriques éteints, même sur une moto.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Aucun feu ne doit rester allumé pendant le plein, même les feux de croisement : la loi impose d'éteindre l'éclairage."
+   },
+   {
+    "option": 2,
+    "why": "Même les feux de position doivent être éteints : la loi parle de tous les feux."
+   }
+  ],
+  "rule": "Pendant le plein : moteur, feux, radio et téléphone coupés.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "proveir-se de carburant",
+    "fr": "faire le plein"
+   },
+   {
+    "ca": "enllumenat",
+    "fr": "éclairage"
+   }
+  ]
+ }
+]

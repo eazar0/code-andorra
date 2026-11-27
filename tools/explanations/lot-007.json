@@ -1,0 +1,640 @@
+[
+ {
+  "id": "1333",
+  "verdict": "ok",
+  "correct": "Rond à bord rouge avec un tracteur noir : c'est une interdiction de circuler qui vise uniquement les véhicules agricoles. Le pictogramme dit à qui s'applique l'interdiction.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les travaux sont signalés par un triangle avec un ouvrier qui pellette, pas par un tracteur dans un rond rouge."
+   },
+   {
+    "option": 2,
+    "why": "Le tracteur désigne précisément les véhicules agricoles, pas tous les véhicules lents en général."
+   }
+  ],
+  "rule": "Rond rouge + pictogramme = interdit à ce type de véhicule.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "vehicles agrícoles",
+    "fr": "véhicules agricoles"
+   }
+  ]
+ },
+ {
+  "id": "1335",
+  "verdict": "ok",
+  "correct": "Fond bleu, bord rouge et une barre rouge : c'est le panneau de stationnement interdit. Le camion et le bus dessinés limitent l'interdiction à ces deux catégories.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Seuls les camions et les autobus sont dessinés ; une camionnette ou un autre utilitaire n'est pas visé."
+   },
+   {
+    "option": 2,
+    "why": "Un stationnement réservé s'indique par un panneau carré bleu avec un P, pas par un rond barré de rouge."
+   }
+  ],
+  "rule": "Rond bleu barré = stationnement interdit, pour les véhicules dessinés.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "estacionament",
+    "fr": "stationnement"
+   }
+  ]
+ },
+ {
+  "id": "1336",
+  "verdict": "ok",
+  "correct": "L'autoroute est faite pour les automobiles uniquement : les piétons n'y ont aucune place, ni sur les côtés ni au milieu.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une autoroute n'a pas de trottoir, et les piétons y sont interdits partout."
+   },
+   {
+    "option": 1,
+    "why": "Le terre-plein central sépare les deux sens de circulation ; marcher dessus est interdit et très dangereux."
+   }
+  ],
+  "rule": "Autoroute : aucun piéton, nulle part.",
+  "theme": "autoroute-tunnel",
+  "terms": [
+   {
+    "ca": "voravia",
+    "fr": "trottoir"
+   },
+   {
+    "ca": "mitjana",
+    "fr": "terre-plein central"
+   },
+   {
+    "ca": "vianants",
+    "fr": "piétons"
+   }
+  ]
+ },
+ {
+  "id": "1337",
+  "verdict": "ok",
+  "correct": "Les feux stop sont rouges, comme les feux arrière, mais plus intenses pour que celui qui te suit voie tout de suite que tu freines.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'orange est la couleur des clignotants, pas des feux de freinage."
+   },
+   {
+    "option": 2,
+    "why": "Le jaune sélectif concernait d'anciens phares avant, jamais les feux stop."
+   }
+  ],
+  "rule": "Feux stop : rouges et plus forts que les feux de position.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "llums de frenada",
+    "fr": "feux stop"
+   }
+  ]
+ },
+ {
+  "id": "1338",
+  "verdict": "ok",
+  "correct": "Les feux de route éblouiraient le motard dans ses rétroviseurs : il faut passer en feux de croisement quand tu suis un véhicule de près.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les seuls feux de position ne t'éclairent pas la route ; tu dois voir par tes propres moyens."
+   },
+   {
+    "option": 1,
+    "why": "Les feux de route éblouissent le conducteur devant toi par ses rétroviseurs, ce qui provoque justement le risque d'accident."
+   }
+  ],
+  "rule": "Tu suis quelqu'un de près la nuit : feux de croisement.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "enllumenat d'encreuament",
+    "fr": "feux de croisement"
+   },
+   {
+    "ca": "enllumenat de carretera",
+    "fr": "feux de route"
+   }
+  ]
+ },
+ {
+  "id": "1339",
+  "verdict": "ok",
+  "correct": "La chaussée est la partie de la route normalement utilisée par les véhicules ; le trottoir et l'accotement n'en font pas partie.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ça décrit plutôt la voie entière, ouverte aussi aux piétons et aux animaux, pas seulement la chaussée."
+   },
+   {
+    "option": 1,
+    "why": "C'est la définition de la voie de circulation (une bande de la chaussée assez large pour une file de véhicules)."
+   }
+  ],
+  "rule": "Chaussée = partie de la route réservée aux véhicules.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   },
+   {
+    "ca": "carril",
+    "fr": "voie de circulation"
+   }
+  ]
+ },
+ {
+  "id": "1340",
+  "verdict": "ok",
+  "correct": "Le triangle avec une croix annonce un carrefour où s'applique la règle générale : priorité à droite. Tu laisses passer ceux qui arrivent par ta droite.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un carrefour sans signalisation de priorité n'est pas sans règle : la priorité à droite s'y applique."
+   },
+   {
+    "option": 1,
+    "why": "Tu ne cèdes pas à tout le monde : ceux qui arrivent par ta gauche doivent te laisser passer."
+   }
+  ],
+  "rule": "Triangle avec une croix = priorité à droite.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   },
+   {
+    "ca": "s'atansin",
+    "fr": "s'approchent"
+   }
+  ]
+ },
+ {
+  "id": "1341",
+  "verdict": "ok",
+  "correct": "En principe on s'arrête à droite. Sur une rue à sens unique, la gauche est aussi possible, car tu ne te mets pas face au trafic, à condition de ne gêner personne.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Que la droite soit occupée ne t'autorise pas à te garer à gauche sur une route à double sens."
+   },
+   {
+    "option": 1,
+    "why": "C'est l'inverse : sur une route à double sens, tu dois t'arrêter du côté droit."
+   }
+  ],
+  "rule": "Sens unique : arrêt possible à gauche, sans gêner.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "parar",
+    "fr": "s'arrêter"
+   },
+   {
+    "ca": "estacionar",
+    "fr": "stationner"
+   },
+   {
+    "ca": "sentit únic",
+    "fr": "sens unique"
+   }
+  ]
+ },
+ {
+  "id": "1342",
+  "verdict": "ok",
+  "correct": "Quand on te double, tu te serres à droite et tu n'accélères pas : tu ne dois rien faire qui empêche ou complique le dépassement.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Mettre le clignotant gauche ferait croire que tu tournes ou te déportes à gauche, ce qui gênerait le dépassement."
+   },
+   {
+    "option": 1,
+    "why": "Aucune règle ne t'oblige à diviser ta vitesse par deux ; tu dois juste ne pas accélérer."
+   }
+  ],
+  "rule": "On te double : serre à droite, n'accélère pas.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "avançat",
+    "fr": "dépassé"
+   }
+  ]
+ },
+ {
+  "id": "1343",
+  "verdict": "ok",
+  "correct": "Quand la météo réduit la visibilité, tu vois les dangers plus tard : il faut plus de marge. C'est ce cas que la règle vise pour doubler la distance.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La nuit seule ne double pas la distance si la route est bien éclairée et la météo normale."
+   },
+   {
+    "option": 2,
+    "why": "Suivre un camion demande de la prudence, mais ce n'est pas un des cas où la règle impose de doubler la distance."
+   }
+  ],
+  "rule": "Mauvaise visibilité due à la météo : distance doublée.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "distància de seguretat",
+    "fr": "distance de sécurité"
+   }
+  ]
+ },
+ {
+  "id": "1344",
+  "verdict": "ok",
+  "correct": "Sur une chaussée en mauvais état, avec de la boue ou des gravillons, les pneus accrochent moins et tu peux projeter des cailloux sur les autres : il faut ralentir.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Rien n'oblige à s'arrêter quand un autre véhicule arrive ; il suffit de ralentir."
+   },
+   {
+    "option": 2,
+    "why": "Rouler au milieu de la chaussée pour éviter les trous te met face aux véhicules d'en face ; tu restes à droite."
+   }
+  ],
+  "rule": "Gravillons ou boue : ralentis.",
+  "theme": "vitesse",
+  "terms": [
+   {
+    "ca": "esquitxar",
+    "fr": "projeter, éclabousser"
+   },
+   {
+    "ca": "fang",
+    "fr": "boue"
+   },
+   {
+    "ca": "sots",
+    "fr": "nids-de-poule"
+   }
+  ]
+ },
+ {
+  "id": "1345",
+  "verdict": "fixed",
+  "correct": "Un véhicule stationné doit avoir le moteur coupé. En plus du frein à main, tu coupes donc le contact.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le frein à main ne suffit pas : le moteur ne doit pas tourner pendant un stationnement."
+   },
+   {
+    "option": 1,
+    "why": "Les feux de gabarit ne concernent que les véhicules très larges ou très longs, dans certains cas de nuit ; ce n'est pas la mesure générale à prendre en stationnant."
+   }
+  ],
+  "rule": "Stationné = frein à main + moteur coupé.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "fre de mà",
+    "fr": "frein à main"
+   },
+   {
+    "ca": "gàlib",
+    "fr": "gabarit"
+   }
+  ]
+ },
+ {
+  "id": "1346",
+  "verdict": "ok",
+  "correct": "Si un danger apparaît pendant le dépassement, tu renonces : tu ralentis et tu te rabats à droite sans mettre les autres en danger.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Que le problème vienne d'autrui ne change rien : s'il y a un danger, tu renonces au dépassement."
+   },
+   {
+    "option": 1,
+    "why": "Accélérer face à un imprévu augmente le risque ; la règle impose de renoncer, pas de forcer."
+   }
+  ],
+  "rule": "Danger en dépassant : renonce et rabats-toi.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "avançament",
+    "fr": "dépassement"
+   }
+  ]
+ },
+ {
+  "id": "1347",
+  "verdict": "ok",
+  "correct": "Le clignotant prévient ceux qui te suivent, et un coup de klaxon (ou d'appel de phares) peut prévenir celui que tu doubles : tu avertis donc devant et derrière.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le véhicule que tu doubles doit aussi savoir que tu arrives, pas seulement ceux qui te suivent."
+   },
+   {
+    "option": 2,
+    "why": "Ceux qui te suivent doivent aussi être prévenus que tu te déportes à gauche."
+   }
+  ],
+  "rule": "Dépassement : préviens devant et derrière.",
+  "theme": "depassement",
+  "terms": []
+ },
+ {
+  "id": "1348",
+  "verdict": "ok",
+  "correct": "Une manœuvre gêne la circulation tant qu'elle dure : tu dois la faire en un minimum de temps, mais sans précipitation.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Faire vite ne veut pas dire faire dans la précipitation ; aller trop vite fait perdre le contrôle."
+   },
+   {
+    "option": 2,
+    "why": "Une manœuvre trop lente bloque les autres plus longtemps et crée elle aussi un risque."
+   }
+  ],
+  "rule": "Manœuvre : la plus courte possible, sans se presser.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "s'allargui",
+    "fr": "se prolonge"
+   }
+  ]
+ },
+ {
+  "id": "1349",
+  "verdict": "ok",
+  "correct": "Quand tu croises un véhicule la nuit, ses phares peuvent t'éblouir : tu dois adapter ta vitesse pour croiser en sécurité.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "L'éblouissement et le croisement concernent tous les véhicules, pas seulement ceux qui ont des feux de gabarit."
+   },
+   {
+    "option": 2,
+    "why": "L'obligation ne se limite pas aux véhicules d'urgence : elle vaut pour tout croisement de nuit."
+   }
+  ],
+  "rule": "Croisement de nuit : ralentis si besoin.",
+  "theme": "vitesse",
+  "terms": [
+   {
+    "ca": "creuar-nos",
+    "fr": "nous croiser"
+   }
+  ]
+ },
+ {
+  "id": "1350",
+  "verdict": "fixed",
+  "correct": "La règle de base est de rouler à droite, dans ton sens de circulation, pour laisser la gauche aux véhicules d'en face et aux dépassements.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Rouler au centre empiète sur la voie d'en face et gêne les dépassements."
+   },
+   {
+    "option": 1,
+    "why": "Il n'y a pas d'obligation de rouler lentement ; une vitesse anormalement basse qui gêne les autres sans raison est même interdite."
+   }
+  ],
+  "rule": "Par défaut : à droite.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "a poc a poc",
+    "fr": "lentement"
+   },
+   {
+    "ca": "sentit de la marxa",
+    "fr": "sens de circulation"
+   }
+  ]
+ },
+ {
+  "id": "1351",
+  "verdict": "ok",
+  "correct": "Une forte pluie ou une forte neige réduit à la fois la visibilité et l'adhérence : tu es obligé de ralentir.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Un col de montagne n'impose pas en lui-même de ralentir ; ce sont les conditions (pente, virages, météo) qui l'imposent."
+   },
+   {
+    "option": 2,
+    "why": "Pour doubler une moto, on demande surtout un écart latéral suffisant, pas de réduire sa vitesse."
+   }
+  ],
+  "rule": "Pluie ou neige forte : vitesse réduite.",
+  "theme": "vitesse",
+  "terms": [
+   {
+    "ca": "copiosament",
+    "fr": "abondamment"
+   },
+   {
+    "ca": "ports de muntanya",
+    "fr": "cols de montagne"
+   }
+  ]
+ },
+ {
+  "id": "1352",
+  "verdict": "doubtful",
+  "correct": "Pour t'arrêter sur le bord, tu te déportes vers la droite : c'est le clignotant droit qui annonce aux autres où tu vas te ranger.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Les feux stop montrent que tu ralentis, mais seuls ils ne disent pas que tu vas te ranger sur le côté : il faut le clignotant."
+   },
+   {
+    "option": 2,
+    "why": "Le klaxon sert à prévenir d'un danger, pas à annoncer un arrêt."
+   }
+  ],
+  "rule": "S'arrêter à droite = clignotant droit.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "indicador de direcció",
+    "fr": "clignotant"
+   },
+   {
+    "ca": "botzina",
+    "fr": "klaxon"
+   }
+  ]
+ },
+ {
+  "id": "1354",
+  "verdict": "ok",
+  "correct": "Ce panneau carré jaune signale un transport exceptionnel : le véhicule dépasse le poids ou les dimensions maximales autorisées. Méfie-toi : il peut être très large ou très long.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un camion ordinaire n'a pas à porter ce panneau ; il ne signale que les dépassements de poids ou de dimensions."
+   },
+   {
+    "option": 1,
+    "why": "Une remorque ne se signale pas par ce panneau jaune ; c'est le dépassement des masses ou dimensions qui l'impose."
+   }
+  ],
+  "rule": "Carré jaune = transport exceptionnel.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "ultrapassa",
+    "fr": "dépasse"
+   },
+   {
+    "ca": "remolc",
+    "fr": "remorque"
+   }
+  ]
+ },
+ {
+  "id": "1357",
+  "verdict": "ok",
+  "correct": "Rond à bord rouge avec « L » et une valeur en mètres : il interdit le passage aux véhicules plus longs que la longueur indiquée.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une limite de poids total s'exprime en tonnes, pas en mètres."
+   },
+   {
+    "option": 1,
+    "why": "Une limite de poids par essieu s'exprime aussi en tonnes, et montre un essieu."
+   }
+  ],
+  "rule": "Mètres = dimension ; tonnes = poids.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "longitud",
+    "fr": "longueur"
+   },
+   {
+    "ca": "eix",
+    "fr": "essieu"
+   }
+  ]
+ },
+ {
+  "id": "1358",
+  "verdict": "ok",
+  "correct": "Rond blanc avec un klaxon gris barré de traits noirs : les traits noirs signifient « fin de », ici fin de l'interdiction de klaxonner.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Une obligation se présente sur un rond bleu ; le gris barré de noir marque la fin d'une interdiction."
+   },
+   {
+    "option": 2,
+    "why": "L'interdiction de klaxonner a un bord rouge ; ici, les traits noirs annoncent qu'elle se termine."
+   }
+  ],
+  "rule": "Barres noires sur fond blanc = fin d'interdiction.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "senyals acústics",
+    "fr": "avertisseurs sonores"
+   },
+   {
+    "ca": "clàxon",
+    "fr": "klaxon"
+   }
+  ]
+ },
+ {
+  "id": "1359",
+  "verdict": "fixed",
+  "correct": "Rond bleu avec un phare aux rayons tournés vers le bas : à partir de ce panneau, tu dois rouler au moins en feux de croisement. On le place notamment à l'entrée des tunnels, où ces feux sont obligatoires.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La fin de cette obligation a son propre panneau, où le phare est barré ; ici, rien n'est barré."
+   },
+   {
+    "option": 2,
+    "why": "La fin de tunnel a son propre panneau d'indication, avec le dessin d'un tunnel, pas d'un phare sur un rond bleu."
+   }
+  ],
+  "rule": "Rond bleu + phare = feux de croisement obligatoires.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "enllumenat d'encreuament",
+    "fr": "feux de croisement"
+   }
+  ]
+ },
+ {
+  "id": "1360",
+  "verdict": "ok",
+  "correct": "Triangle avec une route large qui croise une route fine : tu arrives à un carrefour où tu es prioritaire, car ceux des routes transversales doivent te céder le passage.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le trait épais représente ta route, qui est prioritaire ; ce ne sont pas les routes secondaires qui ont la priorité."
+   },
+   {
+    "option": 1,
+    "why": "Le dessin montre un croisement, pas des routes qui s'insèrent ; et la route prioritaire, c'est la tienne."
+   }
+  ],
+  "rule": "Trait épais = ta route est prioritaire.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "prioritat de pas",
+    "fr": "priorité de passage"
+   }
+  ]
+ },
+ {
+  "id": "1361",
+  "verdict": "ok",
+  "correct": "Ce carré jaune se porte sur un véhicule de transport exceptionnel, autorisé à dépasser le poids ou les dimensions maximales. Laisse-lui de la place.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les matières dangereuses se signalent par des plaques orange, pas par ce carré jaune."
+   },
+   {
+    "option": 1,
+    "why": "Une simple remorque n'oblige pas à porter ce panneau ; il concerne le dépassement des masses ou dimensions."
+   }
+  ],
+  "rule": "Carré jaune = transport exceptionnel.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "sobrepassar",
+    "fr": "dépasser"
+   },
+   {
+    "ca": "matèries inflamables",
+    "fr": "matières inflammables"
+   }
+  ]
+ }
+]

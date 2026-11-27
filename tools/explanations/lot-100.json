@@ -1,0 +1,665 @@
+[
+ {
+  "id": "4690",
+  "verdict": "ok",
+  "correct": "Un panneau rectangulaire blanc avec seulement une distance (ici « 150 m ») placé sous un signal indique à quelle distance commence le danger ou l'obligation. Le danger ne commence pas au panneau, mais plus loin.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La longueur du tronçon concerné s'indique avec un autre panonceau, qui montre une longueur et non une simple distance d'approche."
+   },
+   {
+    "option": 1,
+    "why": "Ce panonceau n'indique pas où le danger finit, mais où il commence."
+   }
+  ],
+  "rule": "Distance seule sous un panneau = le danger commence dans X mètres.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "panell",
+    "fr": "panonceau / panneau"
+   },
+   {
+    "ca": "prescripció",
+    "fr": "obligation imposée par le panneau"
+   }
+  ]
+ },
+ {
+  "id": "4691",
+  "verdict": "ok",
+  "correct": "La loi prévoit des exceptions à la ceinture : une personne avec un certificat médical d'exemption valide peut rouler sans la boucler. Le certificat doit indiquer sa durée de validité.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "L'exemption médicale vaut partout ; elle ne dépend pas du fait d'être en agglomération ou hors agglomération."
+   },
+   {
+    "option": 2,
+    "why": "Le certificat médical d'exemption dispense justement de l'obligation de porter la ceinture."
+   }
+  ],
+  "rule": "Certificat médical d'exemption = pas d'obligation de ceinture.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "cordar-se",
+    "fr": "s'attacher (boucler)"
+   },
+   {
+    "ca": "cinturó de seguretat",
+    "fr": "ceinture de sécurité"
+   }
+  ]
+ },
+ {
+  "id": "4692",
+  "verdict": "fixed",
+  "correct": "Dans un virage ou au sommet d'une côte sans visibilité, tu ne vois pas ce qui arrive en face : serre bien à droite pour laisser de la place à un véhicule qui surgirait.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une circulation saturée n'impose pas de serrer particulièrement à droite ; tu restes simplement dans ta voie."
+   },
+   {
+    "option": 1,
+    "why": "La règle ne parle pas du sens dans lequel tu roules : ce qui oblige à serrer à droite, c'est le manque de visibilité."
+   }
+  ],
+  "rule": "Visibilité réduite (virage, sommet de côte) = serre à droite.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "canvi de rasant",
+    "fr": "sommet de côte"
+   },
+   {
+    "ca": "revolt",
+    "fr": "virage"
+   },
+   {
+    "ca": "cenyir-se",
+    "fr": "serrer, se coller (au bord)"
+   }
+  ]
+ },
+ {
+  "id": "4693",
+  "verdict": "ok",
+  "correct": "Le frein de service, actionné au pied, sert à ralentir et à arrêter le véhicule en roulant. C'est le frein principal, utilisé en permanence.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le frein au pied n'est pas un frein de secours : c'est lui qu'on utilise normalement, pas seulement quand le frein à main lâche."
+   },
+   {
+    "option": 2,
+    "why": "Garder le véhicule immobile quand le conducteur est absent, c'est le rôle du frein de stationnement (frein à main)."
+   }
+  ],
+  "rule": "Frein à pied = ralentir et s'arrêter ; frein à main = immobiliser.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "fre de peu",
+    "fr": "frein au pied (de service)"
+   },
+   {
+    "ca": "fre de mà",
+    "fr": "frein à main"
+   }
+  ]
+ },
+ {
+  "id": "4694",
+  "verdict": "ok",
+  "correct": "Le triangle rouge à bord réfléchissant, fixé à l'arrière, signale un véhicule lent qui, par construction, ne peut pas dépasser 40 km/h. Tu dois donc t'attendre à le rattraper vite.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les marchandises dangereuses se signalent par des panneaux orange spécifiques, pas par ce triangle."
+   },
+   {
+    "option": 1,
+    "why": "Un véhicule spécial en travaux utilise d'autres signaux (feux jaunes, panneaux), pas le triangle de véhicule lent."
+   }
+  ],
+  "rule": "Triangle rouge à l'arrière = véhicule lent (40 km/h max).",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "vehicle lent",
+    "fr": "véhicule lent"
+   }
+  ]
+ },
+ {
+  "id": "4695",
+  "verdict": "fixed",
+  "correct": "L'ABS empêche les roues de se bloquer quand tu freines fort. Les roues continuent de tourner, donc tu peux encore diriger la voiture.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'ABS n'est pas fait pour économiser les pneus ; son rôle concerne le freinage."
+   },
+   {
+    "option": 1,
+    "why": "L'ABS agit sur tous les revêtements, et il est même surtout utile sur route mouillée ou glissante."
+   }
+  ],
+  "rule": "ABS = roues non bloquées, direction conservée.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "bloqueig",
+    "fr": "blocage"
+   },
+   {
+    "ca": "frenada",
+    "fr": "freinage"
+   }
+  ]
+ },
+ {
+  "id": "4696",
+  "verdict": "ok",
+  "correct": "Dans la plupart des cas, l'ABS raccourcit la distance de freinage, car une roue qui tourne encore adhère mieux qu'une roue bloquée qui glisse. Mais ce n'est pas garanti dans toutes les situations.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "« Dans tous les cas » est faux : sur certains sols meubles (neige fraîche, gravier) la distance peut même être plus longue."
+   },
+   {
+    "option": 2,
+    "why": "L'ABS t'aide à garder le contrôle de la direction, mais c'est toi qui tiens la trajectoire, il ne la maintient pas tout seul."
+   }
+  ],
+  "rule": "Méfie-toi des réponses « toujours » ou « dans tous les cas ».",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "distància de frenada",
+    "fr": "distance de freinage"
+   }
+  ]
+ },
+ {
+  "id": "4697",
+  "verdict": "ok",
+  "correct": "La fatigue ralentit le cerveau : tu perçois moins vite le danger et tu réagis plus tard. Le temps de réaction s'allonge, donc la distance d'arrêt aussi.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "C'est l'inverse : fatigué, tu réagis plus lentement face à un imprévu."
+   },
+   {
+    "option": 1,
+    "why": "La fatigue diminue la capacité de réaction, elle ne l'augmente jamais."
+   }
+  ],
+  "rule": "Fatigue = réactions plus lentes.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "cansat",
+    "fr": "fatigué"
+   }
+  ]
+ },
+ {
+  "id": "4698",
+  "verdict": "ok",
+  "correct": "Les piétons qui montent ou descendent d'un bus à un arrêt signalé et se trouvent entre le bus et le trottoir sont très exposés : tu dois leur céder le passage.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un piéton sur la chaussée n'a pas automatiquement la priorité ; tu dois être prudent, mais la règle de priorité vise des cas précis."
+   },
+   {
+    "option": 2,
+    "why": "Être en agglomération ne donne pas, à lui seul, la priorité aux piétons partout."
+   }
+  ],
+  "rule": "Piétons entre le bus et le trottoir à un arrêt = ils passent.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "vianant",
+    "fr": "piéton"
+   },
+   {
+    "ca": "parada",
+    "fr": "arrêt"
+   }
+  ]
+ },
+ {
+  "id": "4699",
+  "verdict": "ok",
+  "correct": "Sur un long trajet, fais une pause toutes les deux heures environ pour éviter que la fatigue ne s'installe, même si tu te sens bien.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Une pause toutes les demi-heures est excessive et n'est pas la recommandation."
+   },
+   {
+    "option": 2,
+    "why": "Trois heures, c'est trop long : la fatigue risque déjà d'être là."
+   }
+  ],
+  "rule": "Longue route : pause toutes les 2 heures.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "descansar",
+    "fr": "se reposer, faire une pause"
+   }
+  ]
+ },
+ {
+  "id": "4700",
+  "verdict": "ok",
+  "correct": "Hors agglomération, de la tombée de la nuit au lever du soleil, un piéton sur la chaussée ou l'accotement doit porter un élément lumineux ou réfléchissant visible à au moins 150 m par les conducteurs.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'obligation existe toute la nuit, pas seulement quand la météo réduit la visibilité."
+   },
+   {
+    "option": 2,
+    "why": "Marcher tout au bord de la chaussée ne dispense pas d'être visible la nuit."
+   }
+  ],
+  "rule": "Piéton la nuit hors agglo : visible à 150 m.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "voral",
+    "fr": "accotement"
+   },
+   {
+    "ca": "ocàs",
+    "fr": "coucher du soleil"
+   },
+   {
+    "ca": "fora de poblat",
+    "fr": "hors agglomération"
+   }
+  ]
+ },
+ {
+  "id": "4701",
+  "verdict": "ok",
+  "correct": "Dès que tes feux de route risquent d'éblouir quelqu'un, y compris des piétons, tu dois passer en feux de croisement. Un piéton ébloui peut faire un écart dangereux.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Il faut éviter d'éblouir tous les usagers, pas seulement les autres conducteurs."
+   },
+   {
+    "option": 1,
+    "why": "L'obligation de ne pas éblouir s'applique partout, en ligne droite comme en virage."
+   }
+  ],
+  "rule": "Risque d'éblouir quelqu'un = feux de croisement.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "llum llarg",
+    "fr": "feux de route"
+   },
+   {
+    "ca": "llum curt",
+    "fr": "feux de croisement"
+   },
+   {
+    "ca": "enlluernar",
+    "fr": "éblouir"
+   }
+  ]
+ },
+ {
+  "id": "4702",
+  "verdict": "ok",
+  "correct": "Quand tu t'arrêtes ou te gares, place ta voiture de façon à laisser le maximum de place utile aux autres. En général cela veut dire en parallèle au bord, mais un autre placement est possible si la voie le prévoit.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Couper le moteur et serrer le frein sont des précautions de sécurité, mais elles ne disent pas comment placer le véhicule."
+   },
+   {
+    "option": 1,
+    "why": "Le stationnement en parallèle est la règle générale, pas une obligation absolue : la loi admet un autre placement si la voie le justifie."
+   }
+  ],
+  "rule": "Gare-toi en gaspillant le moins de place possible.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "estacionar",
+    "fr": "stationner, se garer"
+   }
+  ]
+ },
+ {
+  "id": "4703",
+  "verdict": "fixed",
+  "correct": "Sur une rue à double sens, on s'arrête et on se gare du côté droit de la chaussée, motos comprises, le plus près possible du trottoir.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Se garer à gauche sur une rue à double sens t'obligerait à rouler à contresens pour t'y placer."
+   },
+   {
+    "option": 2,
+    "why": "Sur une rue à double sens, le côté n'est pas au choix : c'est toujours à droite."
+   }
+  ],
+  "rule": "Double sens = garé à droite, même à moto.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "doble sentit",
+    "fr": "double sens"
+   }
+  ]
+ },
+ {
+  "id": "4704",
+  "verdict": "ok",
+  "correct": "Ce panneau rond bleu avec flèches blanches (tout droit et à droite) est une obligation : seules les directions dessinées sont permises. Tout autre mouvement est interdit.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un panneau rond bleu oblige, il n'interdit pas : les flèches montrent ce que tu peux faire."
+   },
+   {
+    "option": 1,
+    "why": "Le panneau n'autorise que les directions dessinées ; il n'autorise pas de faire demi-tour."
+   }
+  ],
+  "rule": "Rond bleu à flèches = seules ces directions sont permises.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "sentit de la marxa",
+    "fr": "sens de la marche"
+   }
+  ]
+ },
+ {
+  "id": "4705",
+  "verdict": "ok",
+  "correct": "Rond et bleu, ce panneau est une obligation, pas un conseil : tu dois aller tout droit ou tourner à droite, comme le montrent les flèches.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un panneau rond bleu n'est pas un conseil : il impose les directions indiquées."
+   },
+   {
+    "option": 1,
+    "why": "C'est l'inverse : aller tout droit et tourner à droite sont justement les deux seules directions permises."
+   }
+  ],
+  "rule": "Panneau rond bleu = obligation.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "obliga",
+    "fr": "oblige"
+   },
+   {
+    "ca": "aconsella",
+    "fr": "conseille"
+   }
+  ]
+ },
+ {
+  "id": "4706",
+  "verdict": "ok",
+  "correct": "Le triangle rouge avec un cerf qui saute annonce un danger : des animaux sauvages peuvent traverser souvent la route à cet endroit. Ralentis et reste attentif, surtout à l'aube et au crépuscule.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Une zone de chasse ne se signale pas par ce panneau de danger routier."
+   },
+   {
+    "option": 2,
+    "why": "Un parc national se signale par un panneau d'indication, pas par un triangle de danger."
+   }
+  ],
+  "rule": "Triangle + cerf = animaux sauvages ; vache = troupeau.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "animals en llibertat",
+    "fr": "animaux sauvages (en liberté)"
+   },
+   {
+    "ca": "vedat de caça",
+    "fr": "réserve de chasse"
+   }
+  ]
+ },
+ {
+  "id": "4707",
+  "verdict": "ok",
+  "correct": "Ce panneau rectangulaire bleu montre deux voies dans le même sens, dont celle de droite part vers la droite : il annonce une bifurcation de la voie de droite.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Une sortie d'autoroute s'annonce avec un panneau d'indication de sortie, pas avec ce schéma de voies."
+   },
+   {
+    "option": 2,
+    "why": "La fin d'une voie se dessine avec une flèche qui s'arrête ou se rabat, alors qu'ici la voie de droite continue en partant à droite."
+   }
+  ],
+  "rule": "Rectangle bleu à flèches de voies = information sur les voies.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "bifurcació",
+    "fr": "bifurcation"
+   },
+   {
+    "ca": "carril",
+    "fr": "voie"
+   },
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   }
+  ]
+ },
+ {
+  "id": "4708",
+  "verdict": "ok",
+  "correct": "Ce panneau rectangulaire bleu est un panneau d'information : il prévient que la voie de droite va se séparer vers la droite. Il n'impose rien, tu choisis ta voie selon ta destination.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le panneau informe, il n'oblige pas à te dévier ; tu peux continuer tout droit par la voie de gauche."
+   },
+   {
+    "option": 2,
+    "why": "Il n'oblige pas non plus à continuer tout droit : la voie de droite permet de partir à droite."
+   }
+  ],
+  "rule": "Rectangle bleu = information, pas obligation.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "de front",
+    "fr": "tout droit"
+   }
+  ]
+ },
+ {
+  "id": "4709",
+  "verdict": "ok",
+  "correct": "Un véhicule arrêté sur la chaussée peut cacher un piéton, un conducteur qui descend ou un obstacle : la loi oblige à ralentir en s'en approchant, quelle que soit la visibilité.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'obligation ne se limite pas à une mauvaise visibilité ; elle s'applique toujours."
+   },
+   {
+    "option": 2,
+    "why": "La loi cite précisément ce cas parmi ceux où il faut modérer sa vitesse."
+   }
+  ],
+  "rule": "Véhicule immobilisé devant = lève le pied.",
+  "theme": "vitesse",
+  "terms": [
+   {
+    "ca": "immobilitzat",
+    "fr": "immobilisé, arrêté"
+   },
+   {
+    "ca": "moderar la velocitat",
+    "fr": "ralentir, modérer la vitesse"
+   }
+  ]
+ },
+ {
+  "id": "4710",
+  "verdict": "ok",
+  "correct": "Pour prévenir ceux qui te suivent que tu vas t'arrêter, appuie plusieurs fois brièvement sur la pédale de frein : les feux stop clignotent et attirent leur attention.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Les feux de détresse ne servent pas « toujours » à annoncer un arrêt ; ils signalent surtout ta présence quand la visibilité est réduite."
+   },
+   {
+    "option": 2,
+    "why": "Le bras plié vers le haut annonce un déplacement latéral vers le côté opposé ; pour annoncer un arrêt, on bouge le bras de haut en bas."
+   }
+  ],
+  "rule": "Annoncer un arrêt : petits coups de frein répétés.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "immobilitzar",
+    "fr": "immobiliser, arrêter"
+   },
+   {
+    "ca": "llums de fre",
+    "fr": "feux stop"
+   }
+  ]
+ },
+ {
+  "id": "4711",
+  "verdict": "ok",
+  "correct": "Si tu vas devoir ralentir fortement à cause du trafic, préviens ceux qui te suivent avec des appuis répétés sur le frein : tes feux stop clignotent.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Rouler sur un rapport très court ne prévient personne : les autres ne voient pas ton changement de vitesse."
+   },
+   {
+    "option": 2,
+    "why": "L'avertisseur sonore n'est pas le moyen prévu pour annoncer un ralentissement."
+   }
+  ],
+  "rule": "Gros ralentissement prévu : feux stop répétés.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "reduir la velocitat",
+    "fr": "réduire la vitesse"
+   },
+   {
+    "ca": "senyals acústics",
+    "fr": "avertisseur sonore, klaxon"
+   }
+  ]
+ },
+ {
+  "id": "4712",
+  "verdict": "ok",
+  "correct": "Un arrêt de bus est réservé aux bus : tu ne peux ni t'y arrêter, même un instant, ni t'y garer, sinon le bus ne peut plus accoster.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Tu peux rouler devant un arrêt de bus ; c'est l'arrêt et le stationnement qui y sont interdits."
+   },
+   {
+    "option": 2,
+    "why": "L'interdiction ne vise pas seulement le stationnement : même un arrêt bref est interdit."
+   }
+  ],
+  "rule": "Arrêt de bus : ni arrêt ni stationnement.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "parar",
+    "fr": "s'arrêter (brièvement)"
+   },
+   {
+    "ca": "estacionar",
+    "fr": "stationner"
+   }
+  ]
+ },
+ {
+  "id": "4713",
+  "verdict": "ok",
+  "correct": "Selon la loi, le conducteur est la personne qui tient la direction ou les commandes d'un véhicule. En auto-école, c'est le moniteur aux doubles commandes qui est considéré comme conducteur.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une personne qui pousse à pied un vélo ou un cyclomoteur n'est pas conductrice, elle est considérée comme piéton."
+   },
+   {
+    "option": 1,
+    "why": "En conduite d'apprentissage, c'est la personne aux commandes supplémentaires (le moniteur) qui a la qualité de conducteur, pas l'élève au volant."
+   }
+  ],
+  "rule": "Conducteur = celui qui a la direction ou les commandes.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "conductor",
+    "fr": "conducteur"
+   },
+   {
+    "ca": "en pràctiques",
+    "fr": "en apprentissage"
+   }
+  ]
+ },
+ {
+  "id": "4714",
+  "verdict": "ok",
+  "correct": "Quand une ligne continue est collée à une ligne discontinue, tu ne tiens compte que de celle qui est de ton côté. Ici, la continue est côté de ta voie : tu ne peux pas la franchir pour dépasser.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Seule la ligne de ton côté compte ; l'autre s'adresse aux véhicules d'en face."
+   },
+   {
+    "option": 1,
+    "why": "La ligne discontinue est du côté de la voie d'en face : elle concerne les conducteurs qui viennent en sens inverse, pas toi."
+   }
+  ],
+  "rule": "Double ligne mixte : seule la ligne de ton côté compte.",
+  "theme": "marquage",
+  "terms": [
+   {
+    "ca": "línia contínua",
+    "fr": "ligne continue"
+   },
+   {
+    "ca": "línia discontínua",
+    "fr": "ligne discontinue"
+   },
+   {
+    "ca": "avançar",
+    "fr": "dépasser"
+   }
+  ]
+ }
+]

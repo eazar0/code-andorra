@@ -1,0 +1,280 @@
+[
+ {
+  "id": "1058",
+  "verdict": "ok",
+  "correct": "Le mot STOP peint sur la chaussée t'oblige à t'arrêter complètement à la ligne d'arrêt (ou juste avant la chaussée que tu abordes), puis à céder le passage aux véhicules qui y circulent.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La circulation interdite se signale par un panneau rond blanc bordé de rouge, pas par un marquage STOP au sol."
+   },
+   {
+    "option": 1,
+    "why": "Le sens interdit est un panneau rond rouge avec une barre blanche ; le marquage STOP ne t'interdit pas d'entrer, il t'oblige à t'arrêter."
+   }
+  ],
+  "rule": "STOP au sol = arrêt complet à la ligne, puis cède le passage.",
+  "theme": "marquage",
+  "terms": [
+   {
+    "ca": "parada",
+    "fr": "arrêt"
+   },
+   {
+    "ca": "intersecció",
+    "fr": "intersection, carrefour"
+   }
+  ]
+ },
+ {
+  "id": "1334",
+  "verdict": "ok",
+  "correct": "Panneau rond blanc avec un camion et une voiture, barré de traits noirs en diagonale : les traits noirs annoncent toujours la fin d'une interdiction. Ici, l'interdiction de dépasser pour les camions s'arrête.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "L'interdiction de dépasser pour les camions est un panneau rond bordé de rouge, sans traits noirs de fin."
+   },
+   {
+    "option": 2,
+    "why": "Ce panneau ne parle pas de circulation en parallèle : il lève seulement l'interdiction de dépasser faite aux camions."
+   }
+  ],
+  "rule": "Panneau blanc barré de traits noirs = fin d'interdiction.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "avançament",
+    "fr": "dépassement"
+   },
+   {
+    "ca": "fi de prohibició",
+    "fr": "fin d'interdiction"
+   }
+  ]
+ },
+ {
+  "id": "1573",
+  "verdict": "ok",
+  "correct": "Panneau rond bordé de rouge avec deux voitures et « 70 m » : tu ne dois pas rouler à moins de cette distance du véhicule qui te précède, sauf pour le dépasser.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "C'est l'inverse : le chiffre indique un écart minimum à respecter, pas un maximum."
+   },
+   {
+    "option": 2,
+    "why": "Le panneau n'oblige pas à rouler en file : il interdit seulement de suivre le véhicule de devant de plus près que la distance indiquée."
+   }
+  ],
+  "rule": "Bord rouge = interdiction : interdit de suivre plus près que la distance affichée.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "separació",
+    "fr": "écart, distance"
+   },
+   {
+    "ca": "filera",
+    "fr": "file"
+   }
+  ]
+ },
+ {
+  "id": "1230",
+  "verdict": "ok",
+  "correct": "Pour savoir si tu peux dépasser vite et sans danger, tu dois tenir compte de la vitesse de l'autre véhicule et de sa taille : plus il est long et rapide, plus le dépassement dure et demande de la place.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Aucune règle n'impose une largeur minimale de chaussée ni une cylindrée inférieure à la tienne pour dépasser."
+   },
+   {
+    "option": 1,
+    "why": "Le rapport de vitesse engagé par l'autre conducteur ne te concerne pas ; ce qui compte, c'est sa vitesse et ses dimensions."
+   }
+  ],
+  "rule": "Avant de dépasser : vitesse et dimensions du véhicule à dépasser.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "avançament",
+    "fr": "dépassement"
+   },
+   {
+    "ca": "marxa",
+    "fr": "rapport de vitesse (boîte)"
+   },
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   }
+  ]
+ },
+ {
+  "id": "1901",
+  "verdict": "ok",
+  "correct": "Hors agglomération, pour dépasser un deux-roues (moto, vélo), un piéton ou un animal, le code impose un écart latéral d'au moins un mètre et demi. Pour le respecter, tu peux empiéter en partie ou totalement sur la voie d'en face si elle est libre.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un écart « proportionnel à la vitesse et à la chaussée » vaut pour les autres véhicules ou en ville, pas pour un deux-roues hors agglomération."
+   },
+   {
+    "option": 2,
+    "why": "La règle fixe un minimum, pas un maximum : tu dois laisser au moins un mètre et demi."
+   }
+  ],
+  "rule": "Hors agglomération, deux-roues ou piéton : au moins 1,5 m d'écart latéral.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "separació lateral",
+    "fr": "écart latéral"
+   },
+   {
+    "ca": "carril",
+    "fr": "voie"
+   },
+   {
+    "ca": "fora de població",
+    "fr": "hors agglomération"
+   }
+  ]
+ },
+ {
+  "id": "1232",
+  "verdict": "ok",
+  "correct": "Pour tourner à droite, tu signales ta manœuvre à l'avance et tu te rapproches progressivement du bord droit de la chaussée : tu laisses ainsi le moins de place possible à quelqu'un qui voudrait passer à ta droite.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Se placer vers le centre de la chaussée, c'est la position pour tourner à gauche, pas à droite."
+   },
+   {
+    "option": 2,
+    "why": "Laisser passer les véhicules qui arrivent en face concerne le virage à gauche, où tu coupes leur trajectoire ; à droite, tu ne la coupes pas."
+   }
+  ],
+  "rule": "Tourner à droite : clignotant, puis serrer à droite progressivement.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "atansar-se",
+    "fr": "se rapprocher"
+   },
+   {
+    "ca": "vora",
+    "fr": "bord"
+   }
+  ]
+ },
+ {
+  "id": "1629",
+  "verdict": "fixed",
+  "correct": "Le panneau d'intersection ordinaire est un triangle de danger : il annonce un carrefour où s'applique la règle générale. Tu cèdes donc le passage aux véhicules qui arrivent par ta droite.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un carrefour « normal » n'est pas un carrefour où tu passes librement : la règle générale de priorité à droite s'y applique."
+   },
+   {
+    "option": 1,
+    "why": "Tu n'as pas à céder à tout le monde : seulement à ceux qui arrivent par ta droite."
+   }
+  ],
+  "rule": "Carrefour sans priorité signalée = priorité à droite.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   },
+   {
+    "ca": "encreuament",
+    "fr": "intersection, croisement"
+   }
+  ]
+ },
+ {
+  "id": "1561",
+  "verdict": "ok",
+  "correct": "Le losange jaune et blanc marque une route prioritaire ; quand il est barré d'une bande noire en diagonale, il annonce que ta route perd sa priorité aux prochains carrefours.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le début de route prioritaire est le losange jaune et blanc sans barre ; la barre noire annonce au contraire la fin."
+   },
+   {
+    "option": 2,
+    "why": "Avoir la priorité à tous les carrefours, c'est le sens du losange non barré ; ici, cette priorité s'arrête."
+   }
+  ],
+  "rule": "Losange jaune barré = fin de route prioritaire.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "cruïlla",
+    "fr": "carrefour"
+   },
+   {
+    "ca": "prioritat de pas",
+    "fr": "priorité de passage"
+   }
+  ]
+ },
+ {
+  "id": "1137",
+  "verdict": "ok",
+  "correct": "Les feux stop indiquent aux conducteurs derrière toi que tu actionnes le frein principal (la pédale). Ils s'allument quand tu appuies sur la pédale et s'éteignent quand tu la relâches.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Les feux stop ne peuvent pas anticiper ton freinage ni rester allumés après : ils suivent exactement la pédale."
+   },
+   {
+    "option": 2,
+    "why": "Le frein de stationnement n'allume pas les feux stop : ils ne signalent que l'action sur la pédale de frein."
+   }
+  ],
+  "rule": "Feu stop = pédale de frein enfoncée, ni avant ni après.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "pitjar",
+    "fr": "appuyer"
+   },
+   {
+    "ca": "fre d'estacionament",
+    "fr": "frein de stationnement"
+   }
+  ]
+ },
+ {
+  "id": "1463",
+  "verdict": "ok",
+  "correct": "Panneau rond bleu avec un pneu équipé de chaînes : rond bleu = obligation. Tu ne peux pas continuer sans chaînes ou autre équipement neige autorisé.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un danger se signale par un triangle bordé de rouge, pas par un rond bleu, et ce panneau n'est pas un simple conseil."
+   },
+   {
+    "option": 2,
+    "why": "L'interdiction est un rond bordé de rouge ; ici le fond bleu impose les chaînes au lieu de les interdire."
+   }
+  ],
+  "rule": "Rond bleu = obligation ; rond bordé de rouge = interdiction.",
+  "theme": "montagne-meteo",
+  "terms": [
+   {
+    "ca": "cadenes",
+    "fr": "chaînes"
+   },
+   {
+    "ca": "equipaments especials",
+    "fr": "équipements spéciaux (neige)"
+   }
+  ]
+ }
+]

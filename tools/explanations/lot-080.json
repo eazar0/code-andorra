@@ -1,0 +1,661 @@
+[
+ {
+  "id": "4178",
+  "verdict": "ok",
+  "correct": "Jeter un objet qui peut provoquer un incendi sur la route ou à côté est interdit par le code. Un mégot encore allumé peut enflammer la végétation au bord de la route.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Gêner les non-fumeurs n'est pas la raison : le problème, c'est l'interdiction et le risque de feu."
+   },
+   {
+    "option": 2,
+    "why": "Conduire d'une main concerne le fait de fumer, pas le fait de jeter la cigarette par la fenêtre."
+   }
+  ],
+  "rule": "Rien d'inflammable par la fenêtre : c'est interdit et ça peut mettre le feu.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "llençar",
+    "fr": "jeter"
+   },
+   {
+    "ca": "finestreta",
+    "fr": "vitre (de la portière)"
+   }
+  ]
+ },
+ {
+  "id": "4179",
+  "verdict": "ok",
+  "correct": "Quand ton attention est ailleurs, tu repères le danger plus tard. Ton temps de réaction s'allonge, donc tu freines plus tard et plus loin.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les feux de détresse servent à signaler un danger ou une panne, pas une distraction."
+   },
+   {
+    "option": 1,
+    "why": "Une distraction ne fait pas accélérer le véhicule ; son effet propre, c'est de réagir plus tard."
+   }
+  ],
+  "rule": "Distrait = réaction plus lente = distance d'arrêt plus longue.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "triga",
+    "fr": "met du temps, tarde"
+   }
+  ]
+ },
+ {
+  "id": "4180",
+  "verdict": "ok",
+  "correct": "Le LSD est un hallucinogène : il déforme ce que tu vois et ce que tu ressens. Avec des hallucinations, tu ne peux plus juger la route correctement.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La fatigue et le sommeil sont plutôt l'effet des substances qui ralentissent le cerveau, comme l'alcool ou les tranquillisants, pas du LSD."
+   },
+   {
+    "option": 2,
+    "why": "Se surestimer est l'effet typique de l'alcool ou des stimulants ; l'effet propre au LSD, ce sont les hallucinations."
+   }
+  ],
+  "rule": "LSD = hallucinogène = hallucinations.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "al·lucinacions",
+    "fr": "hallucinations"
+   }
+  ]
+ },
+ {
+  "id": "4181",
+  "verdict": "ok",
+  "correct": "Les anxiolytiques calment et ralentissent le système nerveux. Ils peuvent provoquer des moments de somnolence au volant.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Ils ne te protègent pas contre l'éblouissement ; certains médicaments rendent même plus sensible."
+   },
+   {
+    "option": 2,
+    "why": "Aucun médicament de ce type n'améliore la vue ; ils diminuent plutôt tes capacités."
+   }
+  ],
+  "rule": "Anxiolytique = risque de somnolence : lis la notice avant de conduire.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "somnolència",
+    "fr": "somnolence"
+   },
+   {
+    "ca": "enlluernament",
+    "fr": "éblouissement"
+   }
+  ]
+ },
+ {
+  "id": "4182",
+  "verdict": "ok",
+  "correct": "Une visière embuée te prive de visibilité, ce qui est très dangereux. Un bon casque doit donc être bien ventilé.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un casque doit toujours être attaché : non sanglé, il peut s'arracher au moindre choc."
+   },
+   {
+    "option": 1,
+    "why": "L'isolation du bruit n'est pas le critère de choix ; tu dois continuer à entendre la circulation."
+   }
+  ],
+  "rule": "Casque bien ventilé = visière sans buée = tu vois la route.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "casc",
+    "fr": "casque"
+   },
+   {
+    "ca": "s'enteli",
+    "fr": "s'embue"
+   },
+   {
+    "ca": "cordat",
+    "fr": "attaché, sanglé"
+   }
+  ]
+ },
+ {
+  "id": "4183",
+  "verdict": "ok",
+  "correct": "Ces leviers servent à régler le siège pour que tu atteignes bien le volant et les pédales. Une bonne position te permet de manœuvrer sans gêne.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le réglage du siège sert d'abord à ta distance aux commandes ; la ceinture a son propre réglage."
+   },
+   {
+    "option": 2,
+    "why": "Ce sont les leviers du siège conducteur : ils ne règlent pas le confort des places arrière."
+   }
+  ],
+  "rule": "Règle ton siège avant de démarrer : volant et pédales à bonne distance.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "palanques",
+    "fr": "leviers"
+   },
+   {
+    "ca": "seient",
+    "fr": "siège"
+   },
+   {
+    "ca": "comandaments",
+    "fr": "commandes"
+   }
+  ]
+ },
+ {
+  "id": "4184",
+  "verdict": "ok",
+  "correct": "La distance avec le véhicule de devant sert à pouvoir s'arrêter s'il freine brusquement. Ce risque existe sur toutes les routes, quel que soit leur état.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une chaussée en mauvais état demande plus de distance, mais l'obligation existe aussi sur une bonne route."
+   },
+   {
+    "option": 1,
+    "why": "Le nombre de sens de circulation ne change rien : on doit garder ses distances partout."
+   }
+  ],
+  "rule": "Distance de sécurité : partout, tout le temps.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "separació",
+    "fr": "distance, espace"
+   },
+   {
+    "ca": "calçades",
+    "fr": "chaussées"
+   }
+  ]
+ },
+ {
+  "id": "4185",
+  "verdict": "ok",
+  "correct": "Certains médicaments seulement altèrent la conduite : somnolence, réflexes plus lents, vision troublée. Lis la notice ou demande à ton médecin ou pharmacien.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les antidépresseurs ne sont pas les seuls : les anxiolytiques, certains antihistaminiques et d'autres peuvent aussi gêner."
+   },
+   {
+    "option": 1,
+    "why": "Tous les médicaments n'affectent pas la conduite ; beaucoup n'ont aucun effet sur elle."
+   }
+  ],
+  "rule": "Médicament = vérifie la notice avant de conduire.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "efectes secundaris",
+    "fr": "effets secondaires"
+   }
+  ]
+ },
+ {
+  "id": "4186",
+  "verdict": "ok",
+  "correct": "Sur route mouillée, les pneus accrochent moins et tu mets plus de distance à freiner. Tu dois ralentir et laisser plus d'espace devant toi.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La distance ne rend pas les pneus plus adhérents, et ralentir est justement indispensable sous la pluie."
+   },
+   {
+    "option": 1,
+    "why": "C'est l'inverse : plus tu vas vite, moins le pneu évacue l'eau et plus tu risques l'aquaplaning."
+   }
+  ],
+  "rule": "Pluie : moins d'adhérence, donc moins vite et plus loin.",
+  "theme": "montagne-meteo",
+  "terms": [
+   {
+    "ca": "adherència",
+    "fr": "adhérence"
+   },
+   {
+    "ca": "distància de frenada",
+    "fr": "distance de freinage"
+   }
+  ]
+ },
+ {
+  "id": "4187",
+  "verdict": "ok",
+  "correct": "En ville, le code andorran donne la priorité aux bus et aux autocars sur les autres véhicules, sauf face aux véhicules d'urgence. Les autres doivent ralentir, voire s'arrêter, pour les laisser repartir de leur arrêt.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La règle vaut pour tous les bus et autocars en zone urbaine, pas seulement pour le transport scolaire."
+   },
+   {
+    "option": 1,
+    "why": "Le code prévoit bien cette priorité en zone urbaine."
+   }
+  ],
+  "rule": "En ville, le bus passe avant toi (sauf urgences).",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "zones urbanes",
+    "fr": "zones urbaines, agglomération"
+   }
+  ]
+ },
+ {
+  "id": "4188",
+  "verdict": "fixed",
+  "correct": "Sur une route saturée, les autres ont besoin de temps pour te voir et te laisser une place. Mets ton clignotant bien à l'avance, puis change de voie en douceur.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "L'accotement n'est pas une voie de circulation : tu ne peux pas t'en servir pour changer de voie ou doubler la file."
+   },
+   {
+    "option": 2,
+    "why": "Une manœuvre brusque dans un trafic dense surprend les autres et provoque des accrochages."
+   }
+  ],
+  "rule": "Trafic dense : clignotant tôt, manœuvre progressive.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "voral",
+    "fr": "accotement, bas-côté"
+   },
+   {
+    "ca": "via saturada",
+    "fr": "route saturée, embouteillée"
+   }
+  ]
+ },
+ {
+  "id": "4189",
+  "verdict": "ok",
+  "correct": "En ville, les bus ont la priorité quand ils repartent de leur arrêt. Tu dois ralentir et même t'arrêter si nécessaire pour les laisser s'insérer.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "C'est justement en zone urbaine que le code impose de faciliter le départ des bus."
+   },
+   {
+    "option": 1,
+    "why": "Les voitures n'ont aucune priorité sur un bus qui quitte son arrêt en ville."
+   }
+  ],
+  "rule": "Un bus quitte son arrêt en ville : ralentis, arrête-toi s'il le faut.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "incorporar",
+    "fr": "s'insérer"
+   },
+   {
+    "ca": "aturar",
+    "fr": "arrêter"
+   }
+  ]
+ },
+ {
+  "id": "4190",
+  "verdict": "ok",
+  "correct": "Sans panneau ni feu, c'est la règle de base : tu cèdes le passage aux véhicules qui arrivent par ta droite.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les véhicules qui viennent de ta gauche, c'est à eux de te laisser passer : la priorité va à droite."
+   },
+   {
+    "option": 2,
+    "why": "Même sans signalisation, tu dois céder le passage : la priorité à droite s'applique."
+   }
+  ],
+  "rule": "Pas de signalisation = priorité à droite.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   }
+  ]
+ },
+ {
+  "id": "4191",
+  "verdict": "doubtful",
+  "correct": "Faire demi-tour dans un carrefour coupe plusieurs flux et surprend les autres : c'est interdit en principe. C'est permis seulement là où une signalisation l'autorise.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ce n'est pas interdit dans tous les cas : une signalisation peut autoriser un demi-tour à un endroit précis."
+   },
+   {
+    "option": 2,
+    "why": "Pouvoir tourner en une seule fois ne rend pas la manœuvre légale dans un carrefour."
+   }
+  ],
+  "rule": "Demi-tour dans un carrefour : non, sauf autorisation signalée.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "canvi de sentit",
+    "fr": "demi-tour"
+   },
+   {
+    "ca": "intersecció",
+    "fr": "intersection, carrefour"
+   }
+  ]
+ },
+ {
+  "id": "4192",
+  "verdict": "ok",
+  "correct": "Dans un rond-point, ceux qui y circulent déjà ont la priorité. Ceux qui veulent entrer doivent attendre.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une voie réservée à certains véhicules ne donne pas de priorité dans un carrefour."
+   },
+   {
+    "option": 2,
+    "why": "C'est l'inverse : la route revêtue a priorité sur celle qui ne l'est pas."
+   }
+  ],
+  "rule": "Rond-point : celui qui tourne dedans passe avant celui qui entre.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "rotonda",
+    "fr": "rond-point"
+   },
+   {
+    "ca": "sense pavimentar",
+    "fr": "non revêtue, en terre"
+   }
+  ]
+ },
+ {
+  "id": "4193",
+  "verdict": "ok",
+  "correct": "Sur route mouillée, un camion projette beaucoup d'eau. En le doublant, tu peux être soudain aveuglé : prépare tes essuie-glaces et reste prudent.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Aucune règle n'oblige à attendre une portion sèche ; il faut seulement redoubler de prudence."
+   },
+   {
+    "option": 2,
+    "why": "Pluie et projections d'eau réduisent la visibilité : il faut justement des précautions spéciales."
+   }
+  ],
+  "rule": "Doubler un camion sous la pluie : attention aux projections d'eau.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "esquitxades",
+    "fr": "éclaboussures, projections"
+   },
+   {
+    "ca": "avançar",
+    "fr": "dépasser"
+   }
+  ]
+ },
+ {
+  "id": "4194",
+  "verdict": "ok",
+  "correct": "Avec l'ABS, les roues ne se bloquent pas : tu peux freiner à fond et garder le contrôle de la direction. Sans ABS, freiner à fond bloque les roues et la voiture ne se dirige plus.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Sans ABS, garder la pression maximale bloque les roues et tu perds la direction."
+   },
+   {
+    "option": 2,
+    "why": "Avec l'ABS, c'est justement la bonne technique : appuie à fond et maintiens."
+   }
+  ],
+  "rule": "ABS : freine à fond et maintiens. Sans ABS : dose le freinage.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "trepitjar",
+    "fr": "appuyer (sur la pédale)"
+   }
+  ]
+ },
+ {
+  "id": "4196",
+  "verdict": "ok",
+  "correct": "L'essence dégage des vapeurs inflammables, et la moindre étincelle peut les enflammer. Coupe le moteur, les feux, les appareils électriques et n'utilise pas ton portable.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Ça ne suffit pas : il faut aussi éteindre les feux et les autres appareils électriques."
+   },
+   {
+    "option": 2,
+    "why": "Il faut aussi couper les autres appareils électriques et ne pas utiliser le téléphone portable."
+   }
+  ],
+  "rule": "À la pompe : moteur, feux, électricité et portable coupés.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "carregar combustible",
+    "fr": "faire le plein"
+   },
+   {
+    "ca": "aparells emissors",
+    "fr": "appareils émetteurs"
+   }
+  ]
+ },
+ {
+  "id": "4197",
+  "verdict": "ok",
+  "correct": "Plus le véhicule est lourd, plus le moteur doit forcer pour le faire avancer, donc il consomme plus.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Vitres fermées, la voiture est plus aérodynamique ; ce sont les vitres ouvertes qui peuvent augmenter la consommation."
+   },
+   {
+    "option": 2,
+    "why": "Des pneus lisses sont surtout dangereux (moins d'adhérence) ; ce n'est pas ce qui fait monter la consommation."
+   }
+  ],
+  "rule": "Plus de poids = plus de carburant.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "consum",
+    "fr": "consommation"
+   },
+   {
+    "ca": "dibuix",
+    "fr": "sculptures (du pneu)"
+   },
+   {
+    "ca": "carregat",
+    "fr": "chargé"
+   }
+  ]
+ },
+ {
+  "id": "4198",
+  "verdict": "ok",
+  "correct": "Selon le règlement andorran, le permis B ne donne droit à aucune autre catégorie. Chaque catégorie de permis s'obtient séparément.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le permis B ne donne pas automatiquement le droit de conduire des motos A1 : il faut le permis A1."
+   },
+   {
+    "option": 2,
+    "why": "Le permis B ne donne pas la catégorie E : les ensembles avec remorque lourde demandent un permis à part."
+   }
+  ],
+  "rule": "Permis B obtenu = permis B seulement.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "obtenció",
+    "fr": "obtention"
+   }
+  ]
+ },
+ {
+  "id": "4199",
+  "verdict": "ok",
+  "correct": "En Andorre, le permis B sert aux automobiles légères. Il ne couvre ni les motos ni les cyclomoteurs, qui ont leur propre permis.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Une moto de plus de 125 cc exige un permis moto (catégorie A ou A2), pas le B."
+   },
+   {
+    "option": 1,
+    "why": "En Andorre, les cyclomoteurs demandent leur propre permis : le B ne les couvre pas."
+   }
+  ],
+  "rule": "Permis B = voitures, pas de deux-roues.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "turismes",
+    "fr": "voitures de tourisme"
+   },
+   {
+    "ca": "ciclomotors",
+    "fr": "cyclomoteurs"
+   }
+  ]
+ },
+ {
+  "id": "4200",
+  "verdict": "ok",
+  "correct": "Le permis B est limité aux véhicules dont la masse maximale autorisée est inférieure à 3 500 kg. Au-delà, il faut un permis supérieur.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le permis B ne couvre pas un véhicule qui dépasse 3 500 kg : la limite est fixée par le règlement."
+   },
+   {
+    "option": 2,
+    "why": "L'ancienneté du permis ne change rien à la limite de masse du permis B."
+   }
+  ],
+  "rule": "Permis B : moins de 3 500 kg.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "antiguitat",
+    "fr": "ancienneté"
+   }
+  ]
+ },
+ {
+  "id": "4201",
+  "verdict": "ok",
+  "correct": "Ce triangle rouge avec une voiture renversée annonce des véhicules qui bloquent la chaussée après une panne ou un accident. Ralentis et prépare-toi à t'arrêter.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le panneau « esglaó lateral » signale une dénivellation sur le côté de la route, pas des véhicules sur la chaussée."
+   },
+   {
+    "option": 2,
+    "why": "Le panneau « paviment lliscant » montre une voiture qui dérape avec des traces sinueuses, pas une voiture renversée."
+   }
+  ],
+  "rule": "Voiture renversée dans un triangle = chaussée obstruée (accident, panne).",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "obstrucció",
+    "fr": "obstruction"
+   },
+   {
+    "ca": "esglaó",
+    "fr": "marche, dénivellation"
+   },
+   {
+    "ca": "lliscant",
+    "fr": "glissant"
+   }
+  ]
+ },
+ {
+  "id": "4202",
+  "verdict": "ok",
+  "correct": "La voiture renversée dans le triangle rouge annonce des véhicules immobilisés sur la chaussée, après une panne ou un accident.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La chaussée glissante a son propre panneau, avec une voiture qui dérape, pas une voiture renversée."
+   },
+   {
+    "option": 2,
+    "why": "Ce panneau ne parle pas du bord de la route : la dénivellation latérale a son propre panneau."
+   }
+  ],
+  "rule": "Voiture renversée = obstacle sur la chaussée devant toi.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   },
+   {
+    "ca": "bolcada",
+    "fr": "renversement, tonneau"
+   }
+  ]
+ },
+ {
+  "id": "4203",
+  "verdict": "ok",
+  "correct": "Le gyrophare jaune d'un tracteur ou d'un engin spécial signale un obstacle qui peut être dangereux. Il ne donne aucune priorité : redouble seulement de prudence.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Seuls les véhicules d'urgence, avec signaux lumineux et sonores, obtiennent la priorité ; le gyrophare jaune ne la donne jamais."
+   },
+   {
+    "option": 2,
+    "why": "Même allumé, le gyrophare jaune signale seulement un danger, il n'accorde pas la priorité."
+   }
+  ],
+  "rule": "Gyrophare jaune = danger signalé, pas priorité.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "llum rotatiu",
+    "fr": "gyrophare"
+   },
+   {
+    "ca": "vehicles especials",
+    "fr": "véhicules spéciaux, engins"
+   }
+  ]
+ }
+]

@@ -1,0 +1,709 @@
+[
+ {
+  "id": "4151",
+  "verdict": "ok",
+  "correct": "Le casque n'empêche pas tout, mais il amortit les chocs à la tête. Il diminue donc fortement le risque et la gravité des blessures crâniennes.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Faux : le casque a un effet réel et important sur les blessures à la tête."
+   },
+   {
+    "option": 1,
+    "why": "Aucun casque ne supprime totalement le risque : il le réduit, il ne l'élimine pas."
+   }
+  ],
+  "rule": "Casque : réduit fortement les blessures à la tête, sans les supprimer.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "lesions",
+    "fr": "blessures"
+   },
+   {
+    "ca": "cap",
+    "fr": "tête"
+   }
+  ]
+ },
+ {
+  "id": "4152",
+  "verdict": "ok",
+  "correct": "Le Codi autorise les cyclistes à rouler en colonne par deux, le plus à droite possible. Ils doivent passer en file indienne la nuit, sans visibilité ou quand ils forment des bouchons ; ici, aucune de ces conditions n'est réunie.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Les cyclistes utilisent l'accotement s'il est praticable, mais rien n'interdit la colonne par deux sur la chaussée dans ces conditions."
+   },
+   {
+    "option": 2,
+    "why": "La file indienne n'est obligatoire que la nuit, sans visibilité ou en cas de retenue de véhicules, pas toujours."
+   }
+  ],
+  "rule": "Vélos : par deux permis ; en file la nuit, sans visibilité ou s'ils bloquent la circulation.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "trams",
+    "fr": "tronçons"
+   },
+   {
+    "ca": "voral",
+    "fr": "accotement"
+   },
+   {
+    "ca": "en fila d’un",
+    "fr": "en file indienne"
+   }
+  ]
+ },
+ {
+  "id": "4153",
+  "verdict": "ok",
+  "correct": "En principe, le chargement ne doit pas dépasser le contour du véhicule vu d'en haut. Pour une voiture particulière, seul un léger dépassement vers l'arrière est toléré, jamais sur les côtés.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La limite de largeur totale de 2,55 m concerne les véhicules réservés au transport de marchandises, pas une voiture."
+   },
+   {
+    "option": 1,
+    "why": "Les 0,40 m par côté ne valent que pour une charge indivisible sur un véhicule de marchandises, pas pour une voiture."
+   }
+  ],
+  "rule": "Voiture : chargement débordant à l'arrière seulement, jamais sur les côtés.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "sobresortir",
+    "fr": "dépasser, déborder"
+   },
+   {
+    "ca": "ample",
+    "fr": "largeur"
+   },
+   {
+    "ca": "càrrega",
+    "fr": "chargement"
+   }
+  ]
+ },
+ {
+  "id": "4154",
+  "verdict": "ok",
+  "correct": "Le carrefour porte un quadrillage jaune et, de l'autre côté, la file de voitures est à l'arrêt. Même au vert, tu n'y entres pas si tu risques de rester bloqué au milieu et de gêner la circulation transversale.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le feu vert ne suffit pas : il est interdit d'entrer si tu ne peux pas dégager le carrefour."
+   },
+   {
+    "option": 1,
+    "why": "Le problème ici n'est pas les piétons mais le risque de rester bloqué dans le carrefour quadrillé."
+   }
+  ],
+  "rule": "Quadrillage jaune : n'entre que si la sortie est libre.",
+  "theme": "marquage",
+  "terms": [
+   {
+    "ca": "cruïlla",
+    "fr": "carrefour"
+   },
+   {
+    "ca": "penetrar",
+    "fr": "entrer, s'engager"
+   }
+  ]
+ },
+ {
+  "id": "4155",
+  "verdict": "ok",
+  "correct": "Même prioritaire ou au vert, tu ne dois pas t'engager si tu risques de rester arrêté au milieu du carrefour. Tu attends que la sortie soit dégagée pour ne pas bloquer ceux qui traversent.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le vert autorise à passer, pas à bloquer le carrefour : la saturation l'emporte."
+   },
+   {
+    "option": 2,
+    "why": "Accélérer ne crée pas de place : tu finirais coincé au milieu, en plus d'être dangereux."
+   }
+  ],
+  "rule": "Carrefour saturé : on attend, même au vert.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "saturada",
+    "fr": "encombrée, saturée"
+   },
+   {
+    "ca": "tancar el pas",
+    "fr": "bloquer le passage"
+   }
+  ]
+ },
+ {
+  "id": "4156",
+  "verdict": "ok",
+  "correct": "Une sonnerie inattendue peut surprendre et détourner ton attention, comme n'importe quel bruit soudain. Le simple fait que le téléphone soit allumé crée donc un risque.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Même sans vouloir répondre, la sonnerie peut te surprendre et te faire réagir."
+   },
+   {
+    "option": 1,
+    "why": "Faux : la sonnerie est justement un bruit qui peut distraire le conducteur."
+   }
+  ],
+  "rule": "",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "encès",
+    "fr": "allumé"
+   },
+   {
+    "ca": "soroll",
+    "fr": "bruit"
+   }
+  ]
+ },
+ {
+  "id": "4157",
+  "verdict": "ok",
+  "correct": "Téléphoner détourne l'attention et souvent une main du volant. Le conducteur dévie alors fréquemment de sa trajectoire sans s'en rendre compte.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "C'est l'inverse : au téléphone, on tient moins bien une vitesse régulière et adaptée."
+   },
+   {
+    "option": 2,
+    "why": "Le kit mains libres laisse les mains libres mais pas l'esprit : la conversation distrait quand même."
+   }
+  ],
+  "rule": "Au téléphone, même en mains libres, l'attention baisse.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "desviacions de trajectòria",
+    "fr": "écarts de trajectoire"
+   },
+   {
+    "ca": "mans lliures",
+    "fr": "mains libres"
+   }
+  ]
+ },
+ {
+  "id": "4158",
+  "verdict": "ok",
+  "correct": "Un véhicule à traction animale roule sur l'accotement s'il est praticable. S'il n'y en a pas, il roule à droite en n'occupant que la partie de chaussée strictement nécessaire.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Rouler au centre de la voie gênerait inutilement les autres : il doit se serrer à droite."
+   },
+   {
+    "option": 1,
+    "why": "L'absence d'accotement n'interdit pas de circuler : on utilise alors le bord droit de la chaussée."
+   }
+  ],
+  "rule": "Sans accotement : à droite, le minimum de chaussée.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "voral",
+    "fr": "accotement"
+   },
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   },
+   {
+    "ca": "part imprescindible",
+    "fr": "partie strictement nécessaire"
+   }
+  ]
+ },
+ {
+  "id": "4160",
+  "verdict": "ok",
+  "correct": "Une ligne continue qui sépare les deux sens interdit de rouler à sa gauche, car ce serait le sens inverse. Sur une route à sens unique, tout le trafic va dans le même sens : rouler à gauche de la ligne est donc permis.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Sur une route à double sens, la ligne continue interdit justement de passer à gauche, même pour dépasser."
+   },
+   {
+    "option": 2,
+    "why": "Trop absolu : en sens unique, rouler à gauche de la ligne continue est autorisé."
+   }
+  ],
+  "rule": "Ligne continue : on ne la franchit pas ; à sa gauche seulement en sens unique.",
+  "theme": "marquage",
+  "terms": [
+   {
+    "ca": "línia contínua",
+    "fr": "ligne continue"
+   },
+   {
+    "ca": "sentit únic",
+    "fr": "sens unique"
+   }
+  ]
+ },
+ {
+  "id": "4161",
+  "verdict": "ok",
+  "correct": "Le panneau triangulaire pointe en bas « cédez le passage » t'oblige à laisser passer tous les véhicules de la route que tu rejoins. Peu importe qu'ils arrivent de droite ou de gauche.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le cédez le passage ne se limite pas à un côté : ceux de droite sont aussi prioritaires."
+   },
+   {
+    "option": 2,
+    "why": "La priorité à droite ne s'applique qu'en l'absence de panneau ; ici tu cèdes aussi à gauche."
+   }
+  ],
+  "rule": "Cédez le passage : priorité à tous, des deux côtés.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   },
+   {
+    "ca": "s’aproximen",
+    "fr": "s'approchent"
+   }
+  ]
+ },
+ {
+  "id": "4162",
+  "verdict": "ok",
+  "correct": "Céder le passage, c'est ne pas gêner le prioritaire. Tu peux t'engager seulement si ta manœuvre ne l'oblige pas à freiner ou à dévier brusquement.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Céder n'impose pas l'arrêt systématique : tu t'arrêtes seulement si c'est nécessaire pour ne pas gêner."
+   },
+   {
+    "option": 1,
+    "why": "L'arrêt obligatoire, c'est le stop ; céder le passage n'oblige pas à s'arrêter à chaque fois."
+   }
+  ],
+  "rule": "Céder = ne pas obliger le prioritaire à freiner ou dévier.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "bruscament",
+    "fr": "brusquement"
+   },
+   {
+    "ca": "trajectòria",
+    "fr": "trajectoire"
+   }
+  ]
+ },
+ {
+  "id": "4163",
+  "verdict": "fixed",
+  "correct": "Refuser le test d’alcoolémie fait partie des cas où les agents peuvent immobiliser le véhicule, tout comme un résultat positif ou des signes d’ivresse.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Un résultat négatif ne justifie aucune immobilisation liée à l’alcool."
+   },
+   {
+    "option": 2,
+    "why": "Le mot « seulement » est faux : le refus du test permet aussi l’immobilisation, comme les signes d’ivresse."
+   }
+  ],
+  "rule": "Refus du test ou test positif : immobilisation possible.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "immobilitzar",
+    "fr": "immobiliser"
+   },
+   {
+    "ca": "es negui",
+    "fr": "refuse"
+   },
+   {
+    "ca": "prova d’alcoholèmia",
+    "fr": "test d'alcoolémie"
+   }
+  ]
+ },
+ {
+  "id": "4164",
+  "verdict": "ok",
+  "correct": "En sortant d'un chemin privé, tu es en position de non-priorité. Tu vérifies que tu peux t'insérer sans danger et tu cèdes le passage à tous les autres usagers.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Tu ne cèdes pas qu'aux véhicules de gauche : tu cèdes à tout le monde, des deux côtés."
+   },
+   {
+    "option": 1,
+    "why": "On signale une insertion avec le clignotant, pas avec les feux de détresse."
+   }
+  ],
+  "rule": "Sortie de propriété privée : tu cèdes à tous.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "camí privat",
+    "fr": "chemin privé"
+   },
+   {
+    "ca": "incorporació",
+    "fr": "insertion"
+   }
+  ]
+ },
+ {
+  "id": "4165",
+  "verdict": "ok",
+  "correct": "Sans panneau, la priorité à droite a une exception : la route goudronnée est prioritaire sur un chemin non goudronné. Le véhicule qui sort du chemin de terre doit donc te laisser passer.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Arriver par la droite ne suffit pas : venant d'un chemin non goudronné, il perd la priorité."
+   },
+   {
+    "option": 2,
+    "why": "La priorité à droite est la règle générale, mais l'exception chemin non goudronné s'applique ici."
+   }
+  ],
+  "rule": "Route goudronnée prioritaire sur chemin de terre.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "via sense pavimentar",
+    "fr": "chemin non revêtu"
+   },
+   {
+    "ca": "s’incorpora",
+    "fr": "s'insère"
+   }
+  ]
+ },
+ {
+  "id": "4166",
+  "verdict": "ok",
+  "correct": "Poussière ou fumée réduisent fortement la visibilité, même de jour. Tu dois alors allumer les antibrouillards avant ou les feux de croisement ou de route, pour voir et être vu.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le jour ne dispense pas : dès que la visibilité baisse fortement, l'éclairage est obligatoire."
+   },
+   {
+    "option": 1,
+    "why": "Les feux de position sont trop faibles : ils ne suffisent pas en visibilité réduite."
+   }
+  ],
+  "rule": "Visibilité réduite, même de jour : antibrouillard avant, croisement ou route.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "pols",
+    "fr": "poussière"
+   },
+   {
+    "ca": "fum",
+    "fr": "fumée"
+   },
+   {
+    "ca": "curt o llarg abast",
+    "fr": "croisement ou route"
+   }
+  ]
+ },
+ {
+  "id": "4168",
+  "verdict": "ok",
+  "correct": "En cas de choc par l'arrière, la tête part en arrière : plus l'appui-tête est proche, moins elle a d'élan. Il doit donc être le plus près possible, à 4 cm maximum.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Plus de 4 cm, c'est trop loin : la tête prendrait de l'élan avant de le toucher."
+   },
+   {
+    "option": 2,
+    "why": "Le confort ne compte pas ici : l'appui-tête se règle pour protéger la nuque."
+   }
+  ],
+  "rule": "Appui-tête : le plus près possible, 4 cm au plus.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "reposacaps",
+    "fr": "appui-tête"
+   }
+  ]
+ },
+ {
+  "id": "4169",
+  "verdict": "ok",
+  "correct": "La fatigue peut faire basculer dans le sommeil sans prévenir, à n'importe quel moment. Dès les premiers signes, il faut s'arrêter et se reposer.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La fatigue ne provoque pas un éblouissement constant ; ce n'est pas son effet typique."
+   },
+   {
+    "option": 2,
+    "why": "La fatigue n'équivaut pas automatiquement à un taux d'alcool précis ; ses effets varient selon la personne et la durée."
+   }
+  ],
+  "rule": "Fatigue : le sommeil peut tomber à tout moment, arrête-toi.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "son",
+    "fr": "sommeil"
+   },
+   {
+    "ca": "enlluernament",
+    "fr": "éblouissement"
+   },
+   {
+    "ca": "fatiga",
+    "fr": "fatigue"
+   }
+  ]
+ },
+ {
+  "id": "4170",
+  "verdict": "ok",
+  "correct": "Un moteur essence moderne chauffe plus vite en roulant doucement qu'au ralenti. Partir tout de suite, sans brusquer, réduit consommation et pollution.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Accélérer à fond moteur froid augmente la pollution, la consommation et l'usure."
+   },
+   {
+    "option": 2,
+    "why": "Laisser tourner au ralenti à l'arrêt pollue pour rien : le moteur chauffe mieux en roulant."
+   }
+  ],
+  "rule": "Moteur essence : on démarre et on part tout de suite, en douceur.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "arrencar el motor",
+    "fr": "démarrer le moteur"
+   },
+   {
+    "ca": "emissions contaminants",
+    "fr": "émissions polluantes"
+   }
+  ]
+ },
+ {
+  "id": "4171",
+  "verdict": "ok",
+  "correct": "La police peut faire souffler tout conducteur arrêté lors d'un contrôle préventif, même sans accident ni infraction. Tu ne peux pas refuser.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'accident est un des cas, mais pas le seul : contrôles préventifs, symptômes et infractions en font partie."
+   },
+   {
+    "option": 2,
+    "why": "Tous les conducteurs sont visés, y compris cyclistes et utilisateurs de VMP, pas seulement autos et cyclomoteurs."
+   }
+  ],
+  "rule": "Contrôle préventif : tout conducteur requis doit souffler.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "sotmetre’s",
+    "fr": "se soumettre"
+   },
+   {
+    "ca": "requerits",
+    "fr": "requis, sommés"
+   }
+  ]
+ },
+ {
+  "id": "4172",
+  "verdict": "fixed",
+  "correct": "Arrêté sur la chaussée ou l'accotement la nuit, tu dois rester visible. La loi impose de garder les feux de position allumés.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Éteindre tout rendrait ton véhicule invisible de nuit : la batterie passe après la sécurité."
+   },
+   {
+    "option": 1,
+    "why": "Les feux de position sont l'obligation ; les feux de détresse ne sont pas exigés « toujours »."
+   }
+  ],
+  "rule": "Immobilisé la nuit sur la chaussée ou l’accotement : feux de position allumés.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "ocàs",
+    "fr": "coucher du soleil"
+   },
+   {
+    "ca": "llums de posició",
+    "fr": "feux de position"
+   },
+   {
+    "ca": "llums d’emergència",
+    "fr": "feux de détresse"
+   }
+  ]
+ },
+ {
+  "id": "4173",
+  "verdict": "fixed",
+  "correct": "Quand il y a plusieurs voies dans ton sens hors agglomération, tu roules normalement sur la plus à droite. Les autres ne servent que si la circulation le justifie, sans gêner personne.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La voie centrale n’est pas la voie normale : on n’y circule pas par défaut."
+   },
+   {
+    "option": 2,
+    "why": "On ne choisit pas sa voie selon sa destination : la règle est de rester à droite."
+   }
+  ],
+  "rule": "Plusieurs voies dans ton sens : normalement celle de droite.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "carril",
+    "fr": "voie"
+   },
+   {
+    "ca": "vies interurbanes",
+    "fr": "routes hors agglomération"
+   }
+  ]
+ },
+ {
+  "id": "4174",
+  "verdict": "ok",
+  "correct": "Pour tourner à gauche, tu te places du côté où tu vas tourner. En sens unique, c'est le bord gauche de la chaussée.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le bord droit sert à tourner à droite ; pour tourner à gauche, tu couperais la route aux autres."
+   },
+   {
+    "option": 2,
+    "why": "La position n'est pas au choix : en sens unique, on serre à gauche pour tourner à gauche."
+   }
+  ],
+  "rule": "Sens unique : tourner à gauche depuis le bord gauche.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "vora",
+    "fr": "bord"
+   },
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   },
+   {
+    "ca": "canviar de direcció",
+    "fr": "changer de direction"
+   }
+  ]
+ },
+ {
+  "id": "4175",
+  "verdict": "ok",
+  "correct": "On dépasse normalement par la gauche. Exception : si le véhicule devant ralentit pour tourner à gauche, tu peux le dépasser par la droite.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'absence de stop ou de cédez le passage ne change rien au côté du dépassement."
+   },
+   {
+    "option": 2,
+    "why": "L'absence de route prioritaire ne permet pas de dépasser par la droite."
+   }
+  ],
+  "rule": "Par la droite : seulement si celui de devant tourne à gauche.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "avançar",
+    "fr": "dépasser"
+   },
+   {
+    "ca": "girar",
+    "fr": "tourner"
+   }
+  ]
+ },
+ {
+  "id": "4176",
+  "verdict": "ok",
+  "correct": "Les antibrouillards avant servent quand la météo ou l'environnement réduisent nettement la visibilité : brouillard, forte pluie, neige, fumée. La nuit seule ne justifie pas de les allumer.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La nuit par temps clair, on utilise croisement ou route, pas les antibrouillards."
+   },
+   {
+    "option": 2,
+    "why": "Ils ne sont pas un complément systématique de nuit : ils éblouiraient les autres sans raison."
+   }
+  ],
+  "rule": "Antibrouillard : seulement par visibilité nettement réduite.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "antiboira",
+    "fr": "antibrouillard"
+   },
+   {
+    "ca": "sensiblement",
+    "fr": "nettement"
+   }
+  ]
+ },
+ {
+  "id": "4177",
+  "verdict": "ok",
+  "correct": "À très basse vitesse en virage serré, la moto est peu stable et la roue avant braquée bloque facilement. Freiner avec l'avant peut la faire glisser et provoquer une chute : on utilise plutôt le frein arrière.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La basse vitesse rend justement la moto instable : il faut rester prudent."
+   },
+   {
+    "option": 2,
+    "why": "À basse vitesse, l'effet gyroscopique est faible ; le vrai danger ici est le frein avant."
+   }
+  ],
+  "rule": "Virage serré lent à moto : pas de frein avant.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "fre davanter",
+    "fr": "frein avant"
+   },
+   {
+    "ca": "caiguda",
+    "fr": "chute"
+   },
+   {
+    "ca": "gir molt tancat",
+    "fr": "virage très serré"
+   }
+  ]
+ }
+]

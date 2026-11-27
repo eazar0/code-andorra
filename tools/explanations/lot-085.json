@@ -1,0 +1,669 @@
+[
+ {
+  "id": "4307",
+  "verdict": "ok",
+  "correct": "Le panneau « ZONA 30 » signale une zone aménagée d'abord pour les piétons : les véhicules y roulent à 30 km/h au plus et les piétons ont la priorité.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Dans une zone 30, les voitures passent après les piétons, elles n'ont aucune priorité particulière."
+   },
+   {
+    "option": 2,
+    "why": "Les deux-roues sont des véhicules comme les autres dans la zone 30 : ils cèdent aussi le passage aux piétons."
+   }
+  ],
+  "rule": "Zone 30 = 30 km/h maximum et priorité aux piétons.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "vianants",
+    "fr": "piétons"
+   },
+   {
+    "ca": "preferència de pas",
+    "fr": "priorité de passage"
+   }
+  ]
+ },
+ {
+  "id": "4308",
+  "verdict": "ok",
+  "correct": "Le giratoire permet de faire demi-tour sans danger : tu en fais le tour complet et tu ressors par la branche d'où tu viens. Aucun panneau spécial n'est nécessaire.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Faire demi-tour juste avant d'entrer dans le giratoire, c'est manœuvrer dans une intersection, ce qui est interdit."
+   },
+   {
+    "option": 1,
+    "why": "Pas besoin d'un panneau de demi-tour : le giratoire lui-même permet de revenir en arrière en en faisant le tour."
+   }
+  ],
+  "rule": "Pour faire demi-tour, utilise le giratoire : fais-en le tour complet.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "canvi de sentit",
+    "fr": "demi-tour"
+   },
+   {
+    "ca": "rotonda",
+    "fr": "giratoire"
+   }
+  ]
+ },
+ {
+  "id": "4309",
+  "verdict": "ok",
+  "correct": "Programmer un GPS demande de regarder l'écran et d'utiliser les mains : pendant ce temps tu ne surveilles plus la route. Règle-le avant de partir ou arrête-toi.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Même à vitesse modérée, quelques secondes les yeux sur l'écran suffisent à rater un danger."
+   },
+   {
+    "option": 1,
+    "why": "Le GPS aide à se guider, mais le manipuler en roulant détourne ton regard et ton attention."
+   }
+  ],
+  "rule": "Le GPS se programme à l'arrêt, jamais en roulant.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "mentre es condueix",
+    "fr": "pendant qu'on conduit"
+   }
+  ]
+ },
+ {
+  "id": "4310",
+  "verdict": "ok",
+  "correct": "Sur un véhicule de moins d'un mètre de large, comme une moto, le chargement ne doit jamais dépasser vers l'avant. Il peut seulement dépasser un peu sur les côtés et à l'arrière.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "0,50 m, c'est la limite de dépassement sur chaque côté (à partir de l'axe du véhicule), pas vers l'avant."
+   },
+   {
+    "option": 1,
+    "why": "0,25 m, c'est le dépassement maximal autorisé vers l'arrière, pas vers l'avant."
+   }
+  ],
+  "rule": "Moto : rien devant, 0,25 m maximum derrière, 0,50 m maximum de chaque côté de l'axe.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "càrrega",
+    "fr": "chargement"
+   },
+   {
+    "ca": "sobresortir",
+    "fr": "dépasser (du véhicule)"
+   },
+   {
+    "ca": "part davantera",
+    "fr": "avant"
+   }
+  ]
+ },
+ {
+  "id": "4311",
+  "verdict": "ok",
+  "correct": "Le panneau bleu « TAXI » indique l'emplacement réservé à l'arrêt et au stationnement des taxis, libres ou en service. Le chiffre donne le nombre total de places réservées.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le panneau n'affiche aucun prix : les tarifs ne sont pas indiqués par la signalisation routière."
+   },
+   {
+    "option": 1,
+    "why": "Le chiffre ne concerne pas les passagers, il compte les places réservées aux taxis."
+   }
+  ],
+  "rule": "Chiffre sous « TAXI » = nombre de places réservées aux taxis.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "espais reservats",
+    "fr": "places réservées"
+   },
+   {
+    "ca": "estacionament",
+    "fr": "stationnement"
+   }
+  ]
+ },
+ {
+  "id": "4312",
+  "verdict": "fixed",
+  "correct": "Règle tes rétroviseurs avant de partir, voiture arrêtée sur une chaussée en ligne droite : le réglage est précis et, une fois en route, tu gardes toute ton attention pour la conduite.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Ce n'est pas pareil : régler en roulant te fait quitter la route des yeux et lâcher une main."
+   },
+   {
+    "option": 2,
+    "why": "En mouvement, tu ne vois pas mieux, tu es surtout distrait au moment où tu dois surveiller la circulation."
+   }
+  ],
+  "rule": "Siège, rétroviseurs, ceinture : tout se règle à l'arrêt, avant de démarrer.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "miralls",
+    "fr": "rétroviseurs"
+   },
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   }
+  ]
+ },
+ {
+  "id": "4313",
+  "verdict": "ok",
+  "correct": "Mal utiliser des médicaments (mauvaise dose, mélange, alcool…) peut diminuer tes réflexes, ta vue ou ta vigilance : globalement, cela augmente le risque d'accident.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La somnolence est un effet possible de certains médicaments, mais pas le seul ; la réponse attendue est la conséquence générale, le risque d'accident."
+   },
+   {
+    "option": 2,
+    "why": "Les allergies ne sont pas la conséquence de conduite visée ici : la question porte sur la sécurité au volant."
+   }
+  ],
+  "rule": "Médicament mal utilisé = risque d'accident accru.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "mal ús",
+    "fr": "mauvais usage"
+   },
+   {
+    "ca": "somnolència",
+    "fr": "somnolence"
+   }
+  ]
+ },
+ {
+  "id": "4314",
+  "verdict": "ok",
+  "correct": "Ce panneau bleu indique que la voie centrale n'est utilisable qu'à 70 km/h minimum. Mais même si tu roules plus vite, tu dois rester sur la voie de droite quand la circulation le permet.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Tu ne choisis pas librement : la règle générale impose de circuler sur la voie la plus à droite."
+   },
+   {
+    "option": 1,
+    "why": "La voie centrale fixe seulement une vitesse minimale pour qui l'emprunte ; elle n'oblige pas les véhicules rapides à y rouler, la voie de droite reste la règle."
+   }
+  ],
+  "rule": "Voie avec vitesse minimale : réservée aux plus rapides, mais tu restes à droite si tu peux.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "carril",
+    "fr": "voie"
+   }
+  ]
+ },
+ {
+  "id": "4315",
+  "verdict": "ok",
+  "correct": "Le triangle avec une croix au trait vertical épais t'annonce une intersection où ta route est prioritaire : tu n'as à céder le passage à personne, mais reste prudent.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ce sont les véhicules qui arrivent des rues latérales qui doivent te céder le passage, pas l'inverse."
+   },
+   {
+    "option": 1,
+    "why": "La priorité à droite ne s'applique pas ici : le panneau rend ta voie prioritaire sur les voies transversales."
+   }
+  ],
+  "rule": "Trait épais dans le triangle = ta route est prioritaire.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   },
+   {
+    "ca": "s'incorporen",
+    "fr": "s'insèrent"
+   }
+  ]
+ },
+ {
+  "id": "4316",
+  "verdict": "ok",
+  "correct": "Sur une moto, le frein avant se commande par le levier à droite du guidon, avec la main droite. Le frein arrière se commande au pied.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le levier à gauche du guidon, c'est l'embrayage, pas le frein avant."
+   },
+   {
+    "option": 1,
+    "why": "Le pied gauche commande le sélecteur de vitesses ; le frein au pied, c'est le frein arrière, à droite."
+   }
+  ],
+  "rule": "Moto : main droite = frein avant, pied = frein arrière, main gauche = embrayage.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "fre",
+    "fr": "frein"
+   },
+   {
+    "ca": "manillar",
+    "fr": "guidon"
+   }
+  ]
+ },
+ {
+  "id": "4317",
+  "verdict": "fixed",
+  "correct": "Un panneau de vitesse sur fond jaune est un panneau temporaire, typique des zones de travaux : il fixe la vitesse maximale dans ce tronçon.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le cercle rouge fixe une vitesse à ne pas dépasser ; il ne t'oblige pas à rouler à 100 km/h."
+   },
+   {
+    "option": 2,
+    "why": "Une sortie s'annonce par un panneau d'indication, pas par un disque à bord rouge."
+   }
+  ],
+  "rule": "Fond jaune = signalisation temporaire (travaux), elle prime sur la signalisation habituelle.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "tram d'obres",
+    "fr": "tronçon en travaux"
+   }
+  ]
+ },
+ {
+  "id": "4318",
+  "verdict": "ok",
+  "correct": "Ce panneau en forme de flèche indique la direction à suivre pour rejoindre une voie cyclable ; le chiffre donne la distance ou le repère de l'itinéraire.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le symbole et le texte « via ciclista » visent les vélos, pas tous les deux-roues comme les motos."
+   },
+   {
+    "option": 2,
+    "why": "Une interdiction se signale par un disque à bord rouge ; ici c'est un panneau blanc d'indication."
+   }
+  ],
+  "rule": "Panneau-flèche blanc = indication de direction, jamais une interdiction.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "via ciclista",
+    "fr": "voie cyclable"
+   }
+  ]
+ },
+ {
+  "id": "4319",
+  "verdict": "ok",
+  "correct": "Pour bien voir et être vu, ton éclairage doit être bien réglé, fonctionner et être en bon état (ampoules, optiques propres). Ces vérifications simples sont à ta charge.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le réglage seul ne suffit pas : une ampoule grillée ou une optique sale rend l'éclairage inefficace."
+   },
+   {
+    "option": 1,
+    "why": "Le garage n'est pas le seul responsable : le conducteur doit lui-même vérifier régulièrement que ses feux fonctionnent."
+   }
+  ],
+  "rule": "Éclairage : réglage + fonctionnement + état.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "enllumenat",
+    "fr": "éclairage"
+   },
+   {
+    "ca": "regulació",
+    "fr": "réglage"
+   }
+  ]
+ },
+ {
+  "id": "4320",
+  "verdict": "ok",
+  "correct": "Le panneau d'interdiction de dépasser supprime l'obligation de laisser un espace pour être dépassé. Il reste la distance de sécurité de base : pouvoir t'arrêter sans heurter la moto si elle freine brusquement.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Laisser la place pour être dépassé n'est pas exigé là où le dépassement est interdit, comme l'indique le panneau."
+   },
+   {
+    "option": 2,
+    "why": "La loi ne fixe pas de distance en mètres : la distance dépend de la vitesse, de la météo et de l'adhérence."
+   }
+  ],
+  "rule": "Distance de sécurité = pouvoir s'arrêter si celui de devant freine fort.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "separació",
+    "fr": "distance (intervalle)"
+   },
+   {
+    "ca": "frenar bruscament",
+    "fr": "freiner brusquement"
+   }
+  ]
+ },
+ {
+  "id": "4321",
+  "verdict": "ok",
+  "correct": "Les accélérations inutiles font monter le moteur dans les tours et produisent un bruit gênant : conduis en souplesse, sans forcer le moteur.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Rouler sur les rapports les plus bas fait tourner le moteur plus vite, donc plus de bruit."
+   },
+   {
+    "option": 2,
+    "why": "Un échappement libre (sans silencieux) est bruyant et interdit."
+   }
+  ],
+  "rule": "Moins de bruit : conduite souple, pas de coups d'accélérateur.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "escapament",
+    "fr": "échappement"
+   },
+   {
+    "ca": "accelerades",
+    "fr": "coups d'accélérateur"
+   },
+   {
+    "ca": "relació de marxes",
+    "fr": "rapport de vitesse"
+   }
+  ]
+ },
+ {
+  "id": "4322",
+  "verdict": "fixed",
+  "correct": "En Andorre, la vitesse maximale sur une route générale est de 90 km/h, sauf panneau contraire. Un pick-up n'a pas de limite plus élevée.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "100 km/h dépasse la limite générale de 90 km/h fixée pour les routes générales."
+   },
+   {
+    "option": 2,
+    "why": "110 km/h n'existe pas comme limite générale en Andorre ; c'est bien au-dessus des 90 km/h autorisés."
+   }
+  ],
+  "rule": "Andorre : 90 km/h sur route générale, 60 sur route secondaire, 50 en ville.",
+  "theme": "vitesse",
+  "terms": [
+   {
+    "ca": "carretera general",
+    "fr": "route générale (principale)"
+   }
+  ]
+ },
+ {
+  "id": "4323",
+  "verdict": "ok",
+  "correct": "Un véhicule qui dépasse les niveaux de gaz, de fumée ou de bruit autorisés peut être immobilisé par les agents, quel que soit son âge ou la route utilisée.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le type de route ne change rien : l'immobilisation est possible partout."
+   },
+   {
+    "option": 2,
+    "why": "Un véhicule ancien doit lui aussi respecter les limites de son type ; son âge ne le protège pas."
+   }
+  ],
+  "rule": "Trop de fumée ou de bruit = immobilisation possible.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "immobilitzar",
+    "fr": "immobiliser"
+   },
+   {
+    "ca": "fum",
+    "fr": "fumée"
+   }
+  ]
+ },
+ {
+  "id": "4324",
+  "verdict": "ok",
+  "correct": "Brouillard, pluie ou neige t'obligent à rester très concentré pour voir et garder le contrôle : cet effort constant fatigue plus vite, de jour comme de nuit.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Au contraire, ces conditions demandent beaucoup plus d'attention, et c'est justement ce qui fatigue."
+   },
+   {
+    "option": 2,
+    "why": "La nuit aggrave la fatigue, mais le mauvais temps fatigue déjà en plein jour."
+   }
+  ],
+  "rule": "Mauvais temps = fatigue plus rapide : fais des pauses plus souvent.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "boira",
+    "fr": "brouillard"
+   },
+   {
+    "ca": "neu",
+    "fr": "neige"
+   }
+  ]
+ },
+ {
+  "id": "4325",
+  "verdict": "ok",
+  "correct": "L'ABS empêche les roues de se bloquer lors d'un freinage fort : tu peux ainsi garder la direction et éviter le dérapage.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le servofrein réduit l'effort à mettre sur la pédale, il n'empêche pas les roues de se bloquer."
+   },
+   {
+    "option": 1,
+    "why": "La transmission intégrale répartit la motricité à l'accélération ; elle n'agit pas sur le blocage au freinage."
+   }
+  ],
+  "rule": "ABS = antiblocage des roues au freinage.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "bloqueig de les rodes",
+    "fr": "blocage des roues"
+   },
+   {
+    "ca": "servofrè",
+    "fr": "servofrein"
+   },
+   {
+    "ca": "tracció total",
+    "fr": "transmission intégrale"
+   }
+  ]
+ },
+ {
+  "id": "4326",
+  "verdict": "fixed",
+  "correct": "Les panneaux à message variable peuvent donner des ordres à respecter (vitesse, fermeture de voie…) en plus d'avertir de dangers ou d'informer. Leur message obligatoire vaut comme un panneau classique.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Ils ne servent pas qu'à avertir : ils peuvent aussi imposer des limitations ou des interdictions."
+   },
+   {
+    "option": 2,
+    "why": "Ils ne sont pas seulement informatifs : certains messages, comme une limitation de vitesse ou une fermeture de voie, doivent être respectés."
+   }
+  ],
+  "rule": "Panneau à message variable : son ordre est aussi obligatoire qu'un panneau fixe.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "panells de missatge variable",
+    "fr": "panneaux à message variable"
+   },
+   {
+    "ca": "d'obligat compliment",
+    "fr": "obligatoire"
+   }
+  ]
+ },
+ {
+  "id": "4327",
+  "verdict": "fixed",
+  "correct": "L'air doit pouvoir passer : avant d'insuffler, dégage la bouche du blessé (objets, vomissements) et bascule doucement sa tête en arrière pour ouvrir les voies respiratoires.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Pincer le nez se fait au moment d'insuffler, une fois les voies respiratoires libérées, pas en premier."
+   },
+   {
+    "option": 2,
+    "why": "Ce n'est pas la première étape : pour le bouche-à-bouche, le blessé est allongé sur le dos et il faut d'abord libérer ses voies respiratoires."
+   }
+  ],
+  "rule": "Avant de ventiler : libérer et ouvrir les voies respiratoires.",
+  "theme": "accidents",
+  "terms": [
+   {
+    "ca": "ferit",
+    "fr": "blessé"
+   },
+   {
+    "ca": "vies respiratòries",
+    "fr": "voies respiratoires"
+   }
+  ]
+ },
+ {
+  "id": "4328",
+  "verdict": "ok",
+  "correct": "La sécurité passive limite les blessures quand l'accident arrive (ceinture, airbag) ; la sécurité active aide à éviter l'accident (freins, ABS, pneus).",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La conduite efficiente concerne l'économie de carburant, pas la protection des occupants."
+   },
+   {
+    "option": 1,
+    "why": "La sécurité active sert à éviter l'accident ; la ceinture et l'airbag n'agissent qu'au moment du choc."
+   }
+  ],
+  "rule": "Active = éviter l'accident ; passive = réduire ses conséquences.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "coixins de seguretat",
+    "fr": "airbags"
+   },
+   {
+    "ca": "cinturons de seguretat",
+    "fr": "ceintures de sécurité"
+   }
+  ]
+ },
+ {
+  "id": "4329",
+  "verdict": "ok",
+  "correct": "L'airbag complète la ceinture, il ne la remplace pas : sans ceinture, tu peux être projeté contre l'airbag et te blesser gravement. La ceinture est obligatoire en ville comme hors agglomération.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'airbag est conçu pour fonctionner avec la ceinture ; il ne dispense jamais de la boucler."
+   },
+   {
+    "option": 2,
+    "why": "La ceinture est obligatoire sur toutes les routes, en zone urbaine comme interurbaine."
+   }
+  ],
+  "rule": "Ceinture toujours, airbag ou pas, ville ou route.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "cordat",
+    "fr": "bouclé"
+   },
+   {
+    "ca": "fora de poblat",
+    "fr": "hors agglomération"
+   }
+  ]
+ },
+ {
+  "id": "4330",
+  "verdict": "ok",
+  "correct": "Un repas copieux mobilise l'organisme pour la digestion, ce qui provoque de la somnolence. Avant de conduire, mange léger.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un gros repas a plutôt un effet de lourdeur et d'endormissement, pas de nervosité."
+   },
+   {
+    "option": 2,
+    "why": "L'« effet rebond » désigne une réaction après certaines substances (médicaments, stimulants), pas l'effet d'un repas."
+   }
+  ],
+  "rule": "Repas lourd = risque de somnolence au volant.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "menjars copiosos",
+    "fr": "repas copieux"
+   },
+   {
+    "ca": "somnolència",
+    "fr": "somnolence"
+   }
+  ]
+ },
+ {
+  "id": "4331",
+  "verdict": "ok",
+  "correct": "Le disque d'interdiction de stationner placé dans un panneau carré à bord rouge signale une zone de stationnement à durée limitée : tu peux t'y garer, mais en indiquant ton heure d'arrivée et en respectant la durée prévue.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'interdiction simple, c'est le disque seul ; dans un panneau de zone, il signale une limitation de durée, pas une interdiction totale."
+   },
+   {
+    "option": 2,
+    "why": "Une entrée de garage (gual) se signale par une plaque spécifique devant l'accès, pas par ce panneau de zone."
+   }
+  ],
+  "rule": "Disque « stationnement interdit » encadré = zone de stationnement limité.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "estacionament limitat",
+    "fr": "stationnement limité"
+   },
+   {
+    "ca": "gual",
+    "fr": "entrée de garage (bateau)"
+   }
+  ]
+ }
+]

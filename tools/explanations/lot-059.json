@@ -1,0 +1,685 @@
+[
+ {
+  "id": "3626",
+  "verdict": "ok",
+  "correct": "Le code liste des lieux précis où l'arrêt et le stationnement sont interdits, puis ajoute une règle générale : partout où ton véhicule créerait un danger ou gênerait piétons et véhicules.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Pour un passage piéton, la zone interdite s'étend à 2 m de ses extrémités, pas à 8 m."
+   },
+   {
+    "option": 1,
+    "why": "Près des carrefours, la distance prévue par le code andorran est de 5 m, pas de 8 m."
+   }
+  ],
+  "rule": "Arrêt et stationnement interdits partout où tu crées un danger ou une gêne.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "parada",
+    "fr": "arrêt"
+   },
+   {
+    "ca": "encreuament",
+    "fr": "croisement, carrefour"
+   },
+   {
+    "ca": "pertorbar",
+    "fr": "gêner, perturber"
+   }
+  ]
+ },
+ {
+  "id": "3627",
+  "verdict": "ok",
+  "correct": "Un feu rouge clignotant, seul ou deux en alternance, interdit le passage pendant un temps : tu t'arrêtes, comme devant un feu rouge fixe, jusqu'à ce qu'il s'éteigne.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ralentir ne suffit pas : le passage est interdit, il faut s'arrêter."
+   },
+   {
+    "option": 1,
+    "why": "Passer avec prudence, c'est le sens du feu orange clignotant, pas du rouge clignotant."
+   }
+  ],
+  "rule": "Rouge clignotant = interdiction temporaire de passer.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "intermitent",
+    "fr": "clignotant"
+   },
+   {
+    "ca": "prohibir el pas",
+    "fr": "interdire le passage"
+   }
+  ]
+ },
+ {
+  "id": "3628",
+  "verdict": "ok",
+  "correct": "Ces feux rouges clignotants sont placés à des endroits précis : passage à niveau, pont mobile, bac, sortie de véhicules de pompiers ou passage d'un avion volant bas.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les travaux ne font pas partie des cas prévus pour ce feu ; ils ont leur propre signalisation."
+   },
+   {
+    "option": 1,
+    "why": "Un accident n'est pas un des cas où l'on installe ce type de feu."
+   }
+  ],
+  "rule": "Rouge clignotant : passage à niveau, pont mobile, sortie de pompiers, avion à basse altitude.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "extinció d'incendis",
+    "fr": "lutte contre les incendies (pompiers)"
+   },
+   {
+    "ca": "sortida",
+    "fr": "sortie"
+   }
+  ]
+ },
+ {
+  "id": "3629",
+  "verdict": "ok",
+  "correct": "Sans panneau qui fixe une autre limite, le code andorran limite les routes secondaires à 60 km/h ; c'est le cas de cette route étroite de montagne.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "80 km/h n'est la limite générale d'aucun type de route en Andorre."
+   },
+   {
+    "option": 1,
+    "why": "90 km/h, c'est la limite des routes générales, pas des secondaires."
+   }
+  ],
+  "rule": "Andorre : 90 km/h route générale, 60 km/h route secondaire, 50 km/h en zone urbaine.",
+  "theme": "vitesse",
+  "terms": [
+   {
+    "ca": "carretera secundària",
+    "fr": "route secondaire (communale)"
+   },
+   {
+    "ca": "turisme",
+    "fr": "voiture particulière"
+   }
+  ]
+ },
+ {
+  "id": "3630",
+  "verdict": "ok",
+  "correct": "Ce panneau, une croix rouge et blanche (croix de Saint-André) avec un chevron en dessous, signale un danger : un passage à niveau tout proche.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les interdictions sont des panneaux ronds à bord rouge, pas une croix."
+   },
+   {
+    "option": 1,
+    "why": "Les obligations sont des panneaux ronds bleus, rien à voir avec cette croix."
+   }
+  ],
+  "rule": "Croix de Saint-André = danger de passage à niveau sans barrières.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "perill",
+    "fr": "danger"
+   }
+  ]
+ },
+ {
+  "id": "3631",
+  "verdict": "ok",
+  "correct": "La croix de Saint-André signale un passage à niveau sans barrières tout proche ; le chevron ajouté en dessous indique qu'il y a plus d'une voie ferrée.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Pour une seule voie ferrée, la croix est simple, sans le chevron en dessous."
+   },
+   {
+    "option": 1,
+    "why": "Ce panneau concerne seulement les passages sans barrières ; ceux avec barrières ont un autre panneau."
+   }
+  ],
+  "rule": "Croix simple = une voie ; croix + chevron = plusieurs voies ferrées.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "pas de nivell",
+    "fr": "passage à niveau"
+   },
+   {
+    "ca": "via fèrria",
+    "fr": "voie ferrée"
+   },
+   {
+    "ca": "barreres",
+    "fr": "barrières"
+   }
+  ]
+ },
+ {
+  "id": "3632",
+  "verdict": "ok",
+  "correct": "Sans signalisation particulière, les véhicules déjà dans l'anneau du giratoire sont prioritaires sur ceux qui veulent y entrer.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "C'est l'inverse : ceux qui arrivent par ta gauche sont déjà dans le giratoire, tu dois les laisser passer."
+   }
+  ],
+  "rule": "Giratoire : priorité à ceux qui sont dedans.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "rotonda",
+    "fr": "giratoire, rond-point"
+   },
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   }
+  ]
+ },
+ {
+  "id": "3633",
+  "verdict": "fixed",
+  "correct": "Ce panneau bleu montre un grand « P » et une personne assise à une table : il indique une aire de repos où tu peux t'arrêter et te détendre.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'auberge de jeunesse a son propre pictogramme, sans ce « P » de parking."
+   },
+   {
+    "option": 1,
+    "why": "L'aire de pique-nique a un autre panneau ; le grand « P » avec une personne assise désigne l'aire de repos."
+   }
+  ],
+  "rule": "",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "àrea de descans",
+    "fr": "aire de repos"
+   },
+   {
+    "ca": "alberg de joventut",
+    "fr": "auberge de jeunesse"
+   }
+  ]
+ },
+ {
+  "id": "3634",
+  "verdict": "ok",
+  "correct": "Le stress occupe ton esprit et te rend nerveux : ton attention se disperse et les distractions au volant augmentent.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le stress ne réduit pas les erreurs ; il en fait commettre davantage."
+   },
+   {
+    "option": 1,
+    "why": "Les décisions prises sous stress sont parfois plus rapides mais moins réfléchies, donc avec plus d'erreurs."
+   }
+  ],
+  "rule": "Stress = plus de distractions, plus d'erreurs.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "estrès",
+    "fr": "stress"
+   },
+   {
+    "ca": "al volant",
+    "fr": "au volant"
+   }
+  ]
+ },
+ {
+  "id": "3635",
+  "verdict": "ok",
+  "correct": "Stressé, tu deviens impatient et tu prends plus de risques : ta conduite devient plus imprudente.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "C'est l'inverse : le stress pousse à prendre plus de risques, pas moins."
+   },
+   {
+    "option": 1,
+    "why": "Le stress dégrade la conduite ; il ne la rend jamais plus sûre."
+   }
+  ],
+  "rule": "",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "temerària",
+    "fr": "imprudente, téméraire"
+   }
+  ]
+ },
+ {
+  "id": "3636",
+  "verdict": "ok",
+  "correct": "Le stress rend irritable : le conducteur supporte moins les autres et devient plus agressif envers eux.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Sous stress, on prend plus de risques, pas moins."
+   },
+   {
+    "option": 1,
+    "why": "Le stress pousse plutôt à négliger la signalisation qu'à mieux la respecter."
+   }
+  ],
+  "rule": "Stress = agressivité, impatience et prise de risques.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "hostil",
+    "fr": "hostile, agressif"
+   },
+   {
+    "ca": "usuaris",
+    "fr": "usagers (de la route)"
+   }
+  ]
+ },
+ {
+  "id": "3637",
+  "verdict": "ok",
+  "correct": "Le motard n'a pas de carrosserie : en cas de chute, seuls ses vêtements le protègent des chocs et du frottement sur le bitume.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'esthétique n'a aucune importance ; ce qui compte, c'est la protection."
+   },
+   {
+    "option": 1,
+    "why": "Les couleurs foncées te rendent moins visible ; mieux vaut des couleurs claires ou des éléments réfléchissants."
+   }
+  ],
+  "rule": "Tenue moto : résistante aux chocs et à l'abrasion, et bien visible.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "abrasió",
+    "fr": "abrasion, frottement"
+   },
+   {
+    "ca": "caiguda",
+    "fr": "chute"
+   },
+   {
+    "ca": "roba",
+    "fr": "vêtements"
+   }
+  ]
+ },
+ {
+  "id": "3638",
+  "verdict": "ok",
+  "correct": "La flèche verte autorise seulement la direction qu'elle montre, ici tourner à droite. Pour aller tout droit, c'est le feu rouge qui s'applique : tu t'arrêtes.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La flèche verte ne vaut que pour tourner à droite ; tout droit reste interdit par le rouge."
+   },
+   {
+    "option": 1,
+    "why": "Changer de voie ne change rien : tout droit, le feu est rouge pour toutes les voies."
+   }
+  ],
+  "rule": "Rouge + flèche verte : seule la direction de la flèche est autorisée.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "de cara",
+    "fr": "tout droit"
+   },
+   {
+    "ca": "fletxa",
+    "fr": "flèche"
+   }
+  ]
+ },
+ {
+  "id": "3639",
+  "verdict": "ok",
+  "correct": "Ce triangle à bord rouge avec une croix noire annonce un carrefour où s'applique la règle générale : priorité à droite.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le passage à niveau avec barrières a un panneau montrant une barrière, pas une croix noire."
+   },
+   {
+    "option": 2,
+    "why": "La croix ne compte pas les routes ; elle signale la règle de priorité à droite."
+   }
+  ],
+  "rule": "Triangle avec croix noire = carrefour à priorité à droite.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "cruïlla",
+    "fr": "carrefour"
+   },
+   {
+    "ca": "preferència",
+    "fr": "priorité"
+   }
+  ]
+ },
+ {
+  "id": "3640",
+  "verdict": "ok",
+  "correct": "Le sommeil fatigue les yeux : ils piquent, se ferment et voient moins bien. C'est un signe qu'il faut s'arrêter pour se reposer.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La fatigue réduit le champ visuel, elle ne l'élargit pas."
+   },
+   {
+    "option": 2,
+    "why": "La fatigue diminue ta capacité à percevoir ce qui t'entoure, elle ne l'augmente pas."
+   }
+  ],
+  "rule": "Yeux fatigués = sommeil : fais une pause.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "son",
+    "fr": "sommeil"
+   },
+   {
+    "ca": "camp visual",
+    "fr": "champ visuel"
+   }
+  ]
+ },
+ {
+  "id": "3641",
+  "verdict": "ok",
+  "correct": "Ce qui interdit de dépasser, c'est le manque de visibilité : si tu ne vois pas assez loin pour finir ou annuler la manœuvre, tu ne dépasses pas.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Dans un virage large avec une bonne visibilité, ou si les deux sens sont bien séparés, le dépassement peut être permis."
+   },
+   {
+    "option": 1,
+    "why": "Le sens du virage ne compte pas ; seule la visibilité compte."
+   }
+  ],
+  "rule": "Pas de visibilité, pas de dépassement.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "revolt",
+    "fr": "virage"
+   },
+   {
+    "ca": "avançar",
+    "fr": "dépasser"
+   }
+  ]
+ },
+ {
+  "id": "3642",
+  "verdict": "ok",
+  "correct": "Tu t'arrêtes d'abord à la ligne d'arrêt, comme l'exige le stop. Si de là tu ne vois rien, tu avances doucement et tu t'arrêtes à nouveau là où tu vois bien.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "S'arrêter seulement à la ligne ne suffit pas si tu ne vois pas la route : il faut un second arrêt avec visibilité."
+   },
+   {
+    "option": 2,
+    "why": "Le premier arrêt à la ligne reste obligatoire ; tu ne peux pas le sauter."
+   }
+  ],
+  "rule": "Stop sans visibilité : deux arrêts, à la ligne puis là où tu vois.",
+  "theme": "marquage",
+  "terms": [
+   {
+    "ca": "línia de detenció",
+    "fr": "ligne d'arrêt"
+   },
+   {
+    "ca": "detenir-se",
+    "fr": "s'arrêter"
+   }
+  ]
+ },
+ {
+  "id": "3643",
+  "verdict": "ok",
+  "correct": "Une maladie chronique ne t'empêche pas forcément de conduire, mais elle peut avoir des effets. Le médecin est le mieux placé pour évaluer les risques et te conseiller.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Beaucoup de maladies chroniques, bien suivies, permettent de conduire ; l'interdiction n'est pas automatique."
+   },
+   {
+    "option": 1,
+    "why": "Les médicaments peuvent eux-mêmes perturber la conduite ; c'est au médecin d'en juger."
+   }
+  ],
+  "rule": "Maladie ou traitement : demande à ton médecin si tu peux conduire.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "malaltia crònica",
+    "fr": "maladie chronique"
+   },
+   {
+    "ca": "metge",
+    "fr": "médecin"
+   }
+  ]
+ },
+ {
+  "id": "3644",
+  "verdict": "ok",
+  "correct": "Dans ce virage sans visibilité, dépasser t'obligerait à rouler sur la voie d'en face sans voir qui arrive. C'est interdit même sans panneau.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Pas besoin de panneau : le code interdit déjà de dépasser dans un virage sans visibilité."
+   },
+   {
+    "option": 1,
+    "why": "Tous les virages ne sont pas interdits ; ici c'est le manque de visibilité qui interdit de dépasser."
+   }
+  ],
+  "rule": "Virage sans visibilité : pas de dépassement, même sans panneau.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "sentit contrari",
+    "fr": "sens inverse"
+   },
+   {
+    "ca": "carril",
+    "fr": "voie"
+   }
+  ]
+ },
+ {
+  "id": "3645",
+  "verdict": "ok",
+  "correct": "Ce panneau rond bleu avec une voiture blanche oblige les automobiles à emprunter cette chaussée, sauf les motos sans side-car.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le panneau n'en fait pas une voie réservée et ne vise pas toutes les automobiles : les motos sans side-car sont dispensées."
+   },
+   {
+    "option": 1,
+    "why": "Camions et fourgons sont des automobiles : ils sont bien obligés de prendre cette chaussée."
+   }
+  ],
+  "rule": "Rond bleu avec voiture = chaussée obligatoire pour les automobiles, sauf motos sans side-car.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   },
+   {
+    "ca": "sidecar",
+    "fr": "side-car"
+   }
+  ]
+ },
+ {
+  "id": "3646",
+  "verdict": "ok",
+  "correct": "Ce panneau d'obligation bleu oblige les conducteurs d'automobiles à prendre cette chaussée, à l'exception des motos sans side-car.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Pas toutes les automobiles : les motos sans side-car ne sont pas concernées."
+   },
+   {
+    "option": 1,
+    "why": "Le panneau ne vise pas que les voitures de tourisme : camions, bus et autres automobiles sont aussi concernés."
+   }
+  ],
+  "rule": "",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "calçada obligatòria",
+    "fr": "chaussée obligatoire"
+   },
+   {
+    "ca": "turismes",
+    "fr": "voitures particulières"
+   }
+  ]
+ },
+ {
+  "id": "3647",
+  "verdict": "ok",
+  "correct": "L'orange clignotant demande de la prudence, mais il n'annule pas les autres panneaux qui imposent l'arrêt. Ici, il y a un stop : tu dois t'arrêter.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Faux : l'orange clignotant ne dispense jamais de respecter un panneau qui impose l'arrêt."
+   },
+   {
+    "option": 2,
+    "why": "C'est le sens général de l'orange clignotant, mais le stop impose en plus un arrêt complet."
+   }
+  ],
+  "rule": "Orange clignotant + stop = tu t'arrêtes quand même.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "groc intermitent",
+    "fr": "orange clignotant"
+   },
+   {
+    "ca": "eximir",
+    "fr": "dispenser"
+   }
+  ]
+ },
+ {
+  "id": "3648",
+  "verdict": "ok",
+  "correct": "Ébloui, tu ne vois plus la route : tu ralentis autant qu'il le faut, jusqu'à t'arrêter si nécessaire, sans créer de danger pour les autres.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Faire des appels de phares risque d'éblouir l'autre à son tour et de créer un danger."
+   },
+   {
+    "option": 1,
+    "why": "Rouler sur l'accotement aveuglé est dangereux, et s'arrêter peut être nécessaire."
+   }
+  ],
+  "rule": "Ébloui : ralentis, jusqu'à l'arrêt si besoin.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "enlluernat",
+    "fr": "ébloui"
+   },
+   {
+    "ca": "voral",
+    "fr": "accotement"
+   },
+   {
+    "ca": "ràfegues",
+    "fr": "appels de phares"
+   }
+  ]
+ },
+ {
+  "id": "3649",
+  "verdict": "ok",
+  "correct": "Tu passes en feux de croisement dès que tu risques d'éblouir n'importe quel usager : ceux d'en face, mais aussi ceux qui roulent devant toi (par leurs rétroviseurs).",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Sur route interurbaine mal éclairée, on utilise justement les feux de route quand personne ne risque d'être ébloui."
+   },
+   {
+    "option": 2,
+    "why": "Pas seulement ceux d'en face : les conducteurs devant toi peuvent aussi être éblouis par leurs rétroviseurs."
+   }
+  ],
+  "rule": "Risque d'éblouir quelqu'un = feux de croisement.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "llarg abast",
+    "fr": "feux de route"
+   },
+   {
+    "ca": "curt abast",
+    "fr": "feux de croisement"
+   },
+   {
+    "ca": "enlluernar",
+    "fr": "éblouir"
+   }
+  ]
+ },
+ {
+  "id": "3650",
+  "verdict": "ok",
+  "correct": "L'alcool ralentit la réaction de tes yeux à la lumière : tu es plus facilement ébloui et tu mets plus de temps à récupérer.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "L'alcool aggrave la sensibilité à l'éblouissement, il ne la réduit jamais."
+   },
+   {
+    "option": 2,
+    "why": "L'alcool agit bien sur la vision, y compris sur l'éblouissement."
+   }
+  ],
+  "rule": "Alcool = plus sensible à l'éblouissement.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "enlluernament",
+    "fr": "éblouissement"
+   },
+   {
+    "ca": "consum",
+    "fr": "consommation"
+   }
+  ]
+ }
+]

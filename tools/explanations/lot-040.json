@@ -1,0 +1,634 @@
+[
+ {
+  "id": "3116",
+  "verdict": "ok",
+  "correct": "Les rainures servent à chasser l'eau hors de la zone de contact avec la route, donc vers l'arrière et sur les côtés. Sinon le pneu flotte sur l'eau (aquaplaning).",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "L'eau ne doit pas rester dans les rainures : elle doit en être évacuée pour que le pneu touche le sol."
+   },
+   {
+    "option": 2,
+    "why": "Envoyer l'eau vers l'avant la remettrait juste sous le pneu, ce qui favoriserait l'aquaplaning."
+   }
+  ],
+  "rule": "Rainures du pneu : l'eau part vers l'arrière et sur les côtés.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "solcs",
+    "fr": "rainures (sculptures du pneu)"
+   },
+   {
+    "ca": "banda de rodolament",
+    "fr": "bande de roulement"
+   },
+   {
+    "ca": "pneumàtics",
+    "fr": "pneus"
+   }
+  ]
+ },
+ {
+  "id": "3117",
+  "verdict": "ok",
+  "correct": "Seul le temps fait baisser le taux d'alcool : le foie élimine l'alcool à son rythme, et rien ne l'accélère.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ni l'eau ni la cigarette n'éliminent l'alcool du sang ; tu te sens peut-être mieux, mais le taux ne bouge pas."
+   },
+   {
+    "option": 2,
+    "why": "Boire de l'eau ne réduit pas non plus le taux : seule l'élimination naturelle avec le temps le fait baisser."
+   }
+  ],
+  "rule": "Contre l'alcool, seul le temps agit.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "taxa d'alcoholèmia",
+    "fr": "taux d'alcoolémie"
+   }
+  ]
+ },
+ {
+  "id": "3118",
+  "verdict": "ok",
+  "correct": "Pour prévenir ceux qui te suivent que tu ralentis fortement, tu actionnes plusieurs fois le frein pour faire clignoter tes feux stop (ou tu bouges le bras de haut en bas). C'est ce que prévoit le Codi.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Les feux de position signalent ta présence, pas un ralentissement : ils ne changent rien pour celui qui te suit."
+   },
+   {
+    "option": 2,
+    "why": "Le clignotant droit annonce un déplacement latéral ou un arrêt à droite, pas un freinage."
+   }
+  ],
+  "rule": "Gros ralentissement = coups de frein répétés pour faire clignoter les feux stop.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "llums de frenada",
+    "fr": "feux stop"
+   },
+   {
+    "ca": "darrera",
+    "fr": "derrière"
+   }
+  ]
+ },
+ {
+  "id": "3119",
+  "verdict": "ok",
+  "correct": "Le panneau rond à bord rouge avec une voiture et une moto interdit l'entrée à tous les véhicules à moteur. Les dessins représentent toute la catégorie, pas seulement ces deux véhicules.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Pour interdire tous les véhicules, le panneau est un simple cercle rouge vide ; ici, les vélos par exemple peuvent passer."
+   },
+   {
+    "option": 1,
+    "why": "La voiture et la moto ne sont que des symboles : camions, bus et autres véhicules à moteur sont aussi interdits."
+   }
+  ],
+  "rule": "Voiture + moto dans un cercle rouge = interdit à tout véhicule à moteur.",
+  "theme": "signalisation",
+  "terms": []
+ },
+ {
+  "id": "3120",
+  "verdict": "ok",
+  "correct": "Hors agglomération, on roule normalement sur la voie de droite, mais on peut utiliser les autres voies du même sens quand la circulation le justifie, sans gêner ceux qui suivent. Une fourgonnette suit cette règle générale.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Limiter la fourgonnette à la voie de droite et à sa voisine est trop restrictif : la règle générale lui permet toutes les voies de son sens si les conditions s'y prêtent."
+   },
+   {
+    "option": 2,
+    "why": "La voie de droite est la voie normale, pas la seule : tu peux en changer quand la circulation le demande, par exemple pour dépasser."
+   }
+  ],
+  "rule": "Plusieurs voies dans ton sens : la droite par défaut, les autres si besoin et sans gêner.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "carrils",
+    "fr": "voies"
+   },
+   {
+    "ca": "via interurbana",
+    "fr": "route hors agglomération"
+   }
+  ]
+ },
+ {
+  "id": "3123",
+  "verdict": "ok",
+  "correct": "Ce panneau carré bleu montre une sortie à droite dont la flèche revient en arrière en passant par-dessus la route : il annonce une sortie qui permet de faire demi-tour par un pont ou un passage inférieur.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le panneau ne montre pas un simple changement de direction : la flèche revient dans l'autre sens, c'est un demi-tour."
+   },
+   {
+    "option": 2,
+    "why": "Le demi-tour se fait à un autre niveau (pont ou tunnel), pas par un croisement à niveau."
+   }
+  ],
+  "rule": "Flèche qui sort puis revient en passant au-dessus = demi-tour à niveau différent.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "canvi de sentit",
+    "fr": "demi-tour"
+   },
+   {
+    "ca": "a diferent nivell",
+    "fr": "dénivelé (pont ou passage inférieur)"
+   }
+  ]
+ },
+ {
+  "id": "3124",
+  "verdict": "ok",
+  "correct": "La ceinture retient ton corps lors d'un choc et l'empêche de heurter l'habitacle ou d'être éjecté. Elle protège à toutes les vitesses.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La ceinture est utile à toutes les vitesses, et encore plus quand la vitesse augmente."
+   },
+   {
+    "option": 2,
+    "why": "C'est faux : la ceinture est l'un des équipements qui réduisent le plus les blessures."
+   }
+  ],
+  "rule": "Ceinture : utile à toutes les vitesses, sur tous les trajets.",
+  "theme": "securite",
+  "terms": [
+   {
+    "ca": "cinturons de seguretat",
+    "fr": "ceintures de sécurité"
+   }
+  ]
+ },
+ {
+  "id": "3125",
+  "verdict": "ok",
+  "correct": "La marche arrière est en principe interdite, sauf si tu ne peux pas avancer ni tourner, ou pour compléter une autre manœuvre. Dans ces cas, tu fais le trajet le plus court possible, avec prudence et en le signalant.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le Codi permet la marche arrière quand elle est indispensable, à condition de respecter certaines règles."
+   },
+   {
+    "option": 1,
+    "why": "La marche arrière n'est jamais libre : elle est réservée aux cas nécessaires, sur le trajet minimum."
+   }
+  ],
+  "rule": "Marche arrière : seulement si nécessaire, sur le trajet le plus court et avec prudence.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "marxa enrere",
+    "fr": "marche arrière"
+   },
+   {
+    "ca": "parada",
+    "fr": "arrêt"
+   }
+  ]
+ },
+ {
+  "id": "3126",
+  "verdict": "ok",
+  "correct": "À l'arrière d'une voiture, les feux blancs sont les feux de recul : ils s'allument quand la marche arrière est engagée et préviennent les autres que le véhicule va reculer.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Pour tourner à gauche, le conducteur utilise le clignotant gauche, qui est orange, pas un feu blanc."
+   },
+   {
+    "option": 2,
+    "why": "Pour démarrer, on signale avec le clignotant du côté où l'on s'insère ; les feux blancs indiquent seulement la marche arrière."
+   }
+  ],
+  "rule": "Feu blanc à l'arrière = marche arrière.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "llums",
+    "fr": "feux"
+   }
+  ]
+ },
+ {
+  "id": "3127",
+  "verdict": "ok",
+  "correct": "Ces balises rouges et blanches surmontées de feux jaunes forment une barrière : tu ne dois pas franchir la ligne imaginaire qui les relie, que les feux soient fixes ou clignotants.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La chaussée totalement fermée est indiquée par un feu rouge fixe ; les feux jaunes interdisent seulement de franchir la ligne qu'ils forment."
+   },
+   {
+    "option": 2,
+    "why": "L'interdiction vaut aussi quand les feux jaunes clignotent, pas seulement quand ils sont fixes."
+   }
+  ],
+  "rule": "Rangée de feux jaunes, fixes ou clignotants : ne pas franchir la ligne qu'ils forment.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "llums grogues",
+    "fr": "feux jaunes"
+   },
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   }
+  ]
+ },
+ {
+  "id": "3128",
+  "verdict": "ok",
+  "correct": "Des feux jaunes alignés, fixes ou clignotants, tracent une limite : tu ne dois pas passer entre eux, peu importe qu'ils clignotent ou non.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le clignotement ne change rien : fixes ou clignotants, ces feux interdisent le passage."
+   },
+   {
+    "option": 2,
+    "why": "Ces feux ne permettent pas le passage : ils l'interdisent à travers la ligne qu'ils forment."
+   }
+  ],
+  "rule": "Feux jaunes en ligne = ligne à ne pas franchir.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "filera",
+    "fr": "rangée"
+   },
+   {
+    "ca": "llums grogues",
+    "fr": "feux jaunes"
+   }
+  ]
+ },
+ {
+  "id": "3129",
+  "verdict": "ok",
+  "correct": "Un feu avec la silhouette d'un piéton est un feu réservé aux piétons : il ne règle que leur traversée.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le cycliste qui roule suit les feux des véhicules ou un feu à symbole vélo, pas le feu à silhouette de piéton."
+   },
+   {
+    "option": 2,
+    "why": "Ce feu ne s'adresse pas aux véhicules : eux suivent les feux circulaires classiques."
+   }
+  ],
+  "rule": "Silhouette de piéton dans le feu = feu pour les piétons seulement.",
+  "theme": "feux-agents",
+  "terms": [
+   {
+    "ca": "vianants",
+    "fr": "piétons"
+   },
+   {
+    "ca": "semàfor",
+    "fr": "feu tricolore"
+   }
+  ]
+ },
+ {
+  "id": "3130",
+  "verdict": "fixed",
+  "correct": "Ce panneau bleu réserve la voie marquée 70 aux véhicules qui roulent au moins à cette vitesse. Même à 90 km/h, tu restes sur la voie de droite chaque fois que c'est possible.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Rouler à plus de 70 km/h t'autorise à prendre la voie de gauche, mais ne t'y oblige pas : la règle reste de tenir ta droite."
+   },
+   {
+    "option": 1,
+    "why": "Tu ne choisis pas ta voie selon ta destination : avec ce panneau, tu dois tenir la voie de droite chaque fois que c'est possible."
+   }
+  ],
+  "rule": "Voie à vitesse minimale : autorisée si tu vas assez vite, mais garde ta droite si tu peux.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "carril",
+    "fr": "voie"
+   }
+  ]
+ },
+ {
+  "id": "3131",
+  "verdict": "ok",
+  "correct": "La voie qui porte le panneau de vitesse minimale est réservée aux véhicules qui roulent à cette vitesse ou plus vite. Si tu ne peux pas l'atteindre, tu n'as rien à y faire.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Tenir ta droite est la règle, mais cette voie reste utilisable si tu roules au moins à la vitesse indiquée."
+   },
+   {
+    "option": 2,
+    "why": "C'est l'inverse : en dessous de la vitesse indiquée, tu n'as pas le droit d'utiliser cette voie."
+   }
+  ],
+  "rule": "Vitesse minimale sur une voie : pour l'utiliser, il faut rouler au moins à cette vitesse.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "velocitat mínima",
+    "fr": "vitesse minimale"
+   }
+  ]
+ },
+ {
+  "id": "3132",
+  "verdict": "fixed",
+  "correct": "L'entretien préventif consiste à suivre le programme d'entretien du constructeur et à passer les contrôles techniques obligatoires, pour éviter les pannes avant qu'elles arrivent.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Changer une pièce une fois usée, c'est de la réparation, pas de la prévention."
+   },
+   {
+    "option": 2,
+    "why": "Une révision annuelle au garage ne suffit pas : c'est le constructeur qui fixe les intervalles d'entretien, et il faut aussi passer le contrôle technique."
+   }
+  ],
+  "rule": "Prévention = carnet d'entretien du constructeur + contrôle technique.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "peces desgastades",
+    "fr": "pièces usées"
+   },
+   {
+    "ca": "taller",
+    "fr": "garage, atelier"
+   }
+  ]
+ },
+ {
+  "id": "3133",
+  "verdict": "ok",
+  "correct": "Quand le feu ne fonctionne pas, c'est le marquage au sol qui s'applique : sur un passage piéton marqué, le piéton a la priorité. Tu dois donc t'arrêter et le laisser traverser.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Sur un passage piéton marqué au sol, le piéton a bien la priorité."
+   },
+   {
+    "option": 1,
+    "why": "Un feu en panne ne donne pas la priorité aux véhicules : la signalisation restante, ici le marquage, s'applique."
+   }
+  ],
+  "rule": "Feu éteint ou en panne : on suit les panneaux et le marquage restants.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   },
+   {
+    "ca": "marca viària",
+    "fr": "marquage au sol"
+   }
+  ]
+ },
+ {
+  "id": "3134",
+  "verdict": "ok",
+  "correct": "La fatigue, le stress, la colère ou l'envie de manipuler un objet détournent ton attention de la route. Ton état et ton comportement peuvent donc te distraire partout.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ton état physique et émotionnel influence directement ton attention : il peut tout à fait te distraire."
+   },
+   {
+    "option": 1,
+    "why": "La distraction peut arriver sur n'importe quelle route, en ville comme sur autoroute."
+   }
+  ],
+  "rule": "",
+  "theme": "conducteur",
+  "terms": []
+ },
+ {
+  "id": "3135",
+  "verdict": "ok",
+  "correct": "Tu dois avoir avec toi et montrer aux agents qui le demandent tous les papiers du véhicule : certificat d'immatriculation, contrôle technique et assurance obligatoire, en plus de ton permis.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le certificat d'immatriculation ne suffit pas : l'assurance et le contrôle technique sont aussi exigés."
+   },
+   {
+    "option": 1,
+    "why": "Le contrôle technique seul ne suffit pas : il faut aussi l'immatriculation et l'assurance."
+   }
+  ],
+  "rule": "Contrôle : permis, immatriculation, assurance et contrôle technique.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "certificat de matriculació",
+    "fr": "certificat d'immatriculation (carte grise)"
+   },
+   {
+    "ca": "targeta d'inspecció tècnica",
+    "fr": "fiche de contrôle technique"
+   },
+   {
+    "ca": "assegurança obligatòria",
+    "fr": "assurance obligatoire"
+   }
+  ]
+ },
+ {
+  "id": "3136",
+  "verdict": "ok",
+  "correct": "Le freinage d'urgence automatique avertit d'abord le conducteur ; s'il ne réagit pas, le système freine lui-même pour éviter le choc ou en réduire la violence.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le système commence par avertir le conducteur pour lui laisser le temps de réagir avant de freiner à sa place."
+   },
+   {
+    "option": 2,
+    "why": "Un système qui ne fait qu'avertir n'est pas un freinage d'urgence : celui-ci freine aussi si le conducteur ne réagit pas."
+   }
+  ],
+  "rule": "Freinage d'urgence automatique : il alerte, puis il freine.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "fer cas omís",
+    "fr": "ignorer"
+   }
+  ]
+ },
+ {
+  "id": "3137",
+  "verdict": "ok",
+  "correct": "Un panneau rond blanc avec la vitesse en gris barrée de traits noirs marque la fin d'une limitation de vitesse maximale. Après lui, la limite générale de la route s'applique.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "La fin de vitesse minimale se signale avec un panneau bleu d'obligation barré, pas avec ce panneau blanc."
+   },
+   {
+    "option": 1,
+    "why": "La fin d'interdiction de dépasser montre des voitures barrées, pas un chiffre."
+   }
+  ],
+  "rule": "Chiffre gris barré de noir = fin de la vitesse maximale indiquée.",
+  "theme": "signalisation",
+  "terms": []
+ },
+ {
+  "id": "3138",
+  "verdict": "ok",
+  "correct": "Ce panneau de stationnement interdit porte une seule barre verticale (I) : l'interdiction vaut les jours impairs, du côté de la chaussée où se trouve le panneau.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les jours pairs sont signalés par deux barres (II) ; ici il n'y en a qu'une, donc ce sont les jours impairs."
+   },
+   {
+    "option": 2,
+    "why": "Ce panneau n'a qu'une seule barre rouge en diagonale : il interdit le stationnement, pas l'arrêt."
+   }
+  ],
+  "rule": "Une barre = jours impairs, deux barres = jours pairs.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "dies imparells",
+    "fr": "jours impairs"
+   },
+   {
+    "ca": "estacionament",
+    "fr": "stationnement"
+   },
+   {
+    "ca": "parada",
+    "fr": "arrêt"
+   }
+  ]
+ },
+ {
+  "id": "3139",
+  "verdict": "ok",
+  "correct": "Une seule barre blanche dans le panneau de stationnement interdit signifie : stationnement interdit les jours impairs.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ce panneau parle des jours impairs, pas d'une quinzaine du mois."
+   },
+   {
+    "option": 2,
+    "why": "« Senars » veut bien dire impairs, mais ce panneau n'interdit que le stationnement : l'arrêt reste permis."
+   }
+  ],
+  "rule": "Une barre = jours impairs.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "senars",
+    "fr": "impairs"
+   },
+   {
+    "ca": "quinzena",
+    "fr": "quinzaine"
+   }
+  ]
+ },
+ {
+  "id": "3140",
+  "verdict": "ok",
+  "correct": "Le clignotant annonce seulement le déplacement latéral : tu l'éteins dès que tu as fini de changer de voie. Le retour à droite se signale à part, avec le clignotant droit.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Tu n'attends pas d'avoir doublé le véhicule : le clignotant s'éteint dès que tu es dans la voie de gauche."
+   },
+   {
+    "option": 1,
+    "why": "Garder le clignotant gauche jusqu'au retour à droite tromperait les autres usagers ; il doit s'éteindre une fois le changement de voie fini."
+   }
+  ],
+  "rule": "Un clignotant par déplacement latéral, éteint dès qu'il est fini.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "indicador de direcció",
+    "fr": "clignotant"
+   },
+   {
+    "ca": "desplaçament",
+    "fr": "déplacement"
+   }
+  ]
+ },
+ {
+  "id": "3141",
+  "verdict": "ok",
+  "correct": "On dépasse par la gauche. Le dépassement par la droite est réservé à quelques cas, comme un véhicule qui va tourner à gauche ; ce n'est pas le cas de la voiture rouge.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Rien n'autorise ici à dépasser par la droite : la voiture rouge roule normalement sur la voie de gauche."
+   },
+   {
+    "option": 2,
+    "why": "La voiture rouge est une voiture particulière, pas un poids lourd, et le poids d'un véhicule n'autorise pas à le dépasser par la droite."
+   }
+  ],
+  "rule": "Dépassement par la gauche ; par la droite seulement dans les cas prévus.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "avançar",
+    "fr": "dépasser"
+   }
+  ]
+ },
+ {
+  "id": "3142",
+  "verdict": "ok",
+  "correct": "Quand ton sens de circulation a au moins deux voies, tu peux rester à gauche pour enchaîner un autre dépassement. Mais si un véhicule plus rapide arrive derrière toi, tu dois lui laisser la place.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le Codi te permet de rester sur la voie de gauche pour enchaîner un nouveau dépassement, à condition de ne pas gêner."
+   },
+   {
+    "option": 2,
+    "why": "Il y a une exception : si un véhicule plus rapide te suit, tu dois revenir à droite."
+   }
+  ],
+  "rule": "Dépassements enchaînés : reste à gauche, sauf si quelqu'un de plus rapide te suit.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "camió",
+    "fr": "camion"
+   },
+   {
+    "ca": "al darrera",
+    "fr": "derrière"
+   }
+  ]
+ }
+]

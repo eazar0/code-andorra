@@ -1,0 +1,661 @@
+[
+ {
+  "id": "2645",
+  "verdict": "ok",
+  "correct": "Pour être accompagnateur d'un permis J, il ne faut pas avoir été condamné par un tribunal à un retrait de permis plus d'une fois dans les quatre années qui précèdent la demande. On veut un accompagnateur au comportement fiable.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Deux ans, c'est trop court : le règlement regarde les quatre dernières années."
+   },
+   {
+    "option": 2,
+    "why": "Six ans, c'est trop long : la période prise en compte est de quatre ans."
+   }
+  ],
+  "rule": "Accompagnateur permis J : pas plus d'un retrait de permis judiciaire dans les 4 ans avant la demande.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "acompanyament",
+    "fr": "accompagnement (conduite accompagnée)"
+   },
+   {
+    "ca": "sol·licitud",
+    "fr": "demande"
+   },
+   {
+    "ca": "retirada del permís",
+    "fr": "retrait du permis"
+   }
+  ]
+ },
+ {
+  "id": "2648",
+  "verdict": "ok",
+  "correct": "Les véhicules en service d'urgence (police, pompiers, ambulances…) n'ont la priorité que lorsqu'ils l'annoncent avec leurs signaux lumineux et sonores. Sans ces signaux, ils suivent les règles comme tout le monde.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Ce n'est pas limité aux ambulances avec un blessé grave : police et pompiers aussi en bénéficient, et c'est l'usage des signaux qui compte."
+   },
+   {
+    "option": 1,
+    "why": "Ils n'ont pas la priorité « toujours » : sans gyrophare ni sirène, ils sont des usagers ordinaires."
+   }
+  ],
+  "rule": "Gyrophare + sirène = priorité ; sans signaux = véhicule ordinaire.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "senyals òptics i acústics",
+    "fr": "signaux lumineux et sonores"
+   },
+   {
+    "ca": "extinció d'incendis",
+    "fr": "lutte contre l'incendie (pompiers)"
+   }
+  ]
+ },
+ {
+  "id": "2649",
+  "verdict": "ok",
+  "correct": "Vélos et VMP sont des usagers vulnérables : ils tiennent sur deux roues, ne protègent pas leur conducteur et se voient mal. Tu dois donc redoubler d'attention en les croisant ou en les dépassant.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Leur légèreté et le beau temps ne disent rien de leur comportement sur la route ; la question porte sur les risques qu'ils présentent."
+   },
+   {
+    "option": 2,
+    "why": "C'est un avis économique, pas une caractéristique de sécurité routière."
+   }
+  ],
+  "rule": "Vélo et trottinette : instables, fragiles, peu visibles → prudence.",
+  "theme": "usagers-vulnerables",
+  "terms": [
+   {
+    "ca": "Vehicles de mobilitat personal (VMP)",
+    "fr": "engins de déplacement personnel (trottinettes…)"
+   }
+  ]
+ },
+ {
+  "id": "2650",
+  "verdict": "fixed",
+  "correct": "Un camion ou un bus a besoin de beaucoup de place pour tourner : il s'écarte parfois vers la gauche avant de virer à droite. Ne te glisse pas à sa droite dans ce cas.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Faux : un poids lourd n'a pas à réparer la route, et ce n'est pas une précaution de conduite."
+   },
+   {
+    "option": 2,
+    "why": "Dans un passage étroit sans panneau, passe d'abord celui qui y est entré le premier ; le gabarit ne compte qu'en cas de doute."
+   }
+  ],
+  "rule": "Poids lourd qui tourne : il prend large, ne te glisse pas à côté de lui.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "vehicles pesats",
+    "fr": "poids lourds"
+   },
+   {
+    "ca": "estretall",
+    "fr": "passage étroit"
+   }
+  ]
+ },
+ {
+  "id": "2651",
+  "verdict": "ok",
+  "correct": "Sur la voie d'accélération, le trafic de l'autoroute arrive à ta gauche : tu le surveilles dans le rétroviseur extérieur gauche (et d'un coup d'œil) pour trouver un créneau.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "On met le clignotant gauche pour s'insérer, et le clignotant n'a jamais servi à annoncer qu'on cède le passage."
+   },
+   {
+    "option": 2,
+    "why": "Les signaux au bras ne servent pas à empêcher les autres de dépasser ; c'est à toi de t'insérer sans les gêner."
+   }
+  ],
+  "rule": "Insertion sur autoroute : rétro gauche + clignotant gauche.",
+  "theme": "autoroute-tunnel",
+  "terms": [
+   {
+    "ca": "incorporar-nos",
+    "fr": "nous insérer"
+   },
+   {
+    "ca": "mirall retrovisor",
+    "fr": "rétroviseur"
+   }
+  ]
+ },
+ {
+  "id": "2655",
+  "verdict": "ok",
+  "correct": "Une remorque ou une caravane ajoute du poids et de la résistance à l'air : le moteur force plus, donc la consommation augmente.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Tracter une charge en plus demande forcément plus d'énergie."
+   },
+   {
+    "option": 1,
+    "why": "Une bonne pression limite la surconsommation, mais le poids et le volume de la remorque restent là."
+   }
+  ],
+  "rule": "",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "arrossegar",
+    "fr": "tracter, remorquer"
+   },
+   {
+    "ca": "remolc",
+    "fr": "remorque"
+   }
+  ]
+ },
+ {
+  "id": "2656",
+  "verdict": "ok",
+  "correct": "Quand il y a au moins deux voies dans ton sens, tu peux rester sur la voie de gauche après un dépassement si tu vas en enchaîner un autre, à condition de ne pas gêner les véhicules plus rapides derrière toi. Sinon, tu reviens à droite.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Trop strict : la loi permet de rester à gauche pour enchaîner un nouveau dépassement."
+   },
+   {
+    "option": 2,
+    "why": "Le nombre de voies ne suffit pas : il faut vouloir dépasser à nouveau et ne gêner personne."
+   }
+  ],
+  "rule": "Après un dépassement, on revient à droite, sauf pour en enchaîner un autre sans gêner.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "carrils",
+    "fr": "voies"
+   },
+   {
+    "ca": "destorbem",
+    "fr": "(nous) gênons"
+   }
+  ]
+ },
+ {
+  "id": "2657",
+  "verdict": "ok",
+  "correct": "Les panneaux sont là pour que tout le monde circule en sécurité, de façon confortable et sans bouchons inutiles : ils informent, avertissent et règlent la circulation.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Les panneaux ne sont pas de la décoration : ils ont une valeur légale."
+   },
+   {
+    "option": 1,
+    "why": "Ils peuvent aider à se repérer, mais leur rôle premier est la sécurité et la fluidité, pas de servir de point de repère."
+   }
+  ],
+  "rule": "Signalisation = sécurité, confort, fluidité.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "fluïdesa",
+    "fr": "fluidité"
+   }
+  ]
+ },
+ {
+  "id": "2658",
+  "verdict": "fixed",
+  "correct": "Le conducteur est la première cause d'accident, et son état physique (fatigue, maladie) compte autant que son état psychique (stress, émotions, distraction).",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "« Exclusivement » le physique est faux : l'état psychique joue aussi."
+   },
+   {
+    "option": 2,
+    "why": "L'alcool n'est qu'un facteur parmi d'autres, et il n'est pas dangereux qu'en petites quantités : plus on boit, plus le risque grimpe."
+   }
+  ],
+  "rule": "Le corps ET la tête du conducteur influencent le risque d'accident.",
+  "theme": "conducteur",
+  "terms": [
+   {
+    "ca": "psíquic",
+    "fr": "psychique, mental"
+   }
+  ]
+ },
+ {
+  "id": "2659",
+  "verdict": "ok",
+  "correct": "Pendant un chargement ou déchargement, il est interdit de poser la marchandise sur la chaussée, le trottoir ou les zones piétonnes (sauf autorisation de la commune). Elle doit aller directement du véhicule au local.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Poser la marchandise sur la bordure revient à encombrer le trottoir ou la chaussée, ce qui est interdit."
+   },
+   {
+    "option": 2,
+    "why": "L'accotement n'est pas un lieu de dépôt non plus : l'interdiction vaut pour la chaussée comme pour les zones voisines."
+   }
+  ],
+  "rule": "Marchandise : jamais déposée sur la chaussée ou le trottoir.",
+  "theme": "arret-stationnement",
+  "terms": [
+   {
+    "ca": "calçada",
+    "fr": "chaussée"
+   },
+   {
+    "ca": "voral",
+    "fr": "accotement"
+   },
+   {
+    "ca": "vorada",
+    "fr": "bordure (du trottoir)"
+   }
+  ]
+ },
+ {
+  "id": "2660",
+  "verdict": "ok",
+  "correct": "Sur une route à trois voies et double sens, la voie centrale sert aux dépassements ponctuels, et seulement si un véhicule venant en face ne l'occupe pas déjà pour dépasser.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Il manque la condition essentielle : la voie centrale peut déjà être prise par quelqu'un qui dépasse en sens inverse."
+   },
+   {
+    "option": 2,
+    "why": "La voie de gauche est réservée au sens opposé : y circuler est interdit."
+   }
+  ],
+  "rule": "3 voies double sens : centre pour dépasser, si l'autre sens ne l'a pas pris.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "carril central",
+    "fr": "voie centrale"
+   },
+   {
+    "ca": "sentit contrari",
+    "fr": "sens inverse"
+   }
+  ]
+ },
+ {
+  "id": "2664",
+  "verdict": "fixed",
+  "correct": "Ce triangle rouge entièrement réfléchissant (catadioptre), posé à chaque coin arrière, signale une remorque ou une semi-remorque. Il ne dit rien sur le transport de passagers.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Ce catadioptre triangulaire désigne une remorque, pas un véhicule de passagers."
+   },
+   {
+    "option": 2,
+    "why": "Même tractée par un bus, une remorque ne transporte pas de personnes, sauf si elle est spécialement construite et autorisée pour ça."
+   }
+  ],
+  "rule": "Triangles rouges réfléchissants à l'arrière = remorque.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "part posterior",
+    "fr": "arrière"
+   }
+  ]
+ },
+ {
+  "id": "2668",
+  "verdict": "fixed",
+  "correct": "Les engins qui travaillent sur le chantier et les véhicules d'urgence en intervention peuvent déroger aux règles de circulation. Attends-toi à des manœuvres inhabituelles de leur part et laisse-les faire.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Le balisage n'est pas toujours à ta droite : tu suis le passage qu'il indique, de quel côté qu'il soit."
+   },
+   {
+    "option": 2,
+    "why": "On ne touche jamais au balisage : on adapte sa trajectoire, on ne le déplace pas."
+   }
+  ],
+  "rule": "Zone de travaux : suis le balisage, laisse faire les véhicules d'intervention.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "passos estrets",
+    "fr": "passages étroits"
+   },
+   {
+    "ca": "abalisament",
+    "fr": "balisage"
+   },
+   {
+    "ca": "trepitjar",
+    "fr": "marcher sur, rouler sur"
+   }
+  ]
+ },
+ {
+  "id": "2669",
+  "verdict": "ok",
+  "correct": "Céder le passage, c'est ne pas obliger l'autre à freiner brusquement ou à donner un coup de volant. Si tu le forces à le faire, tu n'as pas respecté sa priorité, quelle que soit la distance.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Aucune distance fixe ne définit le refus de priorité : c'est l'effet sur l'autre conducteur qui compte."
+   },
+   {
+    "option": 1,
+    "why": "Même chose : la distance de 200 m n'est pas le critère, seule compte la gêne causée."
+   }
+  ],
+  "rule": "Céder le passage = l'autre ne doit ni freiner ni dévier à cause de toi.",
+  "theme": "priorite",
+  "terms": [
+   {
+    "ca": "cedir el pas",
+    "fr": "céder le passage"
+   },
+   {
+    "ca": "bruscament",
+    "fr": "brusquement"
+   }
+  ]
+ },
+ {
+  "id": "2670",
+  "verdict": "fixed",
+  "correct": "Ce grand panneau jaune rectangulaire (motos qui heurtent une voiture, « PRECAUCIÓN ») est un panneau d'information, ici une campagne de prévention. Il n'a ni la forme triangulaire d'un panneau de danger ni la forme ronde d'une obligation.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Un panneau d'obligation est rond à fond bleu ; ici, c'est un panneau rectangulaire."
+   },
+   {
+    "option": 2,
+    "why": "Un panneau de danger est triangulaire à bord rouge ; ce panneau rectangulaire ne fait que sensibiliser."
+   }
+  ],
+  "rule": "Triangle = danger ; rond = obligation ou interdiction ; rectangle = en général information.",
+  "theme": "signalisation",
+  "terms": [
+   {
+    "ca": "senyals informatius",
+    "fr": "panneaux d'information"
+   },
+   {
+    "ca": "senyals de perill",
+    "fr": "panneaux de danger"
+   }
+  ]
+ },
+ {
+  "id": "2671",
+  "verdict": "ok",
+  "correct": "Dans une rue à sens unique, personne ne vient en face : pour tourner à gauche, tu te places tout à gauche de la chaussée après avoir vérifié le rétro et mis ton clignotant.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Se mettre au centre, c'est la règle des routes à double sens ; en sens unique, on serre à gauche."
+   },
+   {
+    "option": 1,
+    "why": "Dans un sens unique, il n'y a pas de véhicules venant de face à qui céder le passage."
+   }
+  ],
+  "rule": "Tourner à gauche : double sens → près du centre ; sens unique → tout à gauche.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "via de sentit únic",
+    "fr": "voie à sens unique"
+   },
+   {
+    "ca": "indicador de direcció",
+    "fr": "clignotant"
+   }
+  ]
+ },
+ {
+  "id": "2676",
+  "verdict": "ok",
+  "correct": "Quand un véhicule te signale qu'il veut doubler, tu dois le laisser passer : serre à droite, n'accélère pas et ne gêne pas sa manœuvre, sauf si un obstacle t'en empêche. C'est valable pour tout véhicule.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "L'obligation ne se limite pas aux véhicules d'urgence : elle vaut pour n'importe quel véhicule."
+   },
+   {
+    "option": 2,
+    "why": "Faux : la loi oblige à faciliter le dépassement, pas à l'empêcher."
+   }
+  ],
+  "rule": "On te dépasse : serre à droite, ne pas accélérer.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "avançament",
+    "fr": "dépassement"
+   }
+  ]
+ },
+ {
+  "id": "2678",
+  "verdict": "ok",
+  "correct": "Ton permis andorran est reconnu à l'étranger, mais certains pays exigent en plus un permis international, délivré par l'ACA (Automòbil Club d'Andorra). Renseigne-toi avant de partir.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "« Oui » tout court est incomplet : certains pays demandent aussi le permis international."
+   },
+   {
+    "option": 2,
+    "why": "Faux : le permis andorran permet de conduire à l'étranger."
+   }
+  ],
+  "rule": "Voyage hors d'Andorre : vérifie si le pays exige un permis international (ACA).",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "lliurat",
+    "fr": "délivré"
+   },
+   {
+    "ca": "estranger",
+    "fr": "étranger"
+   }
+  ]
+ },
+ {
+  "id": "2681",
+  "verdict": "fixed",
+  "correct": "Le panneau orange réfléchissant, à l'avant et à l'arrière d'un camion, signale le transport de marchandises dangereuses (ADR) : inflammables, toxiques, explosives… Il couvre toutes ces catégories.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Trop restrictif : le panneau orange concerne toutes les marchandises dangereuses, pas seulement les explosifs."
+   },
+   {
+    "option": 2,
+    "why": "Trop restrictif aussi : les matières toxiques ne sont qu'un cas parmi les marchandises dangereuses."
+   }
+  ],
+  "rule": "Plaque orange = marchandises dangereuses.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "matèries",
+    "fr": "matières"
+   }
+  ]
+ },
+ {
+  "id": "2682",
+  "verdict": "ok",
+  "correct": "Des garnitures de frein neuves (mâchoires ou plaquettes) doivent se roder avant d'appuyer bien sur le tambour ou le disque : pendant ce temps, le freinage est moins efficace.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "La température du moteur n'a pas d'effet sur l'efficacité des freins."
+   },
+   {
+    "option": 2,
+    "why": "La chaleur peut fatiguer les freins, mais les garnitures ne « sèchent » pas ; c'est l'eau qui les gêne, pas la sécheresse."
+   }
+  ],
+  "rule": "Garnitures de frein neuves = freinage moins efficace pendant le rodage.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "sabates",
+    "fr": "mâchoires (de frein à tambour)"
+   },
+   {
+    "ca": "pastilles",
+    "fr": "plaquettes"
+   }
+  ]
+ },
+ {
+  "id": "2683",
+  "verdict": "ok",
+  "correct": "Le permis J est un permis d'apprentissage : il dure au maximum trois ans et ne peut pas être prolongé. À 18 ans, on passe au permis B.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Un an est trop court : la durée maximale est de trois ans."
+   },
+   {
+    "option": 1,
+    "why": "Deux ans est aussi trop court : la durée maximale est de trois ans."
+   }
+  ],
+  "rule": "Permis J : 3 ans maximum, non prorogeable.",
+  "theme": "documents",
+  "terms": [
+   {
+    "ca": "vigència",
+    "fr": "validité"
+   },
+   {
+    "ca": "caràcter formatiu",
+    "fr": "caractère d'apprentissage"
+   }
+  ]
+ },
+ {
+  "id": "2685",
+  "verdict": "ok",
+  "correct": "Après un virage, le volant revient seul vers le centre, mais il ne faut pas le lâcher : tu l'accompagnes en le retenant juste assez pour garder le contrôle de la direction.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le lâcher complètement le laisse tourner trop vite : tu risques de perdre le contrôle."
+   },
+   {
+    "option": 1,
+    "why": "Une seule main ne suffit pas pour bien maîtriser le retour du volant ; on garde les deux mains et on accompagne le mouvement."
+   }
+  ],
+  "rule": "Le volant revient seul, mais tu le retiens toujours.",
+  "theme": "manoeuvres",
+  "terms": [
+   {
+    "ca": "revolt",
+    "fr": "virage"
+   },
+   {
+    "ca": "retrocés",
+    "fr": "retour (du volant)"
+   }
+  ]
+ },
+ {
+  "id": "2686",
+  "verdict": "fixed",
+  "correct": "Deux catadioptres rouges en forme de triangle à l'arrière sont la marque d'une remorque ou d'une semi-remorque. Les voitures et camions ont des catadioptres d'une autre forme.",
+  "wrong": [
+   {
+    "option": 1,
+    "why": "Un véhicule de plus de 12 m porte un panneau rectangulaire jaune à bord rouge, pas des triangles."
+   },
+   {
+    "option": 2,
+    "why": "Un transport hors normes a sa propre signalisation ; ces triangles indiquent seulement une remorque."
+   }
+  ],
+  "rule": "Catadioptres triangulaires rouges = remorque.",
+  "theme": "eclairage",
+  "terms": [
+   {
+    "ca": "catadiòptrics",
+    "fr": "catadioptres"
+   },
+   {
+    "ca": "semiremolc",
+    "fr": "semi-remorque"
+   }
+  ]
+ },
+ {
+  "id": "2687",
+  "verdict": "doubtful",
+  "correct": "Sur une voiture particulière, le rétroviseur intérieur et le rétroviseur extérieur gauche sont obligatoires : ils couvrent l'arrière et le côté par lequel on dépasse.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Le rétro intérieur seul ne suffit pas : il ne montre pas ce qui arrive sur ta gauche."
+   },
+   {
+    "option": 1,
+    "why": "Ce n'est pas le droit qui remplace l'intérieur : c'est le gauche qui est obligatoire avec l'intérieur."
+   }
+  ],
+  "rule": "Obligatoires : rétro intérieur + rétro extérieur gauche.",
+  "theme": "vehicule",
+  "terms": [
+   {
+    "ca": "miralls retrovisors",
+    "fr": "rétroviseurs"
+   }
+  ]
+ },
+ {
+  "id": "2688",
+  "verdict": "ok",
+  "correct": "Sur l'image, la voiture est déjà sur la voie de gauche, séparée par une ligne discontinue : elle peut dépasser le camion en gardant un écart latéral suffisant et sans se rabattre trop tôt.",
+  "wrong": [
+   {
+    "option": 0,
+    "why": "Rouler sur une ligne avec deux roues n'est pas une règle ; ici, la ligne est discontinue, on peut la franchir entièrement."
+   },
+   {
+    "option": 1,
+    "why": "Une ligne discontinue peut être franchie pour dépasser ; seule la ligne continue l'interdit."
+   }
+  ],
+  "rule": "Ligne discontinue : dépassement permis, avec écart de sécurité.",
+  "theme": "depassement",
+  "terms": [
+   {
+    "ca": "turisme",
+    "fr": "voiture particulière"
+   },
+   {
+    "ca": "ratlla",
+    "fr": "ligne"
+   }
+  ]
+ }
+]
