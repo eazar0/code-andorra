@@ -4,7 +4,7 @@ Application pour réviser les 2 781 questions officielles de l'examen théorique
 
 ## Utilisation
 
-- **Révision du jour** : le bouton principal. L'application choisit les questions à revoir (répétition espacée FSRS, l'algorithme d'Anki) et en ajoute de nouvelles. Une question ratée revient quelques questions plus loin dans la série, jusqu'à ce qu'elle soit réussie.
+- **Révision du jour** : le bouton principal. Uniquement des questions jamais vues, dans la limite du jour. Une question ratée est reposée une fois à la fin de la série, puis reste dans « Mes erreurs » jusqu'à ce qu'elle y soit réussie. Les réponses alimentent la répétition espacée FSRS (l'algorithme d'Anki), utilisée pour le score estimé, les blocs, les thèmes et la révision finale.
 - **Explications** : après chaque réponse, une phrase sous chaque réponse explique pourquoi elle est juste ou fausse, avec la règle à retenir et les mots catalans utiles.
 - **Date d'examen** (Paramètres) : compte à rebours, nombre de nouvelles questions par jour calculé pour tout voir à temps, et « Révision finale » sur les questions les plus fragiles les deux derniers jours.
 - **Examen blanc** : 40 questions en 45 minutes, sans correction pendant l'épreuve. Il faut 35 bonnes réponses.

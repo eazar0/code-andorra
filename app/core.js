@@ -270,13 +270,13 @@
     return questions.filter(function (q) { return !progress.q[q.id]; });
   }
 
-  // File de la session du jour : révisions dues puis nouvelles questions dans la limite du jour.
-  // extraNew relève la limite du jour quand l'utilisateur veut continuer après l'objectif.
+  // File de la session du jour : uniquement des questions jamais vues, dans la limite du jour.
+  // Les questions déjà vues ne reviennent pas ici : les erreurs sont reprises en fin de série
+  // et dans « Mes erreurs ». extraNew relève la limite du jour pour continuer après l'objectif.
   function dailyPlan(questions, progress, today, cfg, rng, extraNew) {
-    var due = dueQuestions(questions, progress, today, cfg);
     var remainingNew = Math.max(0, dailyNewQuota(questions, progress, today, cfg) + (extraNew || 0) - newSeenToday(progress, today));
     var fresh = shuffle(unseenQuestions(questions, progress), rng).slice(0, remainingNew);
-    return { due: due, fresh: fresh };
+    return { fresh: fresh };
   }
 
   // Une série : au plus `size` questions, révisions d'abord, ordre mélangé dans la série.
@@ -340,11 +340,6 @@
   function optionOrder(question, rng) {
     var idx = question.o.map(function (_, i) { return i; });
     return question.fixed ? idx : shuffle(idx, rng);
-  }
-
-  // Position où reposer une question ratée : `gap` questions plus loin, ou en fin de série.
-  function relearnPosition(index, length, gap) {
-    return Math.min(index + 1 + gap, length);
   }
 
   function pickExam(questions, size, rng) {
@@ -469,7 +464,6 @@
     leechQuestions: leechQuestions,
     numberQuestions: numberQuestions,
     optionOrder: optionOrder,
-    relearnPosition: relearnPosition,
     pickExam: pickExam,
     gradeExam: gradeExam,
     groupStats: groupStats,

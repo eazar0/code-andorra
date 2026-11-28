@@ -159,15 +159,15 @@ test('série de jours consécutifs', () => {
   assert.equal(Core.globalStats(qs, p, 16, CFG).streak, 0);
 });
 
-test('plan du jour : révisions dues d’abord, nouvelles limitées par le réglage', () => {
+test('plan du jour : uniquement des jamais vues, limitées par le réglage', () => {
   const qs = Array.from({ length: 100 }, (_, i) => Q(String(i + 1)));
   const p = Core.emptyProgress();
   Core.recordAnswer(p, '1', false, 9, CFG);  // due le 10
   Core.recordAnswer(p, '2', true, 9, CFG);   // due le 12
   const plan = Core.dailyPlan(qs, p, 10, CFG, seeded(1));
-  assert.deepEqual(plan.due.map((q) => q.id), ['1']);
+  assert.equal(plan.due, undefined, 'pas de révisions dans le plan du jour');
   assert.equal(plan.fresh.length, CFG.newPerDay);
-  assert.ok(plan.fresh.every((q) => !p.q[q.id]));
+  assert.ok(plan.fresh.every((q) => !p.q[q.id]), 'aucune question déjà vue, même due');
 
   p.settings.newPerDay = 5;
   assert.equal(Core.dailyPlan(qs, p, 10, CFG, seeded(1)).fresh.length, 5);
@@ -223,11 +223,6 @@ test('reprise dans la série : FSRS mis à jour, la question reste dans « Mes e
   assert.equal(p.q['1'].lapses, 1, 'une seule erreur comptée par série');
   Core.recordAnswer(p, '1', true, 6, CFG);
   assert.equal(Core.errorQuestions(qs, p).length, 0, 'réussie le lendemain : sortie des erreurs');
-});
-
-test('erreur reposée quelques questions plus loin dans la série', () => {
-  assert.equal(Core.relearnPosition(2, 20, 5), 8);
-  assert.equal(Core.relearnPosition(18, 20, 5), 20);
 });
 
 test('pièges : ratées au moins N fois, les plus ratées d’abord', () => {

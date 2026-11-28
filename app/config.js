@@ -19,11 +19,6 @@ window.CONFIG = {
   // Une série continue charge les questions par paquets de cette taille.
   unlimitedChunk: 20,
 
-  // Reprise des erreurs dans la série : une question ratée revient `relearnGap` questions
-  // plus loin, au plus `relearnMax` fois par série.
-  relearnGap: 5,
-  relearnMax: 3,
-
   // Répétition espacée FSRS-6 (py-fsrs 6.3.3, paramètres par défaut).
   fsrs: {
     w: [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796,

@@ -231,7 +231,7 @@
     const t = today();
     const g = Core.globalStats(QUESTIONS, progress, t, CFG);
     const plan = Core.dailyPlan(QUESTIONS, progress, t, CFG, Math.random);
-    const todo = plan.due.length + plan.fresh.length;
+    const todo = plan.fresh.length;
     const est = Core.estimate(QUESTIONS, progress, t, CFG);
     const errors = Core.errorQuestions(QUESTIONS, progress).length;
     const leeches = Core.leechQuestions(QUESTIONS, progress, CFG).length;
@@ -267,9 +267,7 @@
           el('p', { class: 'eyebrow', text: 'Révision du jour' }),
           el('h2', { text: plural(todo, 'question', 'questions') }),
           el('p', { class: 'muted' },
-            [plan.due.length ? plural(plan.due.length, 'à revoir', 'à revoir') : null,
-             plan.fresh.length ? plural(plan.fresh.length, 'nouvelle', 'nouvelles') : null].filter(Boolean).join(' · '),
-            ' · environ ' + minutesFor(todo) + ' min'),
+            plural(todo, 'nouvelle', 'nouvelles') + ' · environ ' + minutesFor(todo) + ' min'),
           el('button', { class: 'btn primary big', type: 'button', onclick: startDaily, text: 'Commencer' }))
       : el('section', { class: 'card hero done' },
           el('p', { class: 'eyebrow', text: 'Révision du jour' }),
@@ -351,7 +349,6 @@
       items: ids.slice(),
       index: 0,
       done: new Set(),      // ids déjà notés dans cette série (le bilan ne compte que le 1er essai)
-      relearn: new Map(),   // id -> nombre de reprises après une erreur
       results: [],
       source: run,
       daily: !!(opts && opts.daily),
@@ -375,13 +372,12 @@
         el('button', { class: 'btn secondary', type: 'button', onclick: goHome, text: 'Retour à l’accueil' })));
   }
 
-  // Révisions dues et nouvelles questions du jour ; une fois l'objectif atteint,
+  // Nouvelles questions du jour ; une fois l'objectif atteint,
   // l'entraînement continue sans limite (Core.extraBatch).
   function startDaily() {
     startSession('Révision du jour', () => {
       const t = today();
-      const plan = Core.dailyPlan(QUESTIONS, progress, t, CFG, Math.random);
-      const batch = Core.nextBatch(plan, chunkSize(), Math.random);
+      const batch = Core.dailyPlan(QUESTIONS, progress, t, CFG, Math.random).fresh.slice(0, chunkSize());
       return (batch.length ? batch : Core.extraBatch(QUESTIONS, progress, t, CFG, chunkSize(), Math.random)).map((q) => q.id);
     }, { daily: true });
   }
@@ -469,25 +465,25 @@
         else if (i === pos) b.classList.add('wrong');
         else b.classList.add('dim');
       });
+      const firstTry = !s.done.has(q.id);
       // Une reprise dans la même série met FSRS à jour, mais ne retire pas la question de « Mes erreurs ».
-      Core.recordAnswer(progress, q.id, correct, today(), CFG, { relearn: s.done.has(q.id) });
+      Core.recordAnswer(progress, q.id, correct, today(), CFG, { relearn: !firstTry });
       saveProgress();
-      if (!s.done.has(q.id)) {
+      if (firstTry) {
         s.done.add(q.id);
         s.results.push({ id: q.id, correct: correct });
       }
+      // Erreur au premier essai : la question est reposée une fois, en fin de série.
       let requeued = false;
-      if (!correct) {
-        const n = s.relearn.get(q.id) || 0;
-        // Série continue : charger le paquet suivant d'abord, pour garder l'écart de relearnGap questions.
-        if (s.unlimited && s.index + 1 + CFG.relearnGap > s.items.length) {
+      if (!correct && firstTry) {
+        // Série continue : la dernière question du paquet serait reposée tout de suite ;
+        // on charge d'abord le paquet suivant pour la reposer à la fin de celui-ci.
+        if (s.unlimited && s.index + 1 >= s.items.length) {
           s.items.push(...s.source().filter((id) => !s.done.has(id) && !s.items.includes(id)));
         }
-        const pos = Core.relearnPosition(s.index, s.items.length, CFG.relearnGap);
-        // Juste après la correction, la reprise ne servirait à rien : elle reviendra demain.
-        if (n < CFG.relearnMax && pos > s.index + 1) {
-          s.relearn.set(q.id, n + 1);
-          s.items.splice(pos, 0, q.id);
+        // Juste après la correction, la reprise ne servirait à rien : elle reste dans « Mes erreurs ».
+        if (s.index + 1 < s.items.length) {
+          s.items.push(q.id);
           requeued = true;
         }
       }
@@ -495,7 +491,7 @@
       feedback.textContent = '';
       feedback.className = 'feedback ' + (correct ? 'ok' : 'ko');
       feedback.appendChild(el('strong', { text: correct ? '✓ Bonne réponse' : '✗ La bonne réponse est ' + LETTERS[correctPos] }));
-      if (requeued) feedback.appendChild(el('span', { text: 'Elle reviendra dans quelques questions.' }));
+      if (requeued) feedback.appendChild(el('span', { text: 'Tu la reverras à la fin de la série.' }));
       showExplanation(q, order, buttons, after);
       // Les explications s'affichent sous les réponses : on remonte l'énoncé en haut de l'écran
       // (l'image n'est plus utile) pour garder question, réponses et explications visibles.
@@ -555,8 +551,7 @@
   }
 
   function dailyGoalReached() {
-    const plan = Core.dailyPlan(QUESTIONS, progress, today(), CFG, Math.random);
-    return plan.due.length + plan.fresh.length === 0;
+    return Core.dailyPlan(QUESTIONS, progress, today(), CFG, Math.random).fresh.length === 0;
   }
 
   function renderSessionEnd(s) {
