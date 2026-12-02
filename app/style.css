@@ -106,6 +106,7 @@ h1, h2, h3, p { margin: 0; }
   transition: transform .08s ease, filter .15s ease;
 }
 .btn:active { transform: scale(.98); }
+a.btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 .btn:disabled { opacity: .4; cursor: default; }
 .btn.big { font-size: 19px; min-height: 58px; width: 100%; }
 .btn.primary { background: var(--primary); color: var(--primary-text); }

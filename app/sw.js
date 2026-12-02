@@ -6,7 +6,7 @@ const SHELL_CACHE = 'shell-v1';
 const IMAGE_CACHE = 'images-v1';
 const SHELL_FILES = [
   './', 'index.html', 'style.css', 'app.js', 'core.js', 'config.js', 'data.js', 'explanations.js',
-  'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
+  'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'fiche.html',
 ];
 
 self.addEventListener('install', (event) => {

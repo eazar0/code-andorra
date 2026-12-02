@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code andorran par cœur</title>
+<meta name="theme-color" content="#F2F3EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<!-- Copie de la fiche publiée en ligne. Pas de police téléchargée : polices du système, pour marcher hors ligne. -->
+<style>
+/* Layout : fiche de révision façon signalisation routière — barre collante (filtres + sommaire), puis une section par thème en grille de cartes. */
+:root {
+  --bg: #F2F3EF;
+  --surface: #FFFFFF;
+  --ink: #15191E;
+  --muted: #59626E;
+  --line: #D8DCE1;
+  --accent: #0A4DA2;      /* bleu panneau */
+  --danger: #B50E28;      /* rouge panneau, pour le texte */
+  --hl: #FFE9A3;          /* fond des valeurs à retenir */
+  --hl-ink: #15191E;
+  --mask: #C6CCD4;
+  --star: #C98A00;
+  --chip: #E7EAEE;
+  /* Couleurs réelles des panneaux : identiques dans les deux thèmes */
+  --sign-red: #C8102E;
+  --sign-blue: #0A4DA2;
+  --sign-white: #FFFFFF;
+  --sign-yellow: #F6C21A;
+  --sign-ink: #111111;
+  --font-display: "Overpass", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121519; --surface: #1B1F25; --ink: #E8EBEE; --muted: #9AA3AE; --line: #2D333B;
+    --accent: #7DB0FF; --danger: #FF6B7A; --hl: #463A12; --hl-ink: #FFE9A3; --mask: #3B424C;
+    --star: #F2B53A; --chip: #262B32; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121519; --surface: #1B1F25; --ink: #E8EBEE; --muted: #9AA3AE; --line: #2D333B;
+  --accent: #7DB0FF; --danger: #FF6B7A; --hl: #463A12; --hl-ink: #FFE9A3; --mask: #3B424C;
+  --star: #F2B53A; --chip: #262B32; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1120px; margin: 0 auto; }
+
+/* ---------- En-tête ---------- */
+.intro { padding-block: 28px 18px; display: grid; gap: 14px; }
+.eyebrow { font-family: var(--font-display); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; color: var(--muted); margin: 0; }
+h1 { font-family: var(--font-display); font-weight: 900; font-size: clamp(30px, 6vw, 46px); line-height: 1; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+.lead { margin: 0; max-width: 66ch; color: var(--muted); }
+.howto { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.howto li { display: flex; gap: 8px; align-items: baseline; }
+.howto b { font-family: var(--font-display); font-weight: 900; color: var(--accent); }
+
+/* ---------- Barre collante ---------- */
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+}
+.bar-inner { max-width: 1120px; margin: 0 auto; display: grid; gap: 8px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toggle {
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: 6px 14px; display: inline-flex; gap: 8px; align-items: center;
+}
+.toggle[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.toggle:focus-visible, .chips a:focus-visible, .v:focus-visible { outline: 3px solid var(--sign-yellow); outline-offset: 2px; }
+.hint { font-size: 13px; color: var(--muted); }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
+.chips a {
+  flex: none; text-decoration: none; color: var(--ink); background: var(--chip);
+  border-radius: 6px; padding: 4px 10px; font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.chips a:hover { background: var(--line); }
+
+/* ---------- Sections ---------- */
+section.sec { padding-top: 34px; scroll-margin-top: 104px; }
+.sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.sec-head svg { width: 38px; height: 38px; flex: none; }
+h2 { font-family: var(--font-display); font-weight: 900; font-size: clamp(22px, 4vw, 28px); margin: 0; line-height: 1.1; text-wrap: balance; }
+.weight { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+h3 { font-family: var(--font-display); font-weight: 800; font-size: 16px; margin: 0 0 8px; letter-spacing: .01em; }
+
+ul.f { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+ul.f li { position: relative; padding-left: 18px; }
+ul.f li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+ul.f li.s::before { content: "★"; background: none; width: auto; height: auto; top: 0; left: 0; color: var(--star); font-size: 13px; }
+.ca { font-style: italic; color: var(--muted); font-size: .92em; }
+.no { color: var(--danger); font-weight: 700; }
+
+/* Valeur à mémoriser */
+.v {
+  font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums;
+  background: var(--hl); color: var(--hl-ink); border-radius: 4px; padding: 0 .28em;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+body.quiz .v { background: var(--mask); color: transparent; cursor: pointer; user-select: none; }
+body.quiz .v.shown { background: var(--hl); color: var(--hl-ink); }
+
+/* Tableaux */
+.tw { overflow-x: auto; margin-inline: -4px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-display); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+tbody tr:last-child td { border-bottom: 0; }
+tr.s td:first-child::before { content: "★ "; color: var(--star); }
+
+/* Tuiles de chiffres */
+.tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.tile .v { font-size: 24px; line-height: 1.15; justify-self: start; padding: 0 .3em; }
+.tile span:last-child { font-size: 13.5px; color: var(--ink); }
+
+/* Chaîne de priorité */
+.chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 10px; }
+.chain span { font-family: var(--font-display); font-weight: 800; background: var(--chip); border-radius: 6px; padding: 4px 9px; font-size: 14px; }
+.chain i { font-style: normal; color: var(--muted); font-weight: 700; }
+
+/* Légende des panneaux */
+.legend { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+.legend div { display: flex; gap: 10px; align-items: center; font-size: 13.5px; }
+.legend svg { width: 40px; height: 40px; flex: none; }
+.legend b { display: block; font-family: var(--font-display); font-weight: 800; }
+
+/* Marquages dessinés */
+.marks { display: grid; gap: 8px; }
+.mk { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: center; font-size: 14px; }
+.road { height: 26px; border-radius: 4px; background: #3A3F46; position: relative; overflow: hidden; }
+.road::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 4px; transform: translateY(-50%); }
+.road.cont::after { background: #fff; }
+.road.disc::after { background: repeating-linear-gradient(90deg, #fff 0 12px, transparent 12px 22px); }
+.road.mix::after { height: 10px; background: linear-gradient(#fff 0 3px, transparent 3px 7px, transparent 7px), repeating-linear-gradient(90deg, #fff 0 10px, transparent 10px 18px); background-size: 100% 100%, 100% 3px; background-position: 0 0, 0 7px; background-repeat: no-repeat, repeat-x; }
+.road.rev::before, .road.rev::after { content: ""; position: absolute; left: 6px; right: 6px; height: 3px; background: repeating-linear-gradient(90deg, #fff 0 8px, transparent 8px 13px); }
+.road.rev::before { top: 6px; } .road.rev::after { top: auto; bottom: 6px; transform: none; height: 3px; }
+.road.yc::after { background: var(--sign-yellow); top: auto; bottom: 3px; transform: none; }
+.road.yd::after { background: repeating-linear-gradient(90deg, var(--sign-yellow) 0 12px, transparent 12px 22px); top: auto; bottom: 3px; transform: none; }
+.road.zz::after { height: 10px; top: auto; bottom: 2px; transform: none; background: linear-gradient(135deg, transparent 35%, var(--sign-yellow) 35% 55%, transparent 55%) 0 0 / 12px 10px, linear-gradient(45deg, transparent 35%, var(--sign-yellow) 35% 55%, transparent 55%) 6px 0 / 12px 10px; }
+.road.blue::after { background: #2F7BE5; top: auto; bottom: 3px; transform: none; }
+.road.grid::after { inset: 3px; height: auto; transform: none; background: repeating-linear-gradient(45deg, var(--sign-yellow) 0 2px, transparent 2px 9px), repeating-linear-gradient(-45deg, var(--sign-yellow) 0 2px, transparent 2px 9px); }
+.road.zeb::after { inset: 3px; height: auto; transform: none; background: repeating-linear-gradient(-55deg, #fff 0 4px, transparent 4px 10px); }
+
+/* Moto : commandes */
+.moto { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; text-align: center; font-size: 13.5px; }
+.moto div { background: var(--chip); border-radius: 8px; padding: 8px 6px; }
+.moto b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+
+/* Pièges */
+.traps { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+.trap { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--sign-red); border-radius: 8px; padding: 10px 12px; font-size: 14px; min-width: 0; }
+.trap p { margin: 0; }
+.trap .q { color: var(--muted); font-size: 13px; margin-bottom: 3px; }
+
+/* Lexique */
+.lex { display: grid; gap: 4px 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); margin: 0; }
+.lex div { display: flex; gap: 8px; align-items: baseline; border-bottom: 1px dashed var(--line); padding: 4px 0; font-size: 14px; min-width: 0; }
+.lex dt { font-weight: 700; font-style: italic; margin: 0; }
+.lex dd { margin: 0; color: var(--muted); }
+.lex dd::before { content: "→ "; }
+
+/* Filtre ★ */
+body.stars ul.f li:not(.s), body.stars tbody tr:not(.s), body.stars .tile:not(.s), body.stars .trap:not(.s) { display: none; }
+.hidden-by-filter { display: none !important; }
+
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: grid; gap: 6px; max-width: 80ch; }
+footer p { margin: 0; }
+.toggle.home { text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- Pictogrammes de panneaux réutilisés dans les en-têtes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="s-tri" viewBox="0 0 40 40"><path d="M20 4 L37 34 H3 Z" fill="var(--sign-white)" stroke="var(--sign-red)" stroke-width="4" stroke-linejoin="round"/></symbol>
+    <symbol id="s-tri-y" viewBox="0 0 40 40"><path d="M20 4 L37 34 H3 Z" fill="var(--sign-yellow)" stroke="var(--sign-red)" stroke-width="4" stroke-linejoin="round"/></symbol>
+    <symbol id="s-ban" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="var(--sign-white)" stroke="var(--sign-red)" stroke-width="5"/></symbol>
+    <symbol id="s-must" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="var(--sign-blue)"/></symbol>
+    <symbol id="s-info" viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="4" fill="var(--sign-blue)"/></symbol>
+    <symbol id="s-yield" viewBox="0 0 40 40"><path d="M3 6 H37 L20 36 Z" fill="var(--sign-white)" stroke="var(--sign-red)" stroke-width="4" stroke-linejoin="round"/></symbol>
+    <symbol id="s-prio" viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)" fill="var(--sign-yellow)" stroke="var(--sign-white)" stroke-width="3"/><rect x="5.5" y="5.5" width="29" height="29" transform="rotate(45 20 20)" fill="none" stroke="var(--sign-ink)" stroke-width="1"/></symbol>
+    <symbol id="s-stop" viewBox="0 0 40 40"><path d="M13 3 H27 L37 13 V27 L27 37 H13 L3 27 V13 Z" fill="var(--sign-red)" stroke="var(--sign-white)" stroke-width="2"/><text x="20" y="24.5" text-anchor="middle" font-family="Overpass, Arial, sans-serif" font-weight="900" font-size="11" fill="var(--sign-white)">STOP</text></symbol>
+    <symbol id="s-end" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="var(--sign-white)" stroke="#8A9099" stroke-width="2"/><path d="M9 31 L31 9 M12 34 L34 12 M6 28 L28 6" stroke="var(--sign-ink)" stroke-width="2"/></symbol>
+    <symbol id="s-light" viewBox="0 0 40 40"><rect x="12" y="2" width="16" height="36" rx="4" fill="var(--sign-ink)"/><circle cx="20" cy="9" r="4.5" fill="var(--sign-red)"/><circle cx="20" cy="20" r="4.5" fill="var(--sign-yellow)"/><circle cx="20" cy="31" r="4.5" fill="#1FA24A"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="intro">
+    <p class="eyebrow">Examen théorique · Andorre · 40 questions, 35 bonnes réponses</p>
+    <h1>Code andorran par cœur</h1>
+    <p class="lead">Seulement ce qui ne se devine pas : chiffres, conventions, cas particuliers et réponses officielles inattendues. Tout est tiré des 2 781 questions officielles et vérifié contre leurs bonnes réponses. Le bon sens (ralentir sous la pluie, ne pas conduire fatigué…) n’y figure pas.</p>
+    <ol class="howto">
+      <li><b>1</b> Premier passage : tout lire, une fois.</li>
+      <li><b>2</b> Puis « Cacher les valeurs » : récite avant de toucher.</li>
+      <li><b>3</b> La veille : « ★ seulement » + la section Pièges.</li>
+    </ol>
+  </header>
+
+  <nav class="bar" aria-label="Sommaire et filtres">
+    <div class="bar-inner">
+      <div class="controls">
+        <a class="toggle home" href="./">← Application</a>
+        <button class="toggle" id="t-quiz" type="button" aria-pressed="false">🙈 Cacher les valeurs</button>
+        <button class="toggle" id="t-stars" type="button" aria-pressed="false">★ seulement</button>
+        <span class="hint" id="quiz-hint" hidden>Touche une case grise pour la révéler.</span>
+      </div>
+      <div class="chips">
+        <a href="#chiffres">Chiffres</a><a href="#panneaux">Panneaux</a><a href="#marquage">Marquage</a><a href="#vitesse">Vitesse</a><a href="#priorites">Priorités</a><a href="#feux">Feux &amp; agents</a><a href="#depassement">Dépasser &amp; manœuvrer</a><a href="#stationnement">Arrêt &amp; stationnement</a><a href="#eclairage">Éclairage</a><a href="#autoroute">Autoroute &amp; tunnel</a><a href="#securite">Sécurité</a><a href="#usagers">Piétons &amp; deux-roues</a><a href="#montagne">Montagne</a><a href="#conducteur">Conducteur</a><a href="#vehicule">Véhicule</a><a href="#documents">Permis &amp; papiers</a><a href="#accidents">Accidents</a><a href="#pieges">Pièges</a><a href="#lexique">Lexique</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =============== CHIFFRES =============== -->
+  <section class="sec" id="chiffres">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-ban"/><text x="20" y="25" text-anchor="middle" font-family="Overpass, Arial, sans-serif" font-weight="900" font-size="13" fill="var(--sign-ink)">50</text></svg>
+      <h2>Les chiffres en un coup d’œil</h2>
+      <span class="weight">les plus demandés</span>
+    </div>
+    <div class="tiles">
+      <div class="tile s"><b class="v">50 · 60 · 90</b><span>km/h max : ville · route secondaire · route générale</span></div>
+      <div class="tile s"><b class="v">40 km/h</b><span>voiture + remorque en ville (pas 50)</span></div>
+      <div class="tile s"><b class="v">45 km/h</b><span>cyclomoteur, partout</span></div>
+      <div class="tile s"><b class="v">30 km/h</b><span>max avec chaînes (panneau d’obligation)</span></div>
+      <div class="tile s"><b class="v">0,5 g/l</b><span>alcool max dans le sang (voiture, vélo)</span></div>
+      <div class="tile s"><b class="v">0,0 g/l</b><span>marchandises dangereuses, véhicule d’urgence</span></div>
+      <div class="tile s"><b class="v">1,50 m</b><span>écart pour dépasser vélo, moto, piéton… hors agglomération</span></div>
+      <div class="tile s"><b class="v">2 × longueur</b><span>du véhicule dépassé avant de se rabattre</span></div>
+      <div class="tile s"><b class="v">2 min</b><span>en dessous : arrêt ; au-dessus : stationnement</span></div>
+      <div class="tile s"><b class="v">15 jours</b><span>abandonné → fourrière (ou 48 h immobilisé)</span></div>
+      <div class="tile s"><b class="v">9 h, le 1er et le 16</b><span>changement de côté (stationnement par quinzaine)</span></div>
+      <div class="tile s"><b class="v">150 m</b><span>véhicule devant à moins de 150 m : pas de feux de route</span></div>
+      <div class="tile s"><b class="v">100 m</b><span>éclairage minimal des feux de route</span></div>
+      <div class="tile s"><b class="v">40 km/h</b><span>au-delà, hors agglo mal éclairée : feux de route obligatoires</span></div>
+      <div class="tile s"><b class="v">10 m / 50 m</b><span>« mal éclairée » : plaque illisible à 10 m, voiture sombre invisible à 50 m</span></div>
+      <div class="tile s"><b class="v">50 m</b><span>triangles de pré-signalisation (poids lourd : devant et derrière)</span></div>
+      <div class="tile s"><b class="v">150 m</b><span>piéton de nuit hors agglo : visible à cette distance</span></div>
+      <div class="tile s"><b class="v">10 ans · 7 ans</b><span>moins de 10 ans : pas à l’avant · moins de 7 ans : pas passager de moto</span></div>
+      <div class="tile s"><b class="v">10–25 cm</b><span>distance poitrine–volant (airbag)</span></div>
+      <div class="tile s"><b class="v">4 cm</b><span>max entre la tête et l’appui-tête</span></div>
+      <div class="tile s"><b class="v">1,6 mm</b><span>sculptures minimales des pneus ; les changer tous les 5 ans</span></div>
+      <div class="tile s"><b class="v">2 h ou 200 km</b><span>pause de 20 à 30 min</span></div>
+      <div class="tile s"><b class="v">10 ans, jusqu’à 70</b><span>validité du permis B</span></div>
+      <div class="tile s"><b class="v">4 ans → 2 ans → 1 an</b><span>ITV voiture : 1re à 4 ans, puis tous les 2 ans, annuelle dès 11 ans</span></div>
+      <div class="tile s"><b class="v">3 500 kg · 750 kg</b><span>permis B : MMA max · remorque légère</span></div>
+      <div class="tile s"><b class="v">2,55 m · 16,50 m</b><span>largeur max d’un véhicule · longueur max d’un articulé</span></div>
+      <div class="tile s"><b class="v">2,10 m</b><span>au-delà de cette largeur : feux de gabarit</span></div>
+      <div class="tile s"><b class="v">12 m</b><span>plaques jaunes bordées de rouge à l’arrière</span></div>
+      <div class="tile s"><b class="v">15 jours ouvrables</b><span>pour déclarer la vente d’un véhicule</span></div>
+      <div class="tile s"><b class="v">12 mois</b><span>prescription des infractions graves</span></div>
+    </div>
+  </section>
+
+  <!-- =============== PANNEAUX =============== -->
+  <section class="sec" id="panneaux">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-tri"/><text x="20" y="31" text-anchor="middle" font-family="Overpass, Arial, sans-serif" font-weight="900" font-size="16" fill="var(--sign-ink)">!</text></svg>
+      <h2>Panneaux</h2>
+      <span class="weight">≈ 8 questions sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card wide">
+        <h3>Lire un panneau à sa forme et sa couleur</h3>
+        <div class="legend">
+          <div><svg viewBox="0 0 40 40"><use href="#s-tri"/></svg><span><b>Danger</b>triangle bord rouge</span></div>
+          <div><svg viewBox="0 0 40 40"><use href="#s-ban"/></svg><span><b>Interdiction</b>rond bord rouge</span></div>
+          <div><svg viewBox="0 0 40 40"><use href="#s-must"/></svg><span><b>Obligation</b>rond bleu</span></div>
+          <div><svg viewBox="0 0 40 40"><use href="#s-info"/></svg><span><b>Indication</b>carré / rectangle</span></div>
+          <div><svg viewBox="0 0 40 40"><use href="#s-tri-y"/></svg><span><b>Travaux</b>fond jaune, prime sur l’habituel</span></div>
+          <div><svg viewBox="0 0 40 40"><use href="#s-end"/></svg><span><b>Fin</b>barré de traits noirs</span></div>
+          <div><svg viewBox="0 0 40 40"><use href="#s-ban"/><text x="20" y="25" text-anchor="middle" font-family="Overpass, Arial, sans-serif" font-weight="900" font-size="13" fill="var(--sign-ink)">50</text></svg><span><b>Vitesse maximale</b>obligatoire</span></div>
+          <div><svg viewBox="0 0 40 40"><use href="#s-must"/><text x="20" y="25" text-anchor="middle" font-family="Overpass, Arial, sans-serif" font-weight="900" font-size="13" fill="var(--sign-white)">50</text></svg><span><b>Vitesse minimale</b>obligatoire</span></div>
+          <div><svg viewBox="0 0 40 40"><use href="#s-info"/><text x="20" y="25" text-anchor="middle" font-family="Overpass, Arial, sans-serif" font-weight="900" font-size="13" fill="var(--sign-white)">50</text></svg><span><b>Vitesse conseillée</b>même si tout va bien</span></div>
+          <div><svg viewBox="0 0 40 40"><use href="#s-prio"/></svg><span><b>Route prioritaire</b>barré = fin</span></div>
+          <div><svg viewBox="0 0 40 40"><use href="#s-yield"/></svg><span><b>Cédez le passage</b>à droite et à gauche</span></div>
+          <div><svg viewBox="0 0 40 40"><use href="#s-stop"/></svg><span><b>STOP</b>arrêt toujours</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quel panneau l’emporte</h3>
+        <ul class="f">
+          <li class="s">Deux panneaux qui se contredisent : le <b class="v">plus restrictif</b> (STOP + cédez → STOP).</li>
+          <li class="s">Panneaux différents à droite et à gauche : pour aller <b>tout droit</b>, celui de <b class="v">gauche</b>. Pour tourner à droite, celui de droite.</li>
+          <li class="s">Limite de vitesse <b>sous un panneau de danger</b> : valable <b class="v">seulement le temps du danger</b>.</li>
+          <li>Interdiction annoncée avec le nom d’une ville : vaut dans <b class="v">toute la localité</b>.</li>
+          <li>Panneau à message variable : obligatoire ; finit au panneau de fin <b>ou</b> quand la cause disparaît.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Danger : pictogrammes trompeurs</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Dessin</th><th>Signifie</th></tr></thead>
+          <tbody>
+            <tr class="s"><td>Croix fine (X)</td><td><b class="v">priorité à droite</b> au croisement</td></tr>
+            <tr class="s"><td>Trait épais + trait fin</td><td><b class="v">je suis prioritaire</b></td></tr>
+            <tr class="s"><td>Barrière</td><td>passage à niveau <b class="v">avec</b> barrières</td></tr>
+            <tr class="s"><td>Locomotive</td><td>passage à niveau <b class="v">sans</b> barrières</td></tr>
+            <tr class="s"><td>Bosses</td><td><b class="v">canvi de rasant / gual / ressalt / perfil irregular</b></td></tr>
+            <tr><td>Voiture + projections</td><td>gravillons</td></tr>
+            <tr><td>Voiture entourée de points</td><td>visibilité réduite</td></tr>
+            <tr><td>Manche à air</td><td>vent latéral</td></tr>
+            <tr><td>Voiture sur une marche</td><td>dénivelé latéral <span class="ca">(graó)</span></td></tr>
+            <tr><td>Voiture tombant à l’eau</td><td>quai <span class="ca">(moll)</span></td></tr>
+            <tr><td>Avion</td><td>vol rasant (bruit soudain)</td></tr>
+            <tr><td>Cerf · vache</td><td>animaux en liberté · domestiques</td></tr>
+            <tr><td>Point d’exclamation</td><td>autre danger</td></tr>
+            <tr><td>Triangle rouge vide</td><td>« situation de danger »</td></tr>
+            <tr><td>Virages en zigzag</td><td>lire <b class="v">de bas en haut</b> : le 1er coude = 1er virage</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card">
+        <h3>Interdiction : qui est concerné</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Dessin</th><th>Signifie</th></tr></thead>
+          <tbody>
+            <tr class="s"><td>Rond blanc vide</td><td>circulation interdite <b class="v">dans les deux sens</b>, à tous</td></tr>
+            <tr class="s"><td>Disque rouge, barre blanche</td><td><b class="v">sens interdit</b></td></tr>
+            <tr><td>Barre noire horizontale</td><td>arrêt obligatoire (douane, péage)</td></tr>
+            <tr class="s"><td>Voiture seule</td><td>tout véhicule à moteur <b class="v">sauf motos 2 roues sans side-car</b></td></tr>
+            <tr class="s"><td>Moto</td><td>toutes les motos ; <b class="v">3-roues et cyclomoteurs : oui</b></td></tr>
+            <tr class="s"><td>Camion sans chiffre</td><td>tous camions et fourgons, <b class="v">quel que soit le poids</b></td></tr>
+            <tr class="s"><td>Camion + « 3,5 t »</td><td>marchandises de MMA &gt; 3 500 kg, <b class="v">chargé ou vide</b></td></tr>
+            <tr class="s"><td>Tonnage seul (« 5,5 t »)</td><td>tout véhicule dont la <b class="v">MMA</b> dépasse (pas le poids réel)</td></tr>
+            <tr class="s"><td>Hauteur, largeur, longueur</td><td>max <b class="v">chargement compris</b></td></tr>
+            <tr class="s"><td>Camion rouge + voiture</td><td>les camions &gt; 3 500 kg ne dépassent pas ; <b class="v">une voiture peut</b></td></tr>
+            <tr class="s"><td>U barré</td><td>demi-tour interdit ; <b class="v">tourner à gauche reste permis</b></td></tr>
+            <tr><td>Klaxon barré</td><td>sauf pour éviter un accident</td></tr>
+            <tr><td>Citerne + vagues</td><td>plus de <b class="v">1 000 L</b> de produits polluant l’eau</td></tr>
+            <tr><td>« 70 m » entre deux voitures</td><td>garder <b class="v">70 m</b> min, sauf pour dépasser</td></tr>
+            <tr><td>Voiture + remorque</td><td>sauf semi-remorques et remorques à 1 essieu</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card">
+        <h3>Obligation (rond bleu)</h3>
+        <ul class="f">
+          <li class="s">Rond bleu + véhicule : voie <b class="v">obligatoire pour lui et interdite aux autres</b>.</li>
+          <li class="s">Cyclomoteur dessiné : <b class="v">uniquement les cyclomoteurs</b>, les motos sont interdites.</li>
+          <li>Camion dessiné : tous camions et fourgons, quelle que soit la MMA.</li>
+          <li class="s">Phare (entrée de tunnel) : <b class="v">feux de croisement</b>, même en plein jour.</li>
+          <li class="s">Pneu à chaînes : chaînes montées <b>à partir du panneau</b>, <b class="v">30 km/h</b> max.</li>
+          <li>Rond « T » : <b>télépéage uniquement</b> ; carré bleu « T » : télépéage possible.</li>
+          <li>Flèche oblique vers le bas : passer de ce côté de l’obstacle.</li>
+          <li>Vélo : vélos et tricycles. Sur une flèche de voie : + quadricycles.</li>
+          <li>Ronds bleus chiffrés au-dessus des voies : voies lentes obligatoires, rapides réservées ; on garde la droite si possible.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Passages étroits et priorité</h3>
+        <ul class="f">
+          <li class="s">Rond bord rouge, <b>ma flèche rouge</b> : <b class="v">je cède</b>. Son nom officiel : « Prioritat a la direcció contrària ».</li>
+          <li class="s">Carré bleu, <b>ma flèche blanche</b> : <b class="v">j’ai la priorité</b>.</li>
+          <li class="s">STOP : arrêt <b class="v">toujours</b>, même route vide ou barrière levée. Cédez : arrêt <b>seulement si nécessaire</b>.</li>
+          <li>Panonceau « STOP 150 m » sous un cédez : distance jusqu’au STOP suivant.</li>
+          <li>Panonceau d’itinéraire : le trait épais = branche prioritaire, même si elle tourne.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Indication : à reconnaître</h3>
+        <ul class="f">
+          <li class="s">Balises bleues à 3 / 2 / 1 bandes : sortie à <b class="v">300 / 200 / 100 m</b>.</li>
+          <li class="s">Balises blanches à bandes rouges : approche d’un <b class="v">passage à niveau ou pont mobile</b>.</li>
+          <li class="s">Croix de Saint-André : PN <b>sans</b> barrières ; croix <b>double</b> = <b class="v">plusieurs voies ferrées</b>.</li>
+          <li class="s">Piéton sur carré bleu = passage <b class="v">ici</b> ; dans un triangle = passage <b class="v">proche</b>.</li>
+          <li>Sortie sur fond <b>blanc</b> = vers route classique ; fond <b>bleu</b> = vers autoroute / autovia.</li>
+          <li class="s">Nom de ville sur fond <b>blanc</b> : entrée d’agglomération → <b class="v">règles urbaines</b>.</li>
+          <li class="s">Borne « CG 1 km 12 » : <b class="v">CG = route générale, CS = secondaire</b> ; je suis au km 12.</li>
+          <li>Carré bleu, flèche vers le haut : sens unique. Tourner oui, <b class="no">demi-tour non</b>.</li>
+          <li>T à barre rouge : impasse. Bande de gravier : zone de freinage d’urgence.</li>
+          <li>Catadioptres <b>jaunes</b> : bord <b class="v">droit</b> de la chaussée.</li>
+          <li>Voiture blanche sur bleu : voie pour automobiles (barrée de rouge = fin).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Panonceaux et travaux</h3>
+        <ul class="f">
+          <li class="s">« 150 m » sous un danger : <b class="v">distance jusqu’au début</b> du danger.</li>
+          <li class="s">Chiffre <b>entre deux flèches</b> : <b class="v">longueur</b> du tronçon concerné.</li>
+          <li class="s">Pictogramme de pluie, neige ou brouillard : valable <b class="v">seulement par ce temps</b>.</li>
+          <li>Flèche horizontale + distance sous une interdiction : étendue dans le sens de la flèche.</li>
+          <li class="s">Cônes : ne pas franchir la <b class="v">ligne imaginaire</b> qui les relie.</li>
+          <li>Véhicules de travaux et d’urgence : non tenus aux règles pendant l’intervention.</li>
+          <li>Remorque sous un panneau : l’interdiction vise les véhicules avec remorque.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== MARQUAGE =============== -->
+  <section class="sec" id="marquage">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="6" width="36" height="28" rx="4" fill="#3A3F46"/><path d="M6 20 H12 M17 20 H23 M28 20 H34" stroke="var(--sign-white)" stroke-width="3"/></svg>
+      <h2>Marquage au sol</h2>
+      <span class="weight">≈ 1 question sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Lignes</h3>
+        <div class="marks">
+          <div class="mk"><span class="road cont"></span><span><b>Continue</b> : ni franchir ni <b class="v">chevaucher</b>, même derrière un bus lent.</span></div>
+          <div class="mk"><span class="road disc"></span><span><b>Discontinue</b> : dépasser, tourner, demi-tour permis.</span></div>
+          <div class="mk"><span class="road mix"></span><span><b>Mixte</b> : seule compte <b class="v">la ligne de mon côté</b>.</span></div>
+          <div class="mk"><span class="road rev"></span><span><b>Double discontinue de chaque côté</b> : <b class="v">voie réversible</b>, suivre les feux de voie.</span></div>
+        </div>
+        <ul class="f" style="margin-top:10px">
+          <li>Traits qui se rapprochent, flèche courbe sur l’axe : une continue arrive, se rabattre.</li>
+          <li>On peut rouler à gauche d’une continue si la voie est <b class="v">à sens unique</b>.</li>
+          <li>Transversale continue = ligne d’arrêt ; transversale discontinue = cédez.</li>
+          <li>Chiffre peint = <b class="v">vitesse maximale</b>. Triangle peint = cédez.</li>
+          <li class="s">Flèches de voie = direction <b class="v">obligatoire</b> ; stationnement interdit dans cette zone.</li>
+          <li>Deux lignes de petits carrés = passage pour <b>vélos</b>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Couleurs</h3>
+        <div class="marks">
+          <div class="mk"><span class="road yc"></span><span><b>Jaune continu</b> au bord : <b class="v">ni arrêt ni stationnement</b>.</span></div>
+          <div class="mk"><span class="road yd"></span><span><b>Jaune discontinu</b> : <b class="v">stationnement</b> interdit, arrêt permis.</span></div>
+          <div class="mk"><span class="road zz"></span><span><b>Zigzag jaune</b> : stationnement interdit.</span></div>
+          <div class="mk"><span class="road blue"></span><span><b>Bleu</b> : stationnement <b class="v">payant</b> à certaines heures.</span></div>
+          <div class="mk"><span class="road grid"></span><span><b>Quadrillage jaune</b> : ne pas y entrer si on risque d’y <b class="v">rester bloqué</b>.</span></div>
+          <div class="mk"><span class="road zeb"></span><span><b>Zébra blanc</b> : interdit d’y <b class="v">entrer</b>, d’y rouler ou de s’y arrêter.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== VITESSE =============== -->
+  <section class="sec" id="vitesse">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-ban"/><text x="20" y="25" text-anchor="middle" font-family="Overpass, Arial, sans-serif" font-weight="900" font-size="13" fill="var(--sign-ink)">90</text></svg>
+      <h2>Vitesse</h2>
+      <span class="weight">≈ 1 question sur 40, mais les chiffres reviennent partout</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Vitesses maximales</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Véhicule</th><th>Ville</th><th>Route sec.</th><th>Route gén.</th></tr></thead>
+          <tbody>
+            <tr class="s"><td>Voiture, moto</td><td><b class="v">50</b></td><td><b class="v">60</b></td><td><b class="v">90</b></td></tr>
+            <tr class="s"><td>Voiture + remorque</td><td><b class="v">40</b></td><td>—</td><td><b class="v">90</b></td></tr>
+            <tr class="s"><td>Cyclomoteur</td><td colspan="3"><b class="v">45</b> partout</td></tr>
+            <tr class="s"><td>Avec chaînes (panneau)</td><td colspan="3"><b class="v">30</b> max</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>Règles à retenir</h3>
+        <ul class="f">
+          <li class="s">La limite d’un panneau <b class="v">prime</b> sur la limite générale.</li>
+          <li class="s">Rouler anormalement lentement sans raison : <b class="v">interdit sur toute voie</b>. Neige ou verglas = raison valable.</li>
+          <li>Dépasser ne permet pas de dépasser la limite (90 sur route générale).</li>
+          <li>Voie à vitesse minimale : permise si on va au moins à ce chiffre, mais on garde la droite.</li>
+          <li>Rectangle bleu « 70–90 » : <b>intervalle conseillé</b>, pas obligatoire.</li>
+          <li>Ralentir est <b>obligatoire</b> (pas seulement conseillé) : PN, cyclistes, véhicule arrêté, forte pluie.</li>
+          <li>École, marché : allure du <b>pas d’un homme</b>. Zone 30 : piétons prioritaires.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== PRIORITÉS =============== -->
+  <section class="sec" id="priorites">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-prio"/></svg>
+      <h2>Priorités et intersections</h2>
+      <span class="weight">≈ 2 questions sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card wide">
+        <h3>Qui l’emporte sur qui</h3>
+        <div class="chain"><span>Agent</span><i>›</i><span>Balisage (cônes)</span><i>›</i><span>Feux</span><i>›</i><span>Panneaux</span><i>›</i><span>Marquage</span></div>
+        <ul class="f">
+          <li class="s">Feu <b>vert</b> + panneau STOP : on obéit <b class="v">au feu</b> (pas d’arrêt).</li>
+          <li class="s">Feu <b>orange clignotant</b> + STOP : <b class="v">s’arrêter</b>.</li>
+          <li class="s">Feu en panne ou éteint : <b class="v">priorité à droite</b>.</li>
+          <li>Chantier : l’ouvrier à palette STOP prime sur la signalisation et les priorités.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Sans signalisation</h3>
+        <ul class="f">
+          <li class="s">Priorité <b class="v">à droite</b>, envers tous (vélo, charrette compris).</li>
+          <li class="s">Trains et trams : prioritaires <b class="v">de droite comme de gauche</b>. Sauf si ma route est signalée prioritaire.</li>
+          <li class="s">Route goudronnée prioritaire sur un chemin <b class="v">non goudronné</b>, même venant de droite.</li>
+          <li class="s">Giratoire : priorité à ceux <b class="v">déjà dans l’anneau</b>. Le centre se laisse à gauche.</li>
+          <li class="s">Sortie de garage, parking, propriété, chemin privé : <b class="v">céder à tous</b>.</li>
+          <li class="s">Voie d’accélération : <b class="v">aucune</b> priorité.</li>
+          <li>Deux véhicules tournent à gauche : passe celui qui a sa <b>droite libre</b>.</li>
+          <li>Céder = ne pas obliger l’autre à freiner ou dévier <b>brusquement</b>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Passages étroits et pentes</h3>
+        <ul class="f">
+          <li class="s">Rétrécissement non signalé : <b class="v">premier arrivé</b>.</li>
+          <li class="s">Forte pente : priorité à celui qui <b class="v">monte</b>, celui qui descend cède.</li>
+          <li class="s">Obstacle <b>de mon côté</b> : <b class="v">je cède</b>.</li>
+          <li>En cas de doute : passe le moins maniable, le plus maniable recule.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Véhicules prioritaires et bus</h3>
+        <ul class="f">
+          <li class="s">Ambulance, pompiers, police : prioritaires seulement <b class="v">en service, signaux allumés</b>. Signaux éteints : aucune priorité.</li>
+          <li class="s">Signaux <b>lumineux seuls</b>, sans sirène : <b class="v">prioritaires quand même</b>, si cela ne crée pas de danger.</li>
+          <li class="s">Gyrophare <b>jaune</b> (travaux, véhicule lent) : <b class="v">aucune priorité</b>.</li>
+          <li class="s">En ville, bus et autocars : <b class="v">prioritaires</b> (règle générale). Bus qui quitte son arrêt : s’arrêter si nécessaire.</li>
+          <li>On facilite leur passage, en s’arrêtant si besoin, même si on est prioritaire.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== FEUX & AGENTS =============== -->
+  <section class="sec" id="feux">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-light"/></svg>
+      <h2>Feux tricolores et agents</h2>
+      <span class="weight">≈ 1 à 2 questions sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Feux</h3>
+        <ul class="f">
+          <li class="s">Orange <b>fixe</b> = <b class="v">arrêt comme au rouge</b>, sauf si on ne peut plus s’arrêter sans danger.</li>
+          <li class="s">Orange <b>clignotant</b> = prudence, céder si nécessaire.</li>
+          <li class="s">Rouge clignotant, ou deux rouges en alternance : <b class="v">interdiction temporaire</b> (PN, pompiers, pont mobile).</li>
+          <li class="s">Feu bleu : <b class="v">ça n’existe pas</b>.</li>
+          <li class="s">Flèche verte : passage permis <b class="v">sans priorité</b> (céder).</li>
+          <li class="s">Tu bloques ceux qui veulent tourner sur la flèche verte de droite : <b class="v">tourne à droite</b>.</li>
+          <li>Flèche noire sur rouge : interdit <b>seulement</b> dans cette direction.</li>
+          <li class="s">Feu à silhouette de vélo : <b class="v">vélos ET cyclomoteurs</b>.</li>
+          <li class="s">Deux feux différents : tout droit ou à gauche → feu de <b class="v">gauche</b> ; à droite → feu de droite.</li>
+          <li>Feu placé après l’intersection : s’arrêter <b>avant</b> d’y entrer. Rouge sans ligne : à hauteur du feu.</li>
+          <li>Rouge fixe seul au-dessus d’une voie : voie fermée. Rangée de feux jaunes : ne pas franchir la ligne imaginaire.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Feux de voie (carrés, au-dessus des voies)</h3>
+        <ul class="f">
+          <li class="s">Croix rouge <span class="ca">(aspa)</span> : <b class="v">quitter cette voie</b> au plus vite.</li>
+          <li>Flèche verte : voie ouverte ; STOP et cédez restent valables.</li>
+          <li>Flèche oblique : changer de voie dans ce sens.</li>
+          <li>Ne valent que pour <b>la voie en dessous</b>. Avec un feu rond rouge, on s’arrête au feu rond.</li>
+        </ul>
+        <h3 style="margin-top:14px">Gestes des agents</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Geste</th><th>Réponse officielle</th></tr></thead>
+          <tbody>
+            <tr class="s"><td>Bras levé à la verticale</td><td><b class="v">arrêt</b> pour tous ceux qui arrivent ; prime sur le feu vert</td></tr>
+            <tr class="s"><td>Bras tendus à l’horizontale</td><td>arrêt pour ceux de <b class="v">face et de dos</b> ; selon la photo : « seulement ceux qui viennent par derrière »</td></tr>
+            <tr class="s"><td>Bras tendu vers le bas, en oblique</td><td><b class="v">s’arrêter au bord</b> <span class="ca">(parar tocant la vora)</span></td></tr>
+            <tr><td>Ouvrier : bras de haut en bas</td><td>ralentir</td></tr>
+            <tr><td>Quand repartir ?</td><td>il baisse le bras <b>et</b> change de position</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== DÉPASSEMENT & MANŒUVRES =============== -->
+  <section class="sec" id="depassement">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-ban"/><rect x="11" y="16" width="7" height="10" rx="1.5" fill="var(--sign-red)"/><rect x="22" y="16" width="7" height="10" rx="1.5" fill="var(--sign-ink)"/></svg>
+      <h2>Dépasser et manœuvrer</h2>
+      <span class="weight">≈ 3 à 4 questions sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Dépasser</h3>
+        <ul class="f">
+          <li class="s"><b class="v">1,50 m</b> d’écart pour un vélo, VMP, moto, piéton ou attelage, <b>hors agglomération seulement</b>. En ville : écart proportionnel, sans chiffre.</li>
+          <li class="s">Se rabattre en laissant <b class="v">2 fois la longueur</b> du véhicule dépassé.</li>
+          <li class="s">Par la droite : si celui de devant <b class="v">tourne à gauche</b> ; tram au centre de la chaussée ; en ville avec 2 voies ou plus dans le même sens.</li>
+          <li class="s">Même là où c’est interdit : on peut dépasser un <b class="v">cycliste</b> (même en franchissant la continue) et contourner un véhicule <b class="v">immobilisé</b>.</li>
+          <li class="s">Permis : dans un <b class="v">rond-point</b> ; à une intersection au <b class="v">feu vert</b> ; à une intersection si ma route est signalée prioritaire ; en tunnel avec 2 voies ou plus dans mon sens.</li>
+          <li>Interdit : virage ou sommet sans visibilité, près d’un passage piéton, d’un PN, d’une piste cyclable, intersection (règle générale), tunnel à 1 voie par sens.</li>
+          <li class="s">Celui de derrière a déjà mis son clignotant gauche : <b class="v">je ne dépasse pas</b>.</li>
+          <li>Être dépassé : serrer à droite, ne pas accélérer.</li>
+          <li>Route à 3 voies à double sens : la <b>centrale</b> pour dépasser, jamais celle de gauche.</li>
+          <li>Annoncer un dépassement : klaxon <b>hors agglo seulement</b> ; appels de phares, partout.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Manœuvres</h3>
+        <ul class="f">
+          <li class="s"><span class="ca">Canvi de direcció</span> = <b class="v">tourner</b> ≠ <span class="ca">canvi de sentit</span> = <b class="v">demi-tour</b>.</li>
+          <li class="s">Tourner à gauche : double sens → près de l’axe ; 3 voies → <b class="v">voie centrale</b> ; sens unique → <b class="v">bord gauche</b>.</li>
+          <li class="s">Dépassement interdit ⇒ <b class="v">demi-tour interdit</b> aussi. Interdit aussi en tunnel, intersection, virage ou sommet sans visibilité.</li>
+          <li class="s">Demi-tour dans un <b class="v">rond-point</b> : permis.</li>
+          <li class="s">Marche arrière : seulement s’il est <b class="v">impossible d’avancer</b>, sur le minimum de distance. <b class="no">Jamais</b> sur autoroute.</li>
+          <li>En ville : voie choisie selon sa <b>destination</b>. Hors agglo : la voie de droite.</li>
+          <li>Obstacle au centre : double sens → le laisser à gauche ; sens unique → <b>des deux côtés</b>.</li>
+          <li>Mettre le clignotant ne donne <b>aucun droit</b>. Insertion sans déplacement latéral : on signale quand même.</li>
+          <li>Poids lourd qui tourne à droite : se déporte d’abord à gauche.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== STATIONNEMENT =============== -->
+  <section class="sec" id="stationnement">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="var(--sign-blue)" stroke="var(--sign-red)" stroke-width="5"/><path d="M9 9 L31 31" stroke="var(--sign-red)" stroke-width="4.5"/></svg>
+      <h2>Arrêt et stationnement</h2>
+      <span class="weight">≈ 1 à 2 questions sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Panneaux (rond bleu bordé de rouge)</h3>
+        <div class="legend" style="grid-template-columns:1fr">
+          <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="var(--sign-blue)" stroke="var(--sign-red)" stroke-width="5"/><path d="M9 9 L31 31" stroke="var(--sign-red)" stroke-width="4.5"/></svg><span><b>1 barre</b>stationnement interdit, <b class="v">arrêt permis</b></span></div>
+          <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="var(--sign-blue)" stroke="var(--sign-red)" stroke-width="5"/><path d="M9 9 L31 31 M31 9 L9 31" stroke="var(--sign-red)" stroke-width="4.5"/></svg><span><b>Croix</b><b class="v">arrêt et stationnement</b> interdits</span></div>
+          <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="var(--sign-blue)" stroke="var(--sign-red)" stroke-width="5"/><path d="M20 11 V29" stroke="var(--sign-white)" stroke-width="3.5"/></svg><span><b>I</b>interdit les jours <b class="v">impairs</b></span></div>
+          <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="var(--sign-blue)" stroke="var(--sign-red)" stroke-width="5"/><path d="M16 11 V29 M24 11 V29" stroke="var(--sign-white)" stroke-width="3.5"/></svg><span><b>II</b>interdit les jours <b class="v">pairs</b></span></div>
+        </div>
+        <ul class="f" style="margin-top:10px">
+          <li class="s">« 1-15 » : interdit du 1er à 9 h au <b class="v">16 à 9 h</b>. Le 16 à 8 h : <b>encore interdit</b>.</li>
+          <li>Le panneau vaut du côté de la chaussée où il est placé.</li>
+          <li>Panonceau « 20 m » : interdit sur 20 m. Panonceau horaire : heures d’interdiction.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ni arrêt ni stationnement</h3>
+        <ul class="f">
+          <li class="s"><b class="v">Ponts, tunnels, passages inférieurs, passages à niveau</b>.</li>
+          <li class="s">Arrêt de bus, <b class="v">même hors horaire</b>, même à moto.</li>
+          <li class="s">Virages et sommets sans visibilité, intersections, passages piétons, pistes cyclables.</li>
+          <li><span class="ca">Gual</span> (sortie de garage signalée), place PMR, îlot, zébra, trottoir, bord peint en jaune continu.</li>
+          <li>Stationnement interdit (arrêt toléré) : zone de flèches de présélection, double file.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Durées, côté, pente</h3>
+        <ul class="f">
+          <li class="s">Arrêt <b class="v">&lt; 2 min</b> ; stationnement <b class="v">&gt; 2 min</b>.</li>
+          <li class="s">Fourrière : abandonné <b class="v">15 jours</b> ; immobilisé <b class="v">48 h</b> sans changement.</li>
+          <li class="s">À <b>gauche</b> : seulement <b class="v">en ville, en sens unique</b>.</li>
+          <li class="s">Montée : <b class="v">1re</b> + roue contre la bordure, braquée <b class="v">vers le centre</b> de la chaussée.</li>
+          <li class="s">Descente : <b class="v">marche arrière</b> + roues braquées <b class="v">vers le trottoir</b>.</li>
+          <li>Toujours : frein à main, contact coupé. Arrêt interdit ⇒ stationnement interdit.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== ÉCLAIRAGE =============== -->
+  <section class="sec" id="eclairage">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-must"/><path d="M13 14 h7 a6 6 0 0 1 0 12 h-7 Z" fill="var(--sign-white)"/><path d="M23 15 L30 17 M23 20 L30 20 M23 25 L30 23" stroke="var(--sign-white)" stroke-width="2"/></svg>
+      <h2>Éclairage et signaux du véhicule</h2>
+      <span class="weight">≈ 3 questions sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card wide">
+        <h3>Quel feu, quand</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Situation</th><th>Feux</th></tr></thead>
+          <tbody>
+            <tr class="s"><td>Ville la nuit, même mal éclairée</td><td><b class="v">croisement</b> ; feux de route <b class="no">interdits en ville</b></td></tr>
+            <tr class="s"><td>Autoroute bien éclairée, la nuit</td><td><b class="v">croisement</b></td></tr>
+            <tr class="s"><td>Hors agglo mal éclairée, &gt; 40 km/h</td><td><b class="v">route</b> obligatoires ; croisement si on éblouit</td></tr>
+            <tr class="s"><td>Tunnel, passage inférieur, même de jour</td><td><b class="v">croisement</b></td></tr>
+            <tr class="s"><td>Moto, de jour</td><td><b class="v">croisement</b>, sur toute voie</td></tr>
+            <tr class="s"><td>Neige légère, brouillard peu épais</td><td>antibrouillard <b class="v">avant seulement</b> (arrière interdit)</td></tr>
+            <tr class="s"><td>Conditions particulièrement défavorables</td><td>antibrouillard <b class="v">arrière</b> permis</td></tr>
+            <tr><td>Forte pluie, neige, brouillard</td><td>croisement obligatoire ; feux de route permis mais déconseillés</td></tr>
+            <tr class="s"><td>Stationné en ville bien éclairée</td><td><b class="v">aucun</b></td></tr>
+            <tr class="s"><td>Stationné, traversée mal éclairée</td><td><b class="v">position</b> (ou stationnement si garé en ligne)</td></tr>
+            <tr class="s"><td>En panne la nuit</td><td><b class="v">position + détresse</b> ; de jour sur autoroute : détresse</td></tr>
+            <tr><td>Croisement dans un virage serré</td><td>celui qui a le virage <b>à sa droite</b> baisse ses phares le premier</td></tr>
+            <tr><td>Ébloui</td><td>ralentir, serrer à droite, s’arrêter si besoin</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>Couleurs et seuils</h3>
+        <ul class="f">
+          <li class="s">Feux avant (route, position) : <b class="v">blanc ou jaune sélectif</b>. Arrière : rouge.</li>
+          <li class="s">Blanc à l’arrière : autorisé, c’est le <b class="v">feu de recul</b>.</li>
+          <li>Feux stop : rouges, plus intenses que les feux de position. Le 3e feu stop seul ne suffit pas.</li>
+          <li class="s">Catadioptres arrière : rouges <b class="v">non triangulaires</b>, visibles à 100 m (1 sur moto, 2 sinon).</li>
+          <li class="s">Deux catadioptres rouges <b>triangulaires</b> : <b class="v">remorque</b>.</li>
+          <li class="s">Triangle rouge réfléchissant : véhicule lent, <b class="v">40 km/h</b> max. Gyrophare jaune : véhicule spécial ≤ 40 km/h.</li>
+          <li class="s">Feux de gabarit : largeur <b class="v">&gt; 2,10 m</b> (une question ajoute : et longueur ≥ 6 m). Allumés en tunnel à toute heure.</li>
+          <li>Feu de plaque : plaque arrière seulement, du coucher au lever du soleil.</li>
+          <li>Feux de position : s’allument avec croisement, route et antibrouillard.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Klaxon et gestes du conducteur</h3>
+        <ul class="f">
+          <li class="s">En ville : klaxon <b class="v">seulement pour éviter un accident</b>.</li>
+          <li class="s">Hors agglo : aussi pour <b class="v">annoncer un dépassement</b>.</li>
+          <li class="s">La nuit : remplacer le klaxon par des <b class="v">appels de phares</b>.</li>
+          <li>Avertisseur multi-tons : interdit.</li>
+          <li class="s">Bras et clignotant se contredisent : <b class="v">le bras l’emporte</b>.</li>
+          <li class="s">Bras gauche horizontal = <b class="v">à gauche</b> ; plié vers le haut = <b class="v">à droite</b> ; paume vers l’arrière = <b class="v">marche arrière</b> ; haut-bas rapide = <b class="v">ralentir</b>.</li>
+          <li>S’arrêter : clignotant du côté de l’arrêt ; freinage fort : feux stop actionnés plusieurs fois.</li>
+          <li>Clignotant : avant la manœuvre, pendant, puis éteint aussitôt après.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== AUTOROUTE & TUNNEL =============== -->
+  <section class="sec" id="autoroute">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-info"/><path d="M8 32 L16 10 M32 32 L24 10 M20 12 V16 M20 20 V25 M20 29 V32" stroke="var(--sign-white)" stroke-width="2.5"/><path d="M10 18 H30" stroke="var(--sign-white)" stroke-width="2"/></svg>
+      <h2>Autoroute et tunnels</h2>
+      <span class="weight">≈ 1 question sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Autoroute</h3>
+        <ul class="f">
+          <li class="s"><b class="v">Ni piétons ni cyclomoteurs</b>. Aucun croisement à niveau, donc aucun PN.</li>
+          <li class="s">Marche arrière et demi-tour : <b class="v">jamais</b>.</li>
+          <li class="s">Pas obligé de céder à celui qui s’insère par la droite.</li>
+          <li>Bande d’arrêt d’urgence : seulement en cas d’urgence (panne, accident, malaise).</li>
+          <li class="s">Voiture en panne : <b class="v">ne peut pas</b> être remorquée par une autre voiture.</li>
+          <li>Temps de réaction <b>plus long</b> (monotonie).</li>
+          <li>Bouchon sur toutes les voies : changer de voie seulement pour sortir.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Tunnel</h3>
+        <ul class="f">
+          <li class="s">Demi-tour : <b class="v">interdit</b>. Dépassement : seulement avec <b class="v">2 voies ou plus</b> dans mon sens.</li>
+          <li class="s">Arrêt de plus de 2 min : <b class="v">couper le moteur</b> + feux de position.</li>
+          <li class="s">Arrêt d’urgence : moteur coupé + <b class="v">détresse + position</b>.</li>
+          <li>Panne qui laisse rouler : continuer jusqu’à la sortie. Panne immobilisante : laisser la voiture, aller au refuge ou à la sortie.</li>
+          <li>Feu rouge à l’entrée : ne pas entrer. Panneau avec renfoncement : refuge <span class="ca">(apartador)</span>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== SÉCURITÉ =============== -->
+  <section class="sec" id="securite">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-must"/><circle cx="20" cy="11" r="3.2" fill="var(--sign-white)"/><path d="M14 30 V19 h12 V30 M14 18 L26 28" stroke="var(--sign-white)" stroke-width="2.5" fill="none"/></svg>
+      <h2>Sécurité : ceinture, enfants, casque</h2>
+      <span class="weight">≈ 2 à 3 questions sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Ceinture</h3>
+        <ul class="f">
+          <li class="s">Tous les occupants, partout. Dispensés : <b class="v">certificat médical d’exemption</b>.</li>
+          <li>Femme enceinte : obligatoire, sauf dispense médicale expresse.</li>
+          <li class="s">Passager adulte sans ceinture : c’est <b class="v">le passager</b> qui est responsable.</li>
+          <li>L’airbag ne dispense pas de la ceinture.</li>
+          <li>Sangle du bas sur les <b>os des hanches</b> ; du haut sur la clavicule.</li>
+          <li><b>Effet sous-marin</b> : glisser sous la sangle (coussin, manteau, dossier trop incliné).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Enfants</h3>
+        <ul class="f">
+          <li class="s">Moins de <b class="v">10 ans</b> : pas à l’avant, s’il y a des places arrière.</li>
+          <li>Exception : moins de 1 an à l’avant si l’arrière est plein d’enfants en siège.</li>
+          <li class="s">Siège <b>dos à la route</b> à l’avant : <b class="v">désactiver l’airbag</b>.</li>
+          <li class="s">Siège choisi selon <b class="v">poids et taille</b> (pas l’âge). Place la plus sûre : arrière centre.</li>
+          <li class="s">Moins de <b class="v">7 ans</b> : interdit comme passager de moto.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Deux-roues</h3>
+        <ul class="f">
+          <li class="s">Moto : <b class="v">casque attaché + gants</b>, toujours.</li>
+          <li class="s">Passager sans casque : <b class="v">le conducteur</b> est responsable.</li>
+          <li>Moto avec structure d’autoprotection + ceinture : pas de casque, ceinture obligatoire.</li>
+          <li>Casque à changer après <b>tout</b> choc ; couleurs claires plus sûres.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Airbag, appui-tête, distances</h3>
+        <ul class="f">
+          <li class="s">Airbag : <b class="v">10 à 25 cm</b> du volant ; <b>aucun</b> entretien. Lunettes : <b>pas</b> dangereuses.</li>
+          <li class="s">Appui-tête : haut au niveau du <b>haut de la tête</b>, <b class="v">4 cm</b> max ; aussi à l’arrière. Protège du coup du lapin (chocs par l’arrière).</li>
+          <li class="s">Distance de sécurité <b class="v">doublée</b> quand la météo réduit la visibilité.</li>
+          <li>Sur route à une voie par sens : laisser de la place pour que celui de derrière puisse me doubler.</li>
+          <li>Temps de réaction : de la vue de l’obstacle à l’appui sur le frein.</li>
+          <li>Sécurité <b>passive</b> : ceinture, airbag, appui-tête, casque, carrosserie. <b>Active</b> : éclairage, freins, direction.</li>
+          <li>Mains à 10 h 10, bras un peu pliés.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== USAGERS =============== -->
+  <section class="sec" id="usagers">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-tri"/><circle cx="20" cy="17" r="2.4" fill="var(--sign-ink)"/><path d="M20 20 V26 M20 26 L17 31 M20 26 L23 31 M16 22 H24" stroke="var(--sign-ink)" stroke-width="2"/></svg>
+      <h2>Piétons, cyclistes, deux-roues</h2>
+      <span class="weight">≈ 2 questions sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Piétons</h3>
+        <ul class="f">
+          <li class="s">Hors agglo, sans trottoir : marcher <b class="v">à gauche</b>, face aux voitures.</li>
+          <li class="s">Mais cyclomoteur <b>poussé à pied</b> : <b class="v">à droite</b>.</li>
+          <li class="s">La nuit hors agglo : élément réfléchissant visible à <b class="v">150 m</b>. Groupe : blanc ou jaune devant, rouge derrière.</li>
+          <li class="s">Je tourne et un piéton traverse la rue où j’entre : <b class="v">il est prioritaire</b>, même sans passage piéton. Pareil pour les animaux.</li>
+          <li>Ne jamais faire signe à un piéton de traverser.</li>
+          <li>Trottoir réservé aux vélos : interdit aux piétons.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Vélos, cyclomoteurs, motos</h3>
+        <ul class="f">
+          <li class="s">Groupe de cyclistes : si le <b>premier</b> est engagé, <b class="v">tout le groupe passe</b>.</li>
+          <li class="s">Vélos à deux de front : permis, <b>sauf</b> sans visibilité ou s’ils créent un bouchon. Sur l’accotement, côte à côte : seulement les vélos.</li>
+          <li class="s">Cyclomoteur : <b class="v">accotement de droite</b> s’il est praticable. Moto : <b class="v">sur la chaussée</b>.</li>
+          <li class="s">Passager : moto <b class="v">plus de 7 ans</b>, assis derrière ; cyclomoteur : conducteur majeur + passager autorisé sur la carte grise ; vélo : conducteur majeur, enfant sur siège homologué.</li>
+          <li class="s">Moto avec passager : la roue arrière se bloque <b class="v">plus difficilement</b>.</li>
+          <li>Moto en virage serré lent : pas de frein avant. Tenue en cuir, pas de sandales.</li>
+          <li>Troupeaux : au pas, à droite, en petits groupes.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== MONTAGNE =============== -->
+  <section class="sec" id="montagne">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-tri"/><path d="M20 15 V29 M14 18 L26 26 M26 18 L14 26" stroke="var(--sign-ink)" stroke-width="2"/></svg>
+      <h2>Montagne, neige et météo</h2>
+      <span class="weight">≈ 1 question sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Neige et verglas</h3>
+        <ul class="f">
+          <li class="s">Chaînes sur les <b class="v">roues motrices</b>. Rond bleu à chaînes : obligatoires dès le panneau, <b class="v">30 km/h</b> max.</li>
+          <li class="s">Neige : rapport <b class="v">le plus haut possible</b> ; démarrer en <b class="v">2e</b> ; rouler dans les traces.</li>
+          <li class="s">Verglas : freinage jusqu’à <b class="v">10 fois</b> plus long. Signe : direction anormalement légère.</li>
+          <li>Rouler sous la vitesse minimale : permis sur neige ou verglas.</li>
+          <li>Panneau « Tancat » sur un col : fermé à <b>tous</b> les véhicules.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pentes, pluie, vent</h3>
+        <ul class="f">
+          <li class="s">Forte pente, croisement difficile : priorité à celui qui <b class="v">monte</b>.</li>
+          <li>Descente : jamais au point mort ; rapport court. Descente dangereuse en 4e : passer en 3e ou moins dès le début.</li>
+          <li class="s">Les <b class="v">premières gouttes</b> rendent la route la plus glissante (poussière + graisse).</li>
+          <li>Vent fort venant de gauche : tenir le volant vers la gauche. Moto : le pire, ce sont les rafales latérales.</li>
+          <li>Pluie torrentielle : se garer en lieu sûr, feux de position allumés.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== CONDUCTEUR =============== -->
+  <section class="sec" id="conducteur">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-ban"/><path d="M15 12 h10 l-2 9 a3 3 0 0 1 -6 0 Z M20 24 V29 M16 29 H24" stroke="var(--sign-ink)" stroke-width="2" fill="none"/><path d="M9 31 L31 9" stroke="var(--sign-red)" stroke-width="3.5"/></svg>
+      <h2>Le conducteur : alcool, drogues, fatigue</h2>
+      <span class="weight">≈ 5 questions sur 40, souvent du bon sens</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Alcool</h3>
+        <ul class="f">
+          <li class="s"><b class="v">0,5 g/l</b> de sang : voiture et vélo. <b class="v">0,0 g/l</b> : marchandises dangereuses, véhicules d’urgence.</li>
+          <li class="s">Pic d’alcoolémie : <b class="v">30 à 90 min</b> après avoir bu, ou « <b class="v">1 h</b> après la dernière dose », selon l’option proposée.</li>
+          <li class="s">Café, eau, chewing-gum, manger : <b class="v">ne font pas baisser</b> le taux. En dormant, l’élimination est <b>plus lente</b>.</li>
+          <li>Manger retarde seulement l’absorption ; à jeun, elle est plus rapide.</li>
+          <li class="s">Plus sensibles : <b class="v">moins de 18 ans, plus de 65 ans</b>, les femmes.</li>
+          <li>Effets à cocher : vision en tunnel, plus sensible à l’éblouissement.</li>
+          <li class="s">Contrôle : tous les conducteurs + tout usager impliqué dans un accident comme responsable possible. Positif ou refus : <b class="v">immobilisation</b>.</li>
+          <li>Tests de drogues : obligatoires comme ceux d’alcool.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Drogues et médicaments</h3>
+        <div class="tw"><table>
+          <tbody>
+            <tr class="s"><td>LSD</td><td>effets pendant <b class="v">10 à 12 h</b></td></tr>
+            <tr><td>Cannabis</td><td>somnolence, réaction plus lente</td></tr>
+            <tr><td>Cocaïne</td><td>agressivité, impulsivité</td></tr>
+            <tr><td>Ecstasy</td><td>illusions, plus d’éblouissement</td></tr>
+            <tr><td>Amphétamines</td><td>masquent la fatigue</td></tr>
+            <tr class="s"><td>Stimulants au volant</td><td><b class="v">jamais</b></td></tr>
+            <tr><td>Antihistaminiques modernes</td><td>plus sûrs (jamais avec alcool)</td></tr>
+            <tr><td>Café</td><td>peut modifier l’effet des médicaments</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>Fatigue</h3>
+        <ul class="f">
+          <li class="s">Pause de <b class="v">20 à 30 min</b> toutes les <b class="v">2 h ou 200 km</b>.</li>
+          <li class="s">Somnolence surtout au <b class="v">petit matin</b> et en <b class="v">début d’après-midi</b>.</li>
+          <li class="s">Signe de fatigue : <b class="v">moins</b> de corrections de trajectoire.</li>
+          <li class="s">Habitacle : <b class="v">18–22 °C</b> (confort) ; <b class="v">20–23 °C</b> si la question parle de prévenir la fatigue.</li>
+          <li>Microsommeil : quelques secondes. Le seul vrai remède : dormir.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Téléphone et distractions</h3>
+        <ul class="f">
+          <li class="s">Mains libres seulement, <b class="v">sans casque ni écouteurs</b>.</li>
+          <li class="s">Conversation de plus d’<b class="v">1 min 30</b> : on rate beaucoup de signaux, même en mains libres.</li>
+          <li>Moment le plus dangereux : <b>raccrocher et ranger</b> le téléphone. Accident typique : sortie de route.</li>
+          <li>GPS : jamais dans la zone de l’airbag.</li>
+          <li class="s">Fumer en conduisant : <b class="v">pas interdit</b>. Jeter le mégot par la fenêtre : interdit.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== VÉHICULE =============== -->
+  <section class="sec" id="vehicule">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-info"/><path d="M9 24 h22 v-4 l-4 -6 h-14 l-4 6 Z" fill="var(--sign-white)"/><circle cx="14" cy="26" r="3" fill="var(--sign-white)" stroke="var(--sign-blue)" stroke-width="1.5"/><circle cx="26" cy="26" r="3" fill="var(--sign-white)" stroke="var(--sign-blue)" stroke-width="1.5"/></svg>
+      <h2>Véhicule : chargement, pneus, freins</h2>
+      <span class="weight">≈ 4 questions sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card wide">
+        <h3>Chargement qui dépasse</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Véhicule</th><th>Avant</th><th>Arrière</th><th>Côtés</th></tr></thead>
+          <tbody>
+            <tr class="s"><td>Voiture</td><td><b class="v">rien</b></td><td><b class="v">10 %</b> de sa longueur (15 % si indivisible)</td><td><b class="v">rien</b></td></tr>
+            <tr class="s"><td>Marchandises, ≤ 5 m</td><td><b class="v">1/3</b> de la longueur</td><td><b class="v">1/3</b></td><td>—</td></tr>
+            <tr class="s"><td>Marchandises, &gt; 5 m</td><td><b class="v">2 m</b></td><td><b class="v">3 m</b></td><td>—</td></tr>
+            <tr class="s"><td>Largeur &lt; 1 m (moto…)</td><td><b class="v">rien</b></td><td><b class="v">0,25 m</b></td><td><b class="v">0,50 m</b> de chaque côté de l’axe</td></tr>
+          </tbody>
+        </table></div>
+        <ul class="f" style="margin-top:10px">
+          <li class="s">Plus de <b class="v">1 m</b> à l’arrière : panneau à bandes rouges et blanches + feu rouge la nuit.</li>
+          <li>Plus de <b class="v">0,40 m</b> sur le côté, la nuit : blanc devant, rouge derrière. À moto, pas besoin de signaler.</li>
+          <li>Coffre ou portes arrière ouverts pour charger plus : interdit. Rien ne sort par les vitres.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Plaques sur les véhicules</h3>
+        <ul class="f">
+          <li class="s">Rectangles jaunes bordés de rouge : véhicule de plus de <b class="v">12 m</b>.</li>
+          <li class="s">Carré jaune de 20 cm : dépasse le <b class="v">poids ou les dimensions</b> max.</li>
+          <li class="s">Carré orange de 40 cm, devant et derrière : matières <b class="v">dangereuses ou inflammables</b>.</li>
+          <li class="s">Plaque <b>CC</b> : corps <b class="v">consulaire</b>. Plaque « AND » à l’étranger : <b class="v">toujours</b>.</li>
+          <li>Plaques délivrées par l’<b>ACA</b> ; rien autour, sauf le distinctif AND.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Dimensions et dotation</h3>
+        <ul class="f">
+          <li class="s">Largeur max <b class="v">2,55 m</b> (frigorifique : 2,60 m). Articulé : <b class="v">16,50 m</b>. Camion + remorque : <b class="v">18,75 m</b>.</li>
+          <li class="s">Remorque légère : <b class="v">750 kg</b> max.</li>
+          <li class="s">Obligatoires : <b class="v">roue de secours</b>, ampoules de rechange + outils. Extincteur : <b class="no">non</b>.</li>
+          <li>Gilet : jaune, orange ou rouge, homologué ; laissé au soleil, il perd ses propriétés.</li>
+          <li>Moto, cyclomoteur, 3-roues : peuvent tirer une remorque, <b>de jour</b>.</li>
+          <li>Enfant = une place entière ; le conducteur compte dans les places.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Rétroviseurs</h3>
+        <ul class="f">
+          <li class="s">Voiture : gauche <b class="v">toujours</b> ; intérieur + gauche suffisent.</li>
+          <li class="s">Vue arrière masquée (bagages, remorque) : <b class="v">2 extérieurs</b>.</li>
+          <li class="s">Moto ≤ 100 km/h : <b class="v">1 à gauche</b> ; au-delà : <b class="v">2</b>. Cyclomoteur : gauche obligatoire.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pneus et roues</h3>
+        <ul class="f">
+          <li class="s">Sculptures : <b class="v">1,6 mm</b> min. Changer tous les <b class="v">5 ans</b>, même non usés.</li>
+          <li class="s">Pression : <b class="v">1 à 2 fois par mois</b>, pneus froids. Celle du constructeur, jamais modifiée en hiver.</li>
+          <li><b class="v">+200 g</b> : normal si mesuré à chaud.</li>
+          <li>Lettre <b>R</b> sur le pneu : <b class="v">170 km/h</b>. Même type sur un même essieu.</li>
+          <li class="s">Volant qui vibre à une certaine vitesse : roues <b class="v">déséquilibrées</b>. Roues qui rebondissent : amortisseurs.</li>
+          <li>Sous-gonflé : surconsommation, éclatement. Surgonflé : moins d’adhérence.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Freins et conduite</h3>
+        <ul class="f">
+          <li class="s">Frein de pied : <b class="v">4 roues</b> ; frein à main : roues <b class="v">arrière</b>.</li>
+          <li class="s"><b>Fading</b> : freins moins efficaces après un usage trop continu.</li>
+          <li class="s">ABS : freiner <b class="v">à fond et maintenir</b>, même si la pédale vibre. Sans ABS : à fond sans bloquer.</li>
+          <li>ESP : toujours combiné avec l’ABS.</li>
+          <li class="s">L’arrière dérape : braquer <b class="v">du même côté</b>.</li>
+          <li>Freins mouillés : petits coups de frein répétés.</li>
+          <li class="s">Essence : partir <b class="v">tout de suite</b> ; diesel : attendre <b class="v">quelques secondes</b>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Commandes de la moto</h3>
+        <div class="moto">
+          <div><b>Main gauche</b><span class="v">embrayage</span></div>
+          <div><b>Main droite</b><span class="v">accélérateur + frein avant</span></div>
+          <div><b>Pied gauche</b><span class="v">vitesses</span></div>
+          <div><b>Pied droit</b><span class="v">frein arrière</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Moteur et pollution</h3>
+        <ul class="f">
+          <li class="s">Température idéale du moteur : <b class="v">85 à 90 °C</b>.</li>
+          <li>Fumée très noire : <b>filtre à air</b> sale. Niveau d’huile : moteur froid, à plat.</li>
+          <li class="s">Rendement : <b class="v">38 %</b> au mieux, <b class="v">17 %</b> en ville.</li>
+          <li class="s"><b class="v">1 litre</b> d’huile usagée pollue <b class="v">1 million de litres</b> d’eau.</li>
+          <li>Éco-conduite : <b class="v">10 à 25 %</b> de carburant en moins.</li>
+          <li>Faire le plein : moteur, feux et téléphone coupés.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== DOCUMENTS =============== -->
+  <section class="sec" id="documents">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="22" rx="3" fill="var(--sign-blue)"/><text x="20" y="25" text-anchor="middle" font-family="Overpass, Arial, sans-serif" font-weight="900" font-size="12" fill="var(--sign-white)">AND</text></svg>
+      <h2>Permis, papiers, sanctions</h2>
+      <span class="weight">≈ 2 questions sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card wide">
+        <h3>Catégories de permis</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Permis</th><th>Autorise</th></tr></thead>
+          <tbody>
+            <tr class="s"><td>Llicència</td><td><b class="v">cyclomoteurs</b></td></tr>
+            <tr class="s"><td>B</td><td>voitures et camions jusqu’à <b class="v">3 500 kg</b> de MMA + remorque ≤ <b class="v">750 kg</b> ; <b class="no">jamais</b> moto ni cyclomoteur</td></tr>
+            <tr><td>B + remorque &gt; 750 kg</td><td>si MMA de la remorque ≤ <b>poids à vide</b> de la voiture et ensemble ≤ 3 500 kg</td></tr>
+            <tr class="s"><td>B2</td><td><b class="v">taxi en service</b></td></tr>
+            <tr><td>A1</td><td>moto avec side-car : oui</td></tr>
+            <tr class="s"><td>A2 ou A</td><td>moto de plus de <b class="v">125 cm³</b></td></tr>
+            <tr class="s"><td>A</td><td>moto de plus de <b class="v">35 kW</b></td></tr>
+            <tr><td>D1</td><td>10 places, 2 850 kg + remorque de 650 kg</td></tr>
+            <tr class="s"><td>J</td><td><b class="v">16 à 18 ans</b>, valable <b class="v">3 ans</b> max, contrôles possibles, <b class="no">pas hors d’Andorre</b> ; accompagnateur refusé si plus d’un retrait de permis en <b class="v">4 ans</b></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>Validité, ITV, documents</h3>
+        <ul class="f">
+          <li class="s">Permis B : <b class="v">10 ans</b>, jusqu’à <b class="v">70 ans</b>. Périmé : interdit de conduire, renouveler sans examen.</li>
+          <li class="s">ITV voiture : 1re à <b class="v">4 ans</b>, puis tous les <b class="v">2 ans</b>, <b class="v">chaque année</b> dès 11 ans. Moto : tous les 2 ans.</li>
+          <li>Fourgon ≤ 3 500 kg de 6 à 10 ans, camping-car de plus de 6 ans : ITV annuelle. Véhicule transformé : ITV extraordinaire.</li>
+          <li class="s">À bord : <b class="v">carta groga</b> (certificat d’immatriculation) + ITV + assurance (+ permis).</li>
+          <li class="s">La MMA se lit sur le <b class="v">permis de circulation</b>.</li>
+          <li class="s">Vente : prévenir le Registre de Vehicles sous <b class="v">15 jours ouvrables</b>.</li>
+          <li>Permis international : délivré par l’ACA.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Assurance et sanctions</h3>
+        <ul class="f">
+          <li class="s">Assurance obligatoire : véhicules à moteur <b>et cyclomoteurs</b>. Ne couvre <b class="no">ni</b> le conducteur responsable <b class="no">ni</b> sa voiture.</li>
+          <li class="s">Infractions graves prescrites après <b class="v">12 mois</b>.</li>
+          <li class="s">Contester : <b class="v">10 jours ouvrables</b> si c’est la Police, <b class="v">8</b> si c’est le Servei de Circulació.</li>
+          <li class="s">Payer tout de suite ou sous <b class="v">10 jours ouvrables</b> : <b class="v">−50 %</b>.</li>
+          <li>Mineur en infraction : parents solidaires de l’amende.</li>
+          <li>Immobilisation possible : sans autorisation de circuler, bruit ou fumées excessifs, alcool.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Définitions légales</h3>
+        <ul class="f">
+          <li class="s">Cyclomoteur : <b class="v">≤ 50 cm³</b> (ou ≤ 4 kW électrique) et <b class="v">≤ 45 km/h</b>. Au-delà : moto.</li>
+          <li class="s">Quadricycle léger : <b class="v">&lt; 350 kg</b> à vide et ≤ 45 km/h.</li>
+          <li>Véhicule mixte adaptable : <b class="v">9 personnes</b> max, conducteur compris.</li>
+          <li>VMP : engin électrique de déplacement personnel (trottinette, gyropode).</li>
+          <li>Âge d’un véhicule : depuis la 1re immatriculation.</li>
+          <li>Chaussée <span class="ca">(calçada)</span> : pour véhicules <b>et animaux</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== ACCIDENTS =============== -->
+  <section class="sec" id="accidents">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-info"/><rect x="10" y="10" width="20" height="20" fill="var(--sign-white)"/><path d="M20 13 V27 M13 20 H27" stroke="var(--sign-red)" stroke-width="5"/></svg>
+      <h2>Accidents et premiers secours</h2>
+      <span class="weight">≈ 1 question sur 40</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Sur place</h3>
+        <ul class="f">
+          <li class="s">Ordre : <b class="v">se protéger → protéger le lieu → protéger les victimes</b>.</li>
+          <li class="s">Triangles à <b class="v">50 m</b> ; poids lourd : 50 m devant <b>et</b> 50 m derrière. Obligatoires si on gêne, même avec les warnings.</li>
+          <li class="s">Gilet dès qu’on est sur la <b class="v">chaussée ou l’accotement</b>, sur toute voie.</li>
+          <li class="s">« Heure d’or » : la <b class="v">1re heure</b>, quand surviennent la plupart des décès.</li>
+          <li>Rester jusqu’à la police s’il y a des blessés graves. Bloqué sur un PN : dégager les voies d’abord.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Gestes</h3>
+        <ul class="f">
+          <li class="s">Rien à boire ni à manger, <b class="v">même s’il le demande</b>. Pas de coussin sous la tête.</li>
+          <li class="s">Inconscient qui respire : <b class="v">position latérale de sécurité</b> <span class="ca">(posició de defensa)</span>.</li>
+          <li class="s">Casque du motard : <b class="v">ne pas l’enlever</b> (cervicales).</li>
+          <li class="s">Oreille qui saigne : gaze <b class="v">sans presser</b>. Nez : <b class="v">ne jamais tamponner</b>. Bras : comprimer et surélever.</li>
+          <li>Garrot : dernier recours. Brûlure : gazes humides.</li>
+          <li>Incendie : extincteur, sinon <b>couvertures ou terre</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== PIÈGES =============== -->
+  <section class="sec" id="pieges">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-tri-y"/><text x="20" y="31" text-anchor="middle" font-family="Overpass, Arial, sans-serif" font-weight="900" font-size="16" fill="var(--sign-ink)">?</text></svg>
+      <h2>Pièges : réponses officielles inattendues</h2>
+      <span class="weight">à relire la veille</span>
+    </div>
+    <p class="lead" style="margin-bottom:12px">L’examinateur attend la réponse officielle, même quand elle surprend. Quand deux questions officielles se contredisent, choisis l’option qui est proposée.</p>
+    <div class="traps">
+      <div class="trap s"><p class="q">Agent, bras à l’horizontale</p><p>« Devant et derrière » <b>ou</b> « seulement ceux qui viennent par derrière », selon la photo.</p></div>
+      <div class="trap s"><p class="q">Feux de route en ville mal éclairée ?</p><p><b class="v">Non</b> : croisement uniquement, toujours.</p></div>
+      <div class="trap s"><p class="q">Appels de phares pour annoncer un dépassement ?</p><p><b class="v">Oui, en ville et hors ville</b>. Le klaxon, lui, est interdit en ville pour ça.</p></div>
+      <div class="trap s"><p class="q">Dépasser à une intersection au feu vert ? dans un rond-point ?</p><p><b class="v">Oui</b> aux deux. Demi-tour dans un rond-point : oui aussi.</p></div>
+      <div class="trap s"><p class="q">Voiture + remorque en ville</p><p><b class="v">40 km/h</b>, pas 50.</p></div>
+      <div class="trap s"><p class="q">Panneau « motos interdites » : un 3-roues ? un cyclomoteur ?</p><p><b class="v">Oui</b>, ils peuvent passer.</p></div>
+      <div class="trap s"><p class="q">Panneau « voiture » (interdiction)</p><p>Les <b class="v">motos sans side-car</b> peuvent passer.</p></div>
+      <div class="trap s"><p class="q">Feu orange clignotant + STOP</p><p><b class="v">S’arrêter</b>. Feu vert + STOP : on suit le feu.</p></div>
+      <div class="trap s"><p class="q">Tram venant de droite, ma route est prioritaire</p><p><b class="v">Je passe</b>. Sans signalisation, le tram passe, de droite comme de gauche.</p></div>
+      <div class="trap s"><p class="q">Neige : quel rapport ?</p><p>Le <b class="v">plus haut possible</b> ; démarrer en 2e.</p></div>
+      <div class="trap s"><p class="q">Moto avec passager, au freinage</p><p>La roue arrière se bloque <b class="v">plus difficilement</b>.</p></div>
+      <div class="trap s"><p class="q">Effet de la fatigue</p><p><b class="v">Moins</b> de corrections de trajectoire.</p></div>
+      <div class="trap s"><p class="q">Roue de secours ? Extincteur ?</p><p>Roue : <b class="v">obligatoire</b>. Extincteur : <b class="v">non</b>.</p></div>
+      <div class="trap s"><p class="q">Fumer au volant ?</p><p><b class="v">Pas interdit</b>, mais déconseillé.</p></div>
+      <div class="trap s"><p class="q">Qui doit souffler dans l’éthylotest ?</p><p>Tout usager impliqué comme responsable possible. Mais une question officielle répond « <b class="v">seulement les conducteurs</b> ».</p></div>
+      <div class="trap s"><p class="q">Le permis B permet-il le camion ?</p><p>Oui si MMA ≤ 3 500 kg. Mais une question répond « <b class="v">seulement des voitures</b> ».</p></div>
+      <div class="trap s"><p class="q">Panneau « bosses »</p><p>L’option avec <b class="v">rasant, gual, ressalt ou perfil irregular</b>.</p></div>
+      <div class="trap s"><p class="q">Pic d’alcoolémie</p><p><b class="v">30–90 min</b> ou <b class="v">1 h après la dernière dose</b>, selon l’option.</p></div>
+      <div class="trap"><p class="q">Lunettes + airbag dangereux ?</p><p><b class="v">Non</b>.</p></div>
+      <div class="trap"><p class="q">Temps de réaction sur autoroute</p><p><b class="v">Plus long</b> (monotonie).</p></div>
+      <div class="trap"><p class="q">Le moteur au ralenti consomme « au moins 0,5 l/km »</p><p>Réponse officielle : <b class="v">Cert</b>.</p></div>
+      <div class="trap"><p class="q">Facteurs de la distance de freinage</p><p>Vitesse, adhérence, charge <b class="v">et force centrifuge</b>.</p></div>
+      <div class="trap"><p class="q">Arrêt en zone d’urgence du tunnel</p><p>Une question : warning <b>pas</b> obligatoire, feux de position oui. Urgence en tunnel : warning + position.</p></div>
+      <div class="trap"><p class="q">Feu de droite vert, de gauche rouge, je vais tout droit</p><p>« Passer dans la voie de gauche et attendre le vert de gauche ».</p></div>
+      <div class="trap"><p class="q">Où s’arrêter au STOP sans ligne ?</p><p>Avant d’entrer dans l’intersection. Une question accepte « dans l’intersection, sans gêner la voie transversale ».</p></div>
+      <div class="trap"><p class="q">Catadioptres jaunes au bord</p><p>On les voit <b class="v">à droite</b>.</p></div>
+    </div>
+  </section>
+
+  <!-- =============== LEXIQUE =============== -->
+  <section class="sec" id="lexique">
+    <div class="sec-head">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-info"/><text x="20" y="27" text-anchor="middle" font-family="Overpass, Arial, sans-serif" font-weight="900" font-size="17" fill="var(--sign-white)">ca</text></svg>
+      <h2>Lexique catalan : les mots qui font rater</h2>
+      <span class="weight">faux amis en premier</span>
+    </div>
+    <dl class="lex">
+      <div><dt>avançar</dt><dd>dépasser (pas « avancer »)</dd></div>
+      <div><dt>son</dt><dd>sommeil (pas « son »)</dd></div>
+      <div><dt>canvi de direcció</dt><dd>tourner</dd></div>
+      <div><dt>canvi de sentit</dt><dd>demi-tour</dd></div>
+      <div><dt>canvi de rasant</dt><dd>sommet de côte</dd></div>
+      <div><dt>gual</dt><dd>sortie de garage, ou cassis</dd></div>
+      <div><dt>ressalt</dt><dd>dos-d’âne</dd></div>
+      <div><dt>revolt</dt><dd>virage</dd></div>
+      <div><dt>voral</dt><dd>accotement</dd></div>
+      <div><dt>vorera · vorada</dt><dd>trottoir · bordure</dd></div>
+      <div><dt>calçada · carril</dt><dd>chaussée · voie</dd></div>
+      <div><dt>parada · estacionament</dt><dd>arrêt · stationnement</dd></div>
+      <div><dt>detenció</dt><dd>arrêt imposé (STOP, feu)</dd></div>
+      <div><dt>cediu el pas</dt><dd>cédez le passage</dd></div>
+      <div><dt>vianant</dt><dd>piéton</dd></div>
+      <div><dt>poblat · fora de poblat</dt><dd>agglomération · hors agglo</dd></div>
+      <div><dt>travessia</dt><dd>traversée d’agglomération</dd></div>
+      <div><dt>estretall · pas estret</dt><dd>rétrécissement</dd></div>
+      <div><dt>senars / imparells · parells</dt><dd>impairs · pairs</dd></div>
+      <div><dt>marxa enrere</dt><dd>marche arrière</dd></div>
+      <div><dt>punt mort</dt><dd>point mort</dd></div>
+      <div><dt>llums curts · encreuament</dt><dd>feux de croisement</dd></div>
+      <div><dt>llums llargs · carretera</dt><dd>feux de route</dd></div>
+      <div><dt>antiboira · boira</dt><dd>antibrouillard · brouillard</dd></div>
+      <div><dt>gàlib</dt><dd>gabarit</dd></div>
+      <div><dt>enlluernament</dt><dd>éblouissement</dd></div>
+      <div><dt>botzina · clàxon</dt><dd>klaxon</dd></div>
+      <div><dt>llum groc</dt><dd>feu orange</dd></div>
+      <div><dt>aspa</dt><dd>croix (X)</dd></div>
+      <div><dt>abalisament</dt><dd>balisage (cônes)</dd></div>
+      <div><dt>turisme</dt><dd>voiture particulière</dd></div>
+      <div><dt>remolc</dt><dd>remorque</dd></div>
+      <div><dt>MMA · tara</dt><dd>masse max autorisée · poids à vide</dd></div>
+      <div><dt>sobresortir</dt><dd>dépasser (chargement)</dd></div>
+      <div><dt>coixí de seguretat</dt><dd>airbag</dd></div>
+      <div><dt>reposacaps</dt><dd>appui-tête</dd></div>
+      <div><dt>armilla reflectora</dt><dd>gilet réfléchissant</dd></div>
+      <div><dt>carta groga</dt><dd>certificat d’immatriculation</dd></div>
+      <div><dt>dies hàbils</dt><dd>jours ouvrables</dd></div>
+      <div><dt>glaç · gel · neu</dt><dd>verglas · glace · neige</dd></div>
+      <div><dt>rodes motrius</dt><dd>roues motrices</dd></div>
+      <div><dt>ferit</dt><dd>blessé</dd></div>
+      <div><dt>badalls · parpelleig</dt><dd>bâillements · clignements</dd></div>
+      <div><dt>en dejú</dt><dd>à jeun</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <p><b>Source</b> : les 2 781 questions officielles de l’application (blocs A+B, C, D, E, F), lues en entier. Chaque chiffre de cette fiche a été comparé à la bonne réponse officielle.</p>
+    <p><b>« ≈ n questions sur 40 »</b> : part du thème dans la banque officielle, rapportée à 40 questions. C’est une estimation, en supposant que l’examen tire les questions au hasard.</p>
+    <p><b>Limite</b> : environ 80 réponses officielles semblent contredire le Codi de la circulació. La fiche donne toujours la réponse officielle, celle qui rapporte le point.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var body = document.body;
+  var qBtn = document.getElementById('t-quiz');
+  var sBtn = document.getElementById('t-stars');
+  var hint = document.getElementById('quiz-hint');
+
+  function store(key, val) { try { localStorage.setItem(key, val ? '1' : '0'); } catch (e) { console.warn('Réglage de la fiche non mémorisé (stockage indisponible)', e); } }
+  function load(key) { try { return localStorage.getItem(key) === '1'; } catch (e) { console.warn('Réglage de la fiche illisible (stockage indisponible)', e); return false; } }
+
+  // Masque les cartes et sections qui n'ont plus rien de visible en mode ★
+  function refreshFilter() {
+    var on = body.classList.contains('stars');
+    document.querySelectorAll('.card, .tile, .sec').forEach(function (el) { el.classList.remove('hidden-by-filter'); });
+    if (!on) return;
+    document.querySelectorAll('.card').forEach(function (card) {
+      if (!card.querySelector('li.s, tr.s, .moto')) card.classList.add('hidden-by-filter');
+    });
+    document.querySelectorAll('.sec').forEach(function (sec) {
+      if (!sec.querySelector('.card:not(.hidden-by-filter), .tile.s, .trap.s, .lex')) sec.classList.add('hidden-by-filter');
+    });
+  }
+
+  function setQuiz(on) {
+    body.classList.toggle('quiz', on);
+    qBtn.setAttribute('aria-pressed', String(on));
+    hint.hidden = !on;
+    document.querySelectorAll('.v').forEach(function (v) {
+      v.classList.remove('shown');
+      if (on) { v.setAttribute('tabindex', '0'); v.setAttribute('role', 'button'); v.setAttribute('aria-label', 'Révéler la valeur'); }
+      else { v.removeAttribute('tabindex'); v.removeAttribute('role'); v.removeAttribute('aria-label'); }
+    });
+    store('fiche-quiz', on);
+  }
+  function setStars(on) {
+    body.classList.toggle('stars', on);
+    sBtn.setAttribute('aria-pressed', String(on));
+    refreshFilter();
+    store('fiche-stars', on);
+  }
+
+  qBtn.addEventListener('click', function () { setQuiz(!body.classList.contains('quiz')); });
+  sBtn.addEventListener('click', function () { setStars(!body.classList.contains('stars')); });
+
+  function reveal(el) {
+    el.classList.toggle('shown');
+    el.setAttribute('aria-label', el.classList.contains('shown') ? 'Masquer la valeur' : 'Révéler la valeur');
+  }
+  document.addEventListener('click', function (e) {
+    if (!body.classList.contains('quiz')) return;
+    var v = e.target.closest('.v');
+    if (v) reveal(v);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!body.classList.contains('quiz')) return;
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('v')) { e.preventDefault(); reveal(e.target); }
+  });
+
+  setQuiz(load('fiche-quiz'));
+  setStars(load('fiche-stars'));
+})();
+</script>
+</body>
+</html>

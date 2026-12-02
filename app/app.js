@@ -655,6 +655,11 @@
 
     screen('Fiches', { name: 'sheets' },
       el('section', { class: 'card' },
+        el('h3', { text: 'Fiche « par cœur »' }),
+        el('p', { class: 'small muted', text: 'Tout ce qui ne se devine pas, par thème : chiffres, panneaux, pièges, lexique. Avec un mode pour cacher les valeurs et les réciter.' }),
+        // Page à part (fiche.html) : ses styles ne se mélangent pas à ceux de l'application.
+        el('a', { class: 'btn primary', href: 'fiche.html', text: 'Ouvrir la fiche' })),
+      el('section', { class: 'card' },
         el('h3', { text: 'Chiffres à retenir' }),
         el('p', { class: 'small muted', text: plural(NUMBER_QS.length, 'question dont', 'questions dont') + ' la bonne réponse contient un chiffre (vitesses, distances, âges, durées…). Tirées des réponses officielles.' }),
         el('button', { class: 'btn secondary', type: 'button', onclick: () => startSubset('Chiffres à retenir', NUMBER_QS), text: 'M’entraîner sur ces questions' }),
