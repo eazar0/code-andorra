@@ -12,7 +12,7 @@ Application pour réviser les 2 781 questions officielles de l'examen théorique
 - **Mes erreurs** : les questions dont la dernière réponse était fausse. **Pièges** : celles ratées au moins 2 fois.
 - **Par thème** / **Par bloc** : travailler un thème (priorités, panneaux, vitesse…) ou un bloc précis ; les thèmes les plus faibles sont en tête.
 - **Fiches** : tous les chiffres à retenir (tirés des réponses officielles) et le lexique catalan.
-- **Paramètres** : date d'examen, nouvelles questions par jour (dont « Auto » et « ∞ »), révisions par jour au maximum, questions par série (dont « ∞ », série continue), avance automatique, sauvegarde et restauration.
+- **Paramètres** : date d'examen, nouvelles questions par jour (dont « Auto » et « ∞ »), révisions par jour au maximum, questions par série (dont « ∞ », série continue), avance automatique, téléchargement des images pour le hors connexion, sauvegarde et restauration.
 
 Conseil : indique la date de ton examen dès le début, l'app calcule alors le rythme. Quand le score estimé dépasse 35/40 et que les examens blancs sont réussis, tu es prêt.
 
@@ -20,7 +20,7 @@ Conseil : indique la date de ton examen dès le début, l'app calcule alors le r
 
 1. Ouvrir le lien de l'application dans Safari (iPhone) ou Chrome (Android).
 2. iPhone : bouton Partager → « Sur l'écran d'accueil ». Android : menu ⋮ → « Ajouter à l'écran d'accueil ».
-3. L'application s'ouvre alors comme une vraie app et fonctionne hors connexion pour les questions déjà vues.
+3. L'application s'ouvre alors comme une vraie app. Elle fonctionne hors connexion, mais n'affiche que les images déjà vues. Pour les avoir toutes (environ 100 Mo, en Wi-Fi), va dans Paramètres → « Télécharger toutes les images », depuis l'app installée.
 
 ## Ta progression
 

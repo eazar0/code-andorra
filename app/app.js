@@ -850,6 +850,111 @@
         : null);
   }
 
+  // ---------- Hors connexion : toutes les images d'avance ----------
+  // Les images vont dans le cache du service worker (sw.js), qui les sert ensuite sans réseau.
+  // Les fichiers de l'application (questions, explications…) y sont déjà dès la première visite.
+
+  const IMAGE_CACHE = 'images-v1'; // même nom que dans sw.js
+  const IMAGE_FILES = [...new Set(QUESTIONS.map((q) => q.img).filter(Boolean))];
+  const OFFLINE_PARALLEL = 6;      // téléchargements simultanés
+  const imageUrl = (name) => new URL('img/' + name, location.href).href;
+  // cached : images déjà en cache (null : pas encore compté). error : message du dernier essai.
+  const offline = { running: false, done: 0, cached: null, error: '' };
+
+  function offlineSupported() { return 'caches' in window && location.protocol.startsWith('http'); }
+
+  async function cachedImageUrls(cache) {
+    return new Set((await cache.keys()).map((r) => r.url));
+  }
+
+  async function countCachedImages() {
+    const have = await cachedImageUrls(await caches.open(IMAGE_CACHE));
+    return IMAGE_FILES.filter((n) => have.has(imageUrl(n))).length;
+  }
+
+  // Met à jour la carte « Hors connexion » si Paramètres est affiché.
+  function renderOfflineStatus() {
+    const status = $('offline-status'), btn = $('offline-btn');
+    if (!status || !btn) return;
+    const total = IMAGE_FILES.length;
+    btn.hidden = false;
+    btn.disabled = false;
+    btn.textContent = 'Télécharger toutes les images';
+    if (!offlineSupported()) {
+      status.textContent = 'Indisponible dans ce navigateur.';
+      btn.hidden = true;
+    } else if (offline.running) {
+      status.textContent = 'Téléchargement : ' + offline.done + ' / ' + total + ' images. Tu peux continuer à utiliser l’app.';
+      btn.disabled = true;
+      btn.textContent = 'Téléchargement en cours…';
+    } else if (offline.cached === null) {
+      status.textContent = 'Vérification des images déjà disponibles…';
+      btn.disabled = true;
+    } else if (offline.cached >= total) {
+      status.textContent = '✓ Les ' + total + ' images sont disponibles hors connexion.';
+      btn.hidden = true;
+    } else {
+      status.textContent = offline.cached + ' / ' + total + ' images déjà disponibles hors connexion.';
+    }
+    if (offline.error && !offline.running) status.textContent += ' ' + offline.error;
+  }
+
+  function refreshOfflineCount() {
+    if (!offlineSupported() || offline.running) { renderOfflineStatus(); return; }
+    countCachedImages()
+      .then((n) => { offline.cached = n; renderOfflineStatus(); })
+      .catch((e) => {
+        console.error('Cache des images illisible', e);
+        offline.cached = 0;
+        offline.error = 'Impossible de vérifier les images déjà téléchargées.';
+        renderOfflineStatus();
+      });
+  }
+
+  async function downloadAllImages() {
+    if (offline.running || !offlineSupported()) return;
+    offline.running = true;
+    offline.error = '';
+    let failed = 0, full = false;
+    renderOfflineStatus();
+    try {
+      // Demande au navigateur de ne pas effacer ces données quand l'espace manque (sans garantie).
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch((e) => console.warn('Stockage persistant refusé', e));
+      }
+      const cache = await caches.open(IMAGE_CACHE);
+      const have = await cachedImageUrls(cache);
+      const todo = IMAGE_FILES.map(imageUrl).filter((u) => !have.has(u));
+      offline.done = IMAGE_FILES.length - todo.length;
+      let next = 0;
+      const worker = async () => {
+        while (next < todo.length && !full) {
+          const url = todo[next++];
+          try {
+            await cache.add(url); // télécharge et enregistre ; échoue si la réponse est une erreur
+            offline.done += 1;
+          } catch (e) {
+            if (e && e.name === 'QuotaExceededError') full = true;
+            failed += 1;
+            console.warn('Image non téléchargée', url, e);
+          }
+          renderOfflineStatus();
+        }
+      };
+      await Promise.all(Array.from({ length: OFFLINE_PARALLEL }, worker));
+      if (full) offline.error = 'Plus assez d’espace sur l’appareil : libère de la place puis réessaie.';
+      else if (failed) offline.error = plural(failed, 'image n’a pas pu être téléchargée', 'images n’ont pas pu être téléchargées') + ' (connexion ?). Réessaie : seules les manquantes seront téléchargées.';
+      else toast('Toutes les images sont disponibles hors connexion');
+    } catch (e) {
+      console.error('Téléchargement des images impossible', e);
+      offline.error = 'Le téléchargement a échoué. Réessaie avec une bonne connexion.';
+    } finally {
+      offline.running = false;
+      offline.cached = offline.done;
+      renderOfflineStatus();
+    }
+  }
+
   // ---------- Paramètres ----------
 
   function downloadBackup() {
@@ -967,6 +1072,11 @@
             el('strong', { text: 'Avancer tout seul après une bonne réponse' }),
             el('span', { class: 'small muted', text: 'Passe à la question suivante au bout de ' + (CFG.autoAdvanceMs / 1000).toLocaleString('fr-FR') + ' s. Après une erreur, l’app attend toujours que tu aies lu l’explication.' })))),
       el('section', { class: 'card' },
+        el('h3', { text: 'Hors connexion' }),
+        el('p', { class: 'small muted', text: 'Sans réseau, l’app fonctionne, mais seules les images déjà vues s’affichent. Télécharge-les toutes d’avance : environ 100 Mo, de préférence en Wi-Fi. Sur iPhone, fais-le depuis l’app ajoutée à l’écran d’accueil.' }),
+        el('p', { class: 'small', id: 'offline-status' }),
+        el('button', { class: 'btn secondary', id: 'offline-btn', type: 'button', onclick: downloadAllImages, text: 'Télécharger toutes les images' })),
+      el('section', { class: 'card' },
         el('h3', { text: 'Sauvegarde' }),
         el('p', { class: 'small muted', text: 'Ta progression est enregistrée automatiquement sur cet appareil. Une sauvegarde te protège si le navigateur est réinitialisé, et permet de passer d’un appareil à l’autre.' }),
         el('div', { class: 'stack' },
@@ -985,6 +1095,7 @@
           ? el('p', { class: 'small muted', text: 'Explications rédigées par IA à partir du Codi de la circulació (Llei 12/2021) et relues par une seconde IA, pour ' + Object.keys(EXPL).length + ' questions. La bonne réponse officielle fait toujours foi.' })
           : null,
         el('p', { class: 'small muted', text: 'Raccourcis clavier : A, B, C (ou 1, 2, 3) pour répondre, Entrée pour continuer.' })));
+    refreshOfflineCount();
   }
 
   // ---------- Démarrage ----------
