@@ -89,7 +89,7 @@
     return {
       version: PROGRESS_VERSION,
       q: {},                               // id -> état de la question
-      daily: { day: -1, newCount: 0 },     // nouvelles questions vues aujourd'hui
+      daily: { day: -1, newCount: 0, reviewCount: 0 }, // nouvelles questions et révisions du jour
       streak: { lastDay: -1, count: 0 },   // jours consécutifs de révision
       firstTry: { n: 0, c: 0 },            // réussite au premier essai (pour l'estimation)
       exams: [],                           // historique des examens blancs
@@ -155,6 +155,12 @@
     return moved;
   }
 
+  // Compteurs du jour (nouvelles questions, révisions), remis à zéro au changement de jour.
+  function todayCounters(progress, today) {
+    if (progress.daily.day !== today) progress.daily = { day: today, newCount: 0, reviewCount: 0 };
+    return progress.daily;
+  }
+
   // Enregistre une réponse et programme la prochaine révision (FSRS).
   // Chaque réponse compte, y compris les reprises de la même journée.
   // opts.exam : réponse donnée en examen blanc, ne consomme pas le quota de nouvelles questions du jour.
@@ -170,13 +176,15 @@
       s = progress.q[qid] = { s: 0, d: 0, due: today, lastDay: today, seen: 0, ok: 0, last: null, lapses: correct ? 0 : 1 };
       progress.firstTry.n += 1;
       if (correct) progress.firstTry.c += 1;
-      if (!(opts && opts.exam)) {
-        if (progress.daily.day !== today) progress.daily = { day: today, newCount: 0 };
-        progress.daily.newCount += 1;
-      }
+      if (!(opts && opts.exam)) todayCounters(progress, today).newCount += 1;
     } else {
       memo = fsrsNext({ s: s.s, d: s.d }, g, today - s.lastDay, cfg.fsrs);
       if (!correct && !relearn) s.lapses += 1;
+      // Révision : compte pour le plafond du jour (pas les reprises ni les examens blancs).
+      if (!relearn && !(opts && opts.exam)) {
+        var c = todayCounters(progress, today);
+        c.reviewCount = (c.reviewCount || 0) + 1;
+      }
     }
     s.s = memo.s;
     s.d = memo.d;
@@ -215,6 +223,20 @@
     return progress.daily.day === today ? progress.daily.newCount : 0;
   }
 
+  // Révisions faites aujourd'hui (réponses à des questions déjà vues, hors reprises et examens blancs).
+  function reviewsDoneToday(progress, today) {
+    return progress.daily.day === today ? (progress.daily.reviewCount || 0) : 0;
+  }
+
+  // Sprint avant l'examen : les cfg.sprintDays derniers jours, s'il reste des questions jamais vues,
+  // la révision du jour les propose avant les révisions, pour avoir tout vu le jour J même si
+  // le temps manque. Les révisions restent dans l'objectif du jour, après.
+  function sprintMode(questions, progress, today, cfg) {
+    var left = daysLeft(progress, today);
+    return left !== null && left >= 0 && left <= cfg.sprintDays
+      && questions.some(function (q) { return !progress.q[q.id]; });
+  }
+
   // Nouvelles questions permises aujourd'hui (Infinity = illimité).
   // « auto » : répartit les questions jamais vues sur les jours qui restent avant l'examen.
   function dailyNewQuota(questions, progress, today, cfg) {
@@ -228,6 +250,13 @@
       return Math.ceil((unseen + newSeenToday(progress, today)) / left);
     }
     return typeof v === 'number' && v >= 0 ? v : cfg.newPerDay;
+  }
+
+  // Révisions permises par jour (Infinity = illimité), d'après Paramètres ou config.js.
+  function dailyReviewCap(progress, cfg) {
+    var v = progress.settings && progress.settings.maxReviewsPerDay;
+    if (v === 'unlimited') return Infinity;
+    return typeof v === 'number' && v >= 0 ? v : cfg.maxReviewsPerDay;
   }
 
   // Questions par série (Infinity = série continue).
@@ -270,19 +299,25 @@
     return questions.filter(function (q) { return !progress.q[q.id]; });
   }
 
-  // File de la session du jour : uniquement des questions jamais vues, dans la limite du jour.
-  // Les questions déjà vues ne reviennent pas ici : les erreurs sont reprises en fin de série
-  // et dans « Mes erreurs ». extraNew relève la limite du jour pour continuer après l'objectif.
+  // File de la session du jour : les révisions dues (FSRS), les plus oubliées d'abord, dans la
+  // limite de révisions du jour, et les questions jamais vues dans la limite de nouvelles du jour.
+  // Révisions d'abord, sauf en sprint (voir sprintMode et nextBatch).
+  // extraNew relève la limite de nouvelles questions pour continuer après l'objectif.
   function dailyPlan(questions, progress, today, cfg, rng, extraNew) {
+    var sprint = sprintMode(questions, progress, today, cfg);
+    var reviewRoom = Math.max(0, dailyReviewCap(progress, cfg) - reviewsDoneToday(progress, today));
+    var due = dueQuestions(questions, progress, today, cfg).slice(0, reviewRoom);
     var remainingNew = Math.max(0, dailyNewQuota(questions, progress, today, cfg) + (extraNew || 0) - newSeenToday(progress, today));
     var fresh = shuffle(unseenQuestions(questions, progress), rng).slice(0, remainingNew);
-    return { fresh: fresh };
+    return { due: due, fresh: fresh, sprint: sprint };
   }
 
-  // Une série : au plus `size` questions, révisions d'abord, ordre mélangé dans la série.
+  // Une série : au plus `size` questions, révisions d'abord (nouvelles d'abord en sprint),
+  // ordre mélangé dans la série.
   function nextBatch(plan, size, rng) {
-    var picked = plan.due.slice(0, size);
-    picked = picked.concat(plan.fresh.slice(0, Math.max(0, size - picked.length)));
+    var first = plan.sprint ? plan.fresh : plan.due, then = plan.sprint ? plan.due : plan.fresh;
+    var picked = first.slice(0, size);
+    picked = picked.concat(then.slice(0, Math.max(0, size - picked.length)));
     return shuffle(picked, rng);
   }
 
@@ -450,6 +485,9 @@
     examDay: examDay,
     daysLeft: daysLeft,
     newSeenToday: newSeenToday,
+    reviewsDoneToday: reviewsDoneToday,
+    dailyReviewCap: dailyReviewCap,
+    sprintMode: sprintMode,
     dailyNewQuota: dailyNewQuota,
     sessionSize: sessionSize,
     shuffle: shuffle,

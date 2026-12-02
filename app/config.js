@@ -12,6 +12,16 @@ window.CONFIG = {
   newPerDay: 40,
   newPerDayChoices: [20, 40, 100, 200, 'auto', 'unlimited'],
 
+  // Révision du jour : révisions dues (FSRS) d'abord, au plus ce nombre par jour, puis les nouvelles.
+  // Au-delà, les révisions restantes attendent le lendemain (les plus oubliées passent en premier).
+  // 'unlimited' : sans limite (attention, les révisions en retard peuvent s'accumuler).
+  maxReviewsPerDay: 150,
+  maxReviewsPerDayChoices: [50, 100, 150, 200, 'unlimited'],
+
+  // Sprint : quand l'examen est dans ce nombre de jours ou moins et qu'il reste des questions
+  // jamais vues, la révision du jour les propose avant les révisions (0 : jamais de sprint).
+  sprintDays: 5,
+
   // Questions par série par défaut, et choix proposés. 'unlimited' : série continue.
   sessionSize: 20,
   sessionSizeChoices: [10, 20, 40, 'unlimited'],

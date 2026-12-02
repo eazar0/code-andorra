@@ -231,7 +231,7 @@
     const t = today();
     const g = Core.globalStats(QUESTIONS, progress, t, CFG);
     const plan = Core.dailyPlan(QUESTIONS, progress, t, CFG, Math.random);
-    const todo = plan.fresh.length;
+    const todo = plan.due.length + plan.fresh.length;
     const est = Core.estimate(QUESTIONS, progress, t, CFG);
     const errors = Core.errorQuestions(QUESTIONS, progress).length;
     const leeches = Core.leechQuestions(QUESTIONS, progress, CFG).length;
@@ -267,7 +267,12 @@
           el('p', { class: 'eyebrow', text: 'Révision du jour' }),
           el('h2', { text: plural(todo, 'question', 'questions') }),
           el('p', { class: 'muted' },
-            plural(todo, 'nouvelle', 'nouvelles') + ' · environ ' + minutesFor(todo) + ' min'),
+            [plan.due.length ? plural(plan.due.length, 'révision', 'révisions') : null,
+              plan.fresh.length ? plural(plan.fresh.length, 'nouvelle', 'nouvelles') : null,
+              'environ ' + minutesFor(todo) + ' min'].filter(Boolean).join(' · ')),
+          plan.sprint && plan.due.length && plan.fresh.length
+            ? el('p', { class: 'small muted', text: 'Sprint avant l’examen : les nouvelles questions d’abord, pour tout voir à temps, puis les révisions.' })
+            : null,
           el('button', { class: 'btn primary big', type: 'button', onclick: startDaily, text: 'Commencer' }))
       : el('section', { class: 'card hero done' },
           el('p', { class: 'eyebrow', text: 'Révision du jour' }),
@@ -372,12 +377,12 @@
         el('button', { class: 'btn secondary', type: 'button', onclick: goHome, text: 'Retour à l’accueil' })));
   }
 
-  // Nouvelles questions du jour ; une fois l'objectif atteint,
+  // Révisions dues et nouvelles questions du jour ; une fois l'objectif atteint,
   // l'entraînement continue sans limite (Core.extraBatch).
   function startDaily() {
     startSession('Révision du jour', () => {
       const t = today();
-      const batch = Core.dailyPlan(QUESTIONS, progress, t, CFG, Math.random).fresh.slice(0, chunkSize());
+      const batch = Core.nextBatch(Core.dailyPlan(QUESTIONS, progress, t, CFG, Math.random), chunkSize(), Math.random);
       return (batch.length ? batch : Core.extraBatch(QUESTIONS, progress, t, CFG, chunkSize(), Math.random)).map((q) => q.id);
     }, { daily: true });
   }
@@ -551,7 +556,8 @@
   }
 
   function dailyGoalReached() {
-    return Core.dailyPlan(QUESTIONS, progress, today(), CFG, Math.random).fresh.length === 0;
+    const plan = Core.dailyPlan(QUESTIONS, progress, today(), CFG, Math.random);
+    return plan.due.length + plan.fresh.length === 0;
   }
 
   function renderSessionEnd(s) {
@@ -570,7 +576,7 @@
               el('p', { class: 'rq', text: q.q }),
               el('p', { class: 'ra ok', text: '✓ ' + q.o[q.a] }),
               EXPL[q.id] && EXPL[q.id].r ? el('p', { class: 'ra small', text: '💡 ' + EXPL[q.id].r }) : null)))),
-          el('p', { class: 'small muted', text: 'Ces questions reviendront demain.' }))
+          el('p', { class: 'small muted', text: 'Elles restent dans « Mes erreurs » jusqu’à ce que tu les réussisses, et la révision du jour te les reposera à partir de demain.' }))
       : null;
 
     screen(s.title, { name: 'end' },
@@ -902,6 +908,7 @@
     const s = progress.settings;
     const currentNew = s.newPerDay === undefined ? CFG.newPerDay : s.newPerDay;
     const currentSize = s.sessionSize === undefined ? CFG.sessionSize : s.sessionSize;
+    const currentReviews = s.maxReviewsPerDay === undefined ? CFG.maxReviewsPerDay : s.maxReviewsPerDay;
     const quota = Core.dailyNewQuota(QUESTIONS, progress, t, CFG);
     const unseen = QUESTIONS.length - Object.keys(progress.q).length;
     const left = Core.daysLeft(progress, t);
@@ -945,6 +952,10 @@
         segmented('newPerDay', CFG.newPerDayChoices, currentNew, (v) => v === 'auto' && left === null),
         el('p', { class: 'small muted', text: 'Auto : réparties sur les jours qui restent avant l’examen. ∞ : sans limite.' }),
         el('p', { class: 'small muted', text: rhythm })),
+      el('section', { class: 'card' },
+        el('h3', { text: 'Révisions par jour (au maximum)' }),
+        segmented('maxReviewsPerDay', CFG.maxReviewsPerDayChoices, currentReviews),
+        el('p', { class: 'small muted', text: 'Les questions déjà vues reviennent juste avant que tu risques de les oublier (répétition espacée), les plus fragiles d’abord. Au-delà de la limite, elles attendent le lendemain. ∞ : sans limite.' })),
       el('section', { class: 'card' },
         el('h3', { text: 'Questions par série' }),
         segmented('sessionSize', CFG.sessionSizeChoices, currentSize),

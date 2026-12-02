@@ -159,15 +159,17 @@ test('série de jours consécutifs', () => {
   assert.equal(Core.globalStats(qs, p, 16, CFG).streak, 0);
 });
 
-test('plan du jour : uniquement des jamais vues, limitées par le réglage', () => {
+test('plan du jour : révisions dues puis jamais vues, limitées par les réglages', () => {
   const qs = Array.from({ length: 100 }, (_, i) => Q(String(i + 1)));
   const p = Core.emptyProgress();
   Core.recordAnswer(p, '1', false, 9, CFG);  // due le 10
-  Core.recordAnswer(p, '2', true, 9, CFG);   // due le 12
+  Core.recordAnswer(p, '2', true, 9, CFG);   // due plus tard
+  assert.ok(p.q['2'].due > 10);
   const plan = Core.dailyPlan(qs, p, 10, CFG, seeded(1));
-  assert.equal(plan.due, undefined, 'pas de révisions dans le plan du jour');
+  assert.deepEqual(plan.due.map((q) => q.id), ['1'], 'seules les révisions dues');
+  assert.equal(plan.sprint, false);
   assert.equal(plan.fresh.length, CFG.newPerDay);
-  assert.ok(plan.fresh.every((q) => !p.q[q.id]), 'aucune question déjà vue, même due');
+  assert.ok(plan.fresh.every((q) => !p.q[q.id]), 'nouvelles : aucune question déjà vue');
 
   p.settings.newPerDay = 5;
   assert.equal(Core.dailyPlan(qs, p, 10, CFG, seeded(1)).fresh.length, 5);
@@ -176,6 +178,56 @@ test('plan du jour : uniquement des jamais vues, limitées par le réglage', () 
   assert.equal(Core.dailyPlan(qs, p, 10, CFG, seeded(1), 20).fresh.length, 20, 'continuer au-delà');
   p.settings.newPerDay = 'unlimited';
   assert.equal(Core.dailyPlan(qs, p, 10, CFG, seeded(1)).fresh.length, 100 - 7, 'illimité : toutes les jamais vues');
+
+  Core.recordAnswer(p, '1', true, 10, CFG);
+  assert.equal(Core.dailyPlan(qs, p, 10, CFG, seeded(1)).due.length, 0, 'révision faite : plus due aujourd’hui');
+});
+
+test('plafond de révisions par jour : les plus fragiles d’abord, compteur du jour', () => {
+  const qs = Array.from({ length: 10 }, (_, i) => Q(String(i)));
+  const p = Core.emptyProgress();
+  qs.forEach((q, i) => Core.recordAnswer(p, q.id, i !== 0, 0, CFG)); // '0' ratée : la plus fragile
+  p.settings.maxReviewsPerDay = 3;
+  assert.equal(Core.dailyReviewCap(p, CFG), 3);
+  const day = 30; // tout est dû
+  const plan = Core.dailyPlan(qs, p, day, CFG, seeded(1));
+  assert.equal(plan.due.length, 3);
+  assert.equal(plan.due[0].id, '0', 'la plus oubliée en premier');
+
+  Core.recordAnswer(p, '0', false, day, CFG);
+  Core.recordAnswer(p, '0', true, day, CFG, { relearn: true }); // reprise : ne compte pas
+  Core.recordAnswer(p, '1', true, day, CFG, { exam: true });   // examen blanc : ne compte pas
+  assert.equal(Core.reviewsDoneToday(p, day), 1);
+  assert.equal(Core.dailyPlan(qs, p, day, CFG, seeded(1)).due.length, 2, 'reste 2 révisions sur 3');
+  Core.recordAnswer(p, '2', true, day, CFG);
+  Core.recordAnswer(p, '3', true, day, CFG);
+  assert.equal(Core.dailyPlan(qs, p, day, CFG, seeded(1)).due.length, 0, 'plafond atteint');
+  assert.equal(Core.reviewsDoneToday(p, day + 1), 0, 'compteur remis à zéro le lendemain');
+  assert.ok(Core.dailyPlan(qs, p, day + 1, CFG, seeded(1)).due.length > 0);
+
+  p.settings.maxReviewsPerDay = 'unlimited';
+  assert.equal(Core.dailyReviewCap(p, CFG), Infinity);
+  delete p.settings.maxReviewsPerDay;
+  assert.equal(Core.dailyReviewCap(p, CFG), CFG.maxReviewsPerDay, 'valeur de config.js par défaut');
+});
+
+test('sprint avant l’examen : nouvelles d’abord tant qu’il en reste, révisions ensuite', () => {
+  const qs = Array.from({ length: 40 }, (_, i) => Q(String(i)));
+  const p = Core.emptyProgress();
+  const day = Core.dayFromISO('2027-03-10');
+  for (let i = 0; i < 10; i++) Core.recordAnswer(p, String(i), false, day - 5, CFG);
+  assert.equal(Core.sprintMode(qs, p, day, CFG), false, 'sans date d’examen');
+  p.settings.examDate = new Date((day + CFG.sprintDays) * 86400000).toISOString().slice(0, 10);
+  assert.equal(Core.daysLeft(p, day), CFG.sprintDays);
+  assert.equal(Core.sprintMode(qs, p, day - 1, CFG), false, 'trop tôt');
+  const plan = Core.dailyPlan(qs, p, day, CFG, seeded(1));
+  assert.equal(plan.sprint, true);
+  assert.equal(plan.due.length, 10, 'les révisions restent dans l’objectif du jour');
+  const batch = Core.nextBatch(plan, 30, seeded(2));
+  assert.equal(batch.length, 30);
+  assert.equal(batch.filter((q) => !p.q[q.id]).length, 30, 'série remplie de nouvelles d’abord');
+  for (let i = 10; i < 40; i++) Core.recordAnswer(p, String(i), true, day, CFG);
+  assert.equal(Core.sprintMode(qs, p, day, CFG), false, 'tout est vu : plus de sprint');
 });
 
 test('rythme automatique : jamais vues réparties jusqu’à l’examen', () => {
